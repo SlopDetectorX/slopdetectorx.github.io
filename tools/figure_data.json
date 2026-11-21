@@ -1,0 +1,350 @@
+{
+  "_source": "Numbers from the paper: Figure 1 of paper v3 (example patterns, Creative Writing, 10,000 responses each; ratio = model/human frequency), Figure 8 (ranks within 20 selected models, 1 = closest to Human), Figure 15 (Spearman rho between reduced-budget and full-data rankings for 20 models); Figure 16 (SlopBank: a GPT-6 Astra peer review matched against the Peer Review bank; the lexical numbers are as printed in the figure).",
+  "patterns": [
+    {
+      "level": "lexical",
+      "name": "Em dash (—)",
+      "model": "Kimi K3",
+      "model_count": 9923,
+      "human_count": 231,
+      "total": 10000,
+      "lift": "42.96",
+      "example": [
+        "Miss Delia noticed ",
+        "—",
+        " noticing was her job ",
+        "—",
+        " but she did not…"
+      ]
+    },
+    {
+      "level": "sentence",
+      "name": "For a moment, neither of us spoke.",
+      "model": "GPT-6 Astra",
+      "model_count": 1178,
+      "human_count": 2,
+      "total": 10000,
+      "lift": "589.00",
+      "example": [
+        "He set the knife down. ",
+        "For a moment, neither of us spoke.",
+        " Then…"
+      ]
+    },
+    {
+      "level": "sentence",
+      "name": "When he finished, she was quiet for a long time.",
+      "model": "Claude Opus 5.5",
+      "model_count": 1128,
+      "human_count": 1,
+      "total": 10000,
+      "lift": "1,128.00",
+      "example": [
+        "",
+        "When he finished, she was quiet for a long time.",
+        " “Is he here now?”"
+      ]
+    },
+    {
+      "level": "paragraph",
+      "name": "Divider, short paragraph, two longer paragraphs",
+      "model": "Claude Opus 5",
+      "model_count": 3417,
+      "human_count": 24,
+      "total": 10000,
+      "lift": "142.38",
+      "example": [
+        "divider",
+        "short",
+        "long",
+        "long"
+      ]
+    }
+  ],
+  "ranks": {
+    "levels": [
+      "Lexical",
+      "Sentence",
+      "Paragraph"
+    ],
+    "models": [
+      [
+        "GLM 5.3",
+        3,
+        7,
+        4
+      ],
+      [
+        "GLM-4.7",
+        11,
+        15,
+        16
+      ],
+      [
+        "GLM-5",
+        14,
+        16,
+        17
+      ],
+      [
+        "Kimi K3",
+        1,
+        6,
+        5
+      ],
+      [
+        "Kimi K2.5",
+        2,
+        2,
+        6
+      ],
+      [
+        "Grok 4.6",
+        4,
+        1,
+        2
+      ],
+      [
+        "MiniMax M3",
+        8,
+        10,
+        11
+      ],
+      [
+        "Claude Opus 5.5",
+        5,
+        9,
+        14
+      ],
+      [
+        "Claude Opus 5",
+        12,
+        3,
+        13
+      ],
+      [
+        "GPT-5.6 Sol",
+        6,
+        5,
+        8
+      ],
+      [
+        "GPT-6 Astra",
+        7,
+        4,
+        10
+      ],
+      [
+        "GPT-OSS 120B",
+        20,
+        20,
+        20
+      ],
+      [
+        "DeepSeek V4.1 Flash",
+        10,
+        12,
+        9
+      ],
+      [
+        "DeepSeek R1",
+        13,
+        14,
+        3
+      ],
+      [
+        "DeepSeek V4 Pro 0813",
+        15,
+        13,
+        12
+      ],
+      [
+        "Gemini 3.8 Flash",
+        9,
+        8,
+        15
+      ],
+      [
+        "OLMo 2 32B Instruct",
+        16,
+        11,
+        1
+      ],
+      [
+        "OLMo 3 32B Think",
+        19,
+        19,
+        7
+      ],
+      [
+        "Gemma 4 31B Thinking",
+        17,
+        17,
+        19
+      ],
+      [
+        "Qwen 3.8 Flash",
+        18,
+        18,
+        18
+      ]
+    ],
+    "spotlight": [
+      "Kimi K3",
+      "Grok 4.6",
+      "OLMo 2 32B Instruct"
+    ]
+  },
+  "budget": {
+    "percent": [
+      1,
+      2,
+      5,
+      10,
+      30,
+      50
+    ],
+    "lexical": [
+      0.798,
+      0.91,
+      0.917,
+      0.925,
+      0.928,
+      0.929
+    ],
+    "sentence": [
+      0.601,
+      0.892,
+      0.928,
+      0.952,
+      0.962,
+      0.965
+    ],
+    "paragraph": [
+      0.881,
+      0.898,
+      0.935,
+      0.952,
+      0.967,
+      0.983
+    ]
+  },
+  "slopbank": {
+    "title": "A GPT-6 Astra peer review, matched against the Peer Review bank",
+    "lines": [
+      [
+        [
+          "Overall assessment",
+          ""
+        ]
+      ],
+      [
+        [
+          "The paper offers a promising sequence-level",
+          ""
+        ]
+      ],
+      [
+        [
+          "augmentation mechanism and substantial, consistent",
+          ""
+        ]
+      ],
+      [
+        [
+          "gains on strong resource-rich translation benchmarks.",
+          ""
+        ]
+      ],
+      [
+        [
+          "The ",
+          ""
+        ],
+        [
+          "central empirical",
+          "L2"
+        ],
+        [
+          " contribution is stronger than the",
+          ""
+        ]
+      ],
+      [
+        [
+          "mechanistic explanation. Better compute controls and a",
+          ""
+        ]
+      ],
+      [
+        [
+          "stronger back-translation comparison would ",
+          ""
+        ],
+        [
+          "materially",
+          "L1"
+        ]
+      ],
+      [
+        [
+          "improve the submission, but the main results and the",
+          ""
+        ]
+      ],
+      [
+        [
+          "comparison against simple joint training support a",
+          ""
+        ]
+      ],
+      [
+        [
+          "positive assessment.",
+          ""
+        ]
+      ],
+      [],
+      [
+        [
+          "Recommendation: 6/10 — Weak accept",
+          "S"
+        ]
+      ],
+      [
+        [
+          "Confidence: 3/5 — ",
+          "S"
+        ],
+        [
+          "Moderately confident",
+          "L0"
+        ]
+      ]
+    ],
+    "lexical": [
+      {
+        "pattern": "moderately confident",
+        "lift": "3,541.5",
+        "model": "15.47%",
+        "human": "0.004369%"
+      },
+      {
+        "pattern": "materially",
+        "lift": "2,581.8",
+        "model": "21.99%",
+        "human": "0.008519%"
+      },
+      {
+        "pattern": "central empirical",
+        "lift": "1,022.1",
+        "model": "7.815%",
+        "human": "0.007645%"
+      }
+    ],
+    "sentence": [
+      "Recommendation: 6/10 — Weak accept",
+      "Confidence: 3/5 — Moderately confident"
+    ]
+  }
+}

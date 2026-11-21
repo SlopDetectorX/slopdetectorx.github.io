@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 436" width="1000" height="436" role="img" aria-label="SlopBank highlights overused patterns in a document (paper Figure 16): in a GPT-6 Astra peer review, the lexical patterns 'moderately confident', 'materially' and 'central empirical' and two sentence patterns, the recommendation and confidence lines, are matched against the Peer Review bank.">
+<title>SlopBank highlights overused patterns in a document (paper Figure 16): in a GPT-6 Astra peer review, the lexical patterns 'moderately confident', 'materially' and 'central empirical' and two sentence patterns, the recommendation and confidence lines, are matched against the Peer Review bank.</title>
+<defs><marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--muted)"/></marker></defs>
+<style>
+  :root {
+    --bg: #ffffff; --card: #f6f8fa; --line: #d0d7de; --text: #1f2328; --muted: #59636e; --faint: #eaeef2;
+    --lexical: #9a6700; --sentence: #0969da; --paragraph: #8250df; --human: #8c959f;
+    --lexical-soft: #fff1b8; --sentence-soft: #d6ebff; --paragraph-soft: #efe2ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --card: #161b22; --line: #30363d; --text: #e6edf3; --muted: #9198a1; --faint: #21262d;
+      --lexical: #d29922; --sentence: #4493f8; --paragraph: #a371f7; --human: #6e7681;
+      --lexical-soft: #3a2e0b; --sentence-soft: #12304f; --paragraph-soft: #2e2150;
+    }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: var(--text); }
+  .serif { font-family: Georgia, 'Times New Roman', serif; }
+  .muted { fill: var(--muted); }
+  .card { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+  .grow { transform-box: fill-box; transform-origin: left center; }
+  .pop { transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  @keyframes k0k { 0.00% { fill: var(--text) } 18.46% { fill: var(--text) } 21.54% { fill: var(--lexical) } 95.38% { fill: var(--lexical) } 98.08% { fill: var(--text) } 100.00% { fill: var(--text) } }
+  .k0 { animation: k0k 13.0s linear infinite; }
+  @keyframes k1k { 0.00% { fill: var(--text) } 26.15% { fill: var(--text) } 29.23% { fill: var(--lexical) } 95.38% { fill: var(--lexical) } 98.08% { fill: var(--text) } 100.00% { fill: var(--text) } }
+  .k1 { animation: k1k 13.0s linear infinite; }
+  @keyframes k2k { 0.00% { fill: var(--text) } 33.85% { fill: var(--text) } 36.92% { fill: var(--lexical) } 95.38% { fill: var(--lexical) } 98.08% { fill: var(--text) } 100.00% { fill: var(--text) } }
+  .k2 { animation: k2k 13.0s linear infinite; }
+  @keyframes k3k { 0.00% { fill: var(--text) } 44.62% { fill: var(--text) } 47.69% { fill: var(--sentence) } 95.38% { fill: var(--sentence) } 98.08% { fill: var(--text) } 100.00% { fill: var(--text) } }
+  .k3 { animation: k3k 13.0s linear infinite; }
+  @keyframes k4k { 0.00% { opacity: 0 } 1.54% { opacity: 0 } 3.85% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k4 { animation: k4k 13.0s linear infinite; }
+  @keyframes k5k { 0.00% { opacity: 0 } 2.31% { opacity: 0 } 4.62% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k5 { animation: k5k 13.0s linear infinite; }
+  @keyframes k6k { 0.00% { opacity: 0 } 3.08% { opacity: 0 } 5.38% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k6 { animation: k6k 13.0s linear infinite; }
+  @keyframes k7k { 0.00% { opacity: 0 } 3.85% { opacity: 0 } 6.15% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k7 { animation: k7k 13.0s linear infinite; }
+  @keyframes k8k { 0.00% { opacity: 0 } 4.62% { opacity: 0 } 6.92% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k8 { animation: k8k 13.0s linear infinite; }
+  @keyframes k9k { 0.00% { opacity: 0 } 5.38% { opacity: 0 } 7.69% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k9 { animation: k9k 13.0s linear infinite; }
+  @keyframes k10k { 0.00% { opacity: 0 } 6.15% { opacity: 0 } 8.46% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k10 { animation: k10k 13.0s linear infinite; }
+  @keyframes k11k { 0.00% { opacity: 0 } 6.92% { opacity: 0 } 9.23% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k11 { animation: k11k 13.0s linear infinite; }
+  @keyframes k12k { 0.00% { opacity: 0 } 7.69% { opacity: 0 } 10.00% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k12 { animation: k12k 13.0s linear infinite; }
+  @keyframes k13k { 0.00% { opacity: 0 } 8.46% { opacity: 0 } 10.77% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k13 { animation: k13k 13.0s linear infinite; }
+  @keyframes k14k { 0.00% { opacity: 0 } 10.00% { opacity: 0 } 12.31% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k14 { animation: k14k 13.0s linear infinite; }
+  @keyframes k15k { 0.00% { opacity: 0 } 44.62% { opacity: 0 } 46.92% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k15 { animation: k15k 13.0s linear infinite; }
+  @keyframes k16k { 0.00% { opacity: 0 } 10.77% { opacity: 0 } 13.08% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k16 { animation: k16k 13.0s linear infinite; }
+  @keyframes k17k { 0.00% { opacity: 0 } 44.62% { opacity: 0 } 46.92% { opacity: 1 } 95.38% { opacity: 1 } 97.69% { opacity: 0 } 100.00% { opacity: 0 } }
+  .k17 { animation: k17k 13.0s linear infinite; }
+  @keyframes k18k { 0.00% { opacity: 0; transform: translateX(14px) } 33.85% { opacity: 0; transform: translateX(14px) } 36.54% { opacity: 1; transform: translateX(0px) } 95.38% { opacity: 1; transform: translateX(0px) } 98.08% { opacity: 0; transform: translateX(14px) } 100.00% { opacity: 0; transform: translateX(14px) } }
+  .k18 { animation: k18k 13.0s linear infinite; }
+  @keyframes k19k { 0.00% { opacity: 0; transform: translateX(14px) } 26.15% { opacity: 0; transform: translateX(14px) } 28.85% { opacity: 1; transform: translateX(0px) } 95.38% { opacity: 1; transform: translateX(0px) } 98.08% { opacity: 0; transform: translateX(14px) } 100.00% { opacity: 0; transform: translateX(14px) } }
+  .k19 { animation: k19k 13.0s linear infinite; }
+  @keyframes k20k { 0.00% { opacity: 0; transform: translateX(14px) } 18.46% { opacity: 0; transform: translateX(14px) } 21.15% { opacity: 1; transform: translateX(0px) } 95.38% { opacity: 1; transform: translateX(0px) } 98.08% { opacity: 0; transform: translateX(14px) } 100.00% { opacity: 0; transform: translateX(14px) } }
+  .k20 { animation: k20k 13.0s linear infinite; }
+  @keyframes k21k { 0.00% { opacity: 0; transform: translateX(14px) } 44.62% { opacity: 0; transform: translateX(14px) } 47.31% { opacity: 1; transform: translateX(0px) } 95.38% { opacity: 1; transform: translateX(0px) } 98.08% { opacity: 0; transform: translateX(14px) } 100.00% { opacity: 0; transform: translateX(14px) } }
+  .k21 { animation: k21k 13.0s linear infinite; }
+</style>
+<rect x="0.5" y="0.5" width="999" height="435" rx="12" style="fill: var(--bg); stroke: var(--line)"/>
+<text x="28" y="38" font-size="20" font-weight="700">SlopBank: highlight overused patterns in any text</text>
+<text x="28" y="60" font-size="13" class="muted">Patterns from the paper's runs, organized by domain. Below: A GPT-6 Astra peer review, matched against the Peer Review bank (paper Figure 16).</text>
+
+<rect x="24" y="80" width="566" height="332" rx="10" class="card"/>
+<text x="48" y="106" font-size="11" font-weight="700" letter-spacing="1" class="muted">PEER REVIEW</text><rect x="440" y="97" width="10" height="10" rx="2" style="fill: var(--lexical)"/><text x="455" y="106" font-size="11" class="muted">lexical</text><rect x="508" y="97" width="10" height="10" rx="2" style="fill: var(--sentence)"/><text x="523" y="106" font-size="11" class="muted">sentence</text>
+<text x="48" y="138" font-size="13.5" class="serif k4" font-weight="700" xml:space="preserve"><tspan>Overall assessment</tspan></text>
+<text x="48" y="159" font-size="13.5" class="serif k5" xml:space="preserve"><tspan>The paper offers a promising sequence-level</tspan></text>
+<text x="48" y="180" font-size="13.5" class="serif k6" xml:space="preserve"><tspan>augmentation mechanism and substantial, consistent</tspan></text>
+<text x="48" y="201" font-size="13.5" class="serif k7" xml:space="preserve"><tspan>gains on strong resource-rich translation benchmarks.</tspan></text>
+<text x="48" y="222" font-size="13.5" class="serif k8" xml:space="preserve"><tspan>The </tspan><tspan class="k0" font-weight="700" text-decoration="underline" style="fill: var(--lexical)">central empirical</tspan><tspan> contribution is stronger than the</tspan></text>
+<text x="48" y="243" font-size="13.5" class="serif k9" xml:space="preserve"><tspan>mechanistic explanation. Better compute controls and a</tspan></text>
+<text x="48" y="264" font-size="13.5" class="serif k10" xml:space="preserve"><tspan>stronger back-translation comparison would </tspan><tspan class="k1" font-weight="700" text-decoration="underline" style="fill: var(--lexical)">materially</tspan></text>
+<text x="48" y="285" font-size="13.5" class="serif k11" xml:space="preserve"><tspan>improve the submission, but the main results and the</tspan></text>
+<text x="48" y="306" font-size="13.5" class="serif k12" xml:space="preserve"><tspan>comparison against simple joint training support a</tspan></text>
+<text x="48" y="327" font-size="13.5" class="serif k13" xml:space="preserve"><tspan>positive assessment.</tspan></text>
+<rect x="36" y="356" width="4" height="18" rx="2" class="k15" style="fill: var(--sentence)"/>
+<text x="48" y="369" font-size="13.5" class="serif k14" xml:space="preserve"><tspan class="k3" style="fill: var(--sentence)">Recommendation: 6/10 — Weak accept</tspan></text>
+<rect x="36" y="377" width="4" height="18" rx="2" class="k17" style="fill: var(--sentence)"/>
+<text x="48" y="390" font-size="13.5" class="serif k16" xml:space="preserve"><tspan class="k3" style="fill: var(--sentence)">Confidence: 3/5 — </tspan><tspan class="k2" font-weight="700" text-decoration="underline" style="fill: var(--lexical)">Moderately confident</tspan></text>
+<text x="610" y="92" font-size="11" font-weight="700" letter-spacing="1" class="muted">MODEL / HUMAN</text>
+<g class="k18"><rect x="610" y="104" width="366" height="66" rx="10" class="card"/><rect x="610" y="104" width="5" height="66" rx="2" style="fill: var(--lexical)"/><text x="628" y="129" font-size="15" font-weight="700" class="serif" font-style="italic">“moderately confident”</text><text x="960" y="133" font-size="24" font-weight="700" text-anchor="end" style="fill: var(--lexical)">3,541.5×</text><text x="628" y="155" font-size="12" class="muted">Model <tspan font-weight="700" style="fill: var(--text)">15.47%</tspan>   ·   Human <tspan font-weight="700" style="fill: var(--text)">0.004369%</tspan></text></g>
+<g class="k19"><rect x="610" y="178" width="366" height="66" rx="10" class="card"/><rect x="610" y="178" width="5" height="66" rx="2" style="fill: var(--lexical)"/><text x="628" y="203" font-size="15" font-weight="700" class="serif" font-style="italic">“materially”</text><text x="960" y="207" font-size="24" font-weight="700" text-anchor="end" style="fill: var(--lexical)">2,581.8×</text><text x="628" y="229" font-size="12" class="muted">Model <tspan font-weight="700" style="fill: var(--text)">21.99%</tspan>   ·   Human <tspan font-weight="700" style="fill: var(--text)">0.008519%</tspan></text></g>
+<g class="k20"><rect x="610" y="252" width="366" height="66" rx="10" class="card"/><rect x="610" y="252" width="5" height="66" rx="2" style="fill: var(--lexical)"/><text x="628" y="277" font-size="15" font-weight="700" class="serif" font-style="italic">“central empirical”</text><text x="960" y="281" font-size="24" font-weight="700" text-anchor="end" style="fill: var(--lexical)">1,022.1×</text><text x="628" y="303" font-size="12" class="muted">Model <tspan font-weight="700" style="fill: var(--text)">7.815%</tspan>   ·   Human <tspan font-weight="700" style="fill: var(--text)">0.007645%</tspan></text></g>
+<g class="k21"><rect x="610" y="326" width="366" height="86" rx="10" class="card"/><rect x="610" y="326" width="5" height="86" rx="2" style="fill: var(--sentence)"/><text x="628" y="348" font-size="11" font-weight="700" letter-spacing="1" style="fill: var(--sentence)">SENTENCE PATTERNS</text><text x="628" y="370" font-size="12.5" class="serif" font-style="italic">Recommendation: 6/10 — Weak accept</text><text x="628" y="388" font-size="12.5" class="serif" font-style="italic">Confidence: 3/5 — Moderately confident</text></g>
+</svg>

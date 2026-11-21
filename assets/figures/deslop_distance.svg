@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="AMW distance to Human before and after three style instructions for GPT-5.6 Sol and Claude Opus 5 in Creative Writing. Paragraph distances fall in all six pairs, sentence distances in five, lexical in two.">
+<title>AMW distance to Human before and after three style instructions for GPT-5.6 Sol and Claude Opus 5 in Creative Writing. Paragraph distances fall in all six pairs, sentence distances in five, lexical in two.</title>
+<defs><marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--muted)"/></marker></defs>
+<style>
+  :root {
+    --bg: #ffffff; --card: #f6f8fa; --line: #d0d7de; --text: #1f2328; --muted: #59636e; --faint: #eaeef2;
+    --lexical: #9a6700; --sentence: #0969da; --paragraph: #8250df; --human: #8c959f;
+    --lexical-soft: #fff1b8; --sentence-soft: #d6ebff; --paragraph-soft: #efe2ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --card: #161b22; --line: #30363d; --text: #e6edf3; --muted: #9198a1; --faint: #21262d;
+      --lexical: #d29922; --sentence: #4493f8; --paragraph: #a371f7; --human: #6e7681;
+      --lexical-soft: #3a2e0b; --sentence-soft: #12304f; --paragraph-soft: #2e2150;
+    }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: var(--text); }
+  .serif { font-family: Georgia, 'Times New Roman', serif; }
+  .muted { fill: var(--muted); }
+  .card { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+  .grow { transform-box: fill-box; transform-origin: left center; }
+  .pop { transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  @keyframes w0k { 0.00% { stroke-dashoffset: 5.7 } 5.45% { stroke-dashoffset: 5.7 } 15.45% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 5.7 } 100.00% { stroke-dashoffset: 5.7 } }
+  .w0 { animation: w0k 11.0s linear infinite; }
+  @keyframes w1k { 0.00% { opacity: 0 } 15.45% { opacity: 0 } 18.64% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w1 { animation: w1k 11.0s linear infinite; }
+  @keyframes w2k { 0.00% { stroke-dashoffset: 52.8 } 6.82% { stroke-dashoffset: 52.8 } 16.82% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 52.8 } 100.00% { stroke-dashoffset: 52.8 } }
+  .w2 { animation: w2k 11.0s linear infinite; }
+  @keyframes w3k { 0.00% { opacity: 0 } 16.82% { opacity: 0 } 20.00% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w3 { animation: w3k 11.0s linear infinite; }
+  @keyframes w4k { 0.00% { stroke-dashoffset: 41.2 } 8.18% { stroke-dashoffset: 41.2 } 18.18% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 41.2 } 100.00% { stroke-dashoffset: 41.2 } }
+  .w4 { animation: w4k 11.0s linear infinite; }
+  @keyframes w5k { 0.00% { opacity: 0 } 18.18% { opacity: 0 } 21.36% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w5 { animation: w5k 11.0s linear infinite; }
+  @keyframes w6k { 0.00% { stroke-dashoffset: 0.9 } 9.55% { stroke-dashoffset: 0.9 } 19.55% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 0.9 } 100.00% { stroke-dashoffset: 0.9 } }
+  .w6 { animation: w6k 11.0s linear infinite; }
+  @keyframes w7k { 0.00% { opacity: 0 } 19.55% { opacity: 0 } 22.73% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w7 { animation: w7k 11.0s linear infinite; }
+  @keyframes w8k { 0.00% { stroke-dashoffset: 24.8 } 10.91% { stroke-dashoffset: 24.8 } 20.91% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 24.8 } 100.00% { stroke-dashoffset: 24.8 } }
+  .w8 { animation: w8k 11.0s linear infinite; }
+  @keyframes w9k { 0.00% { opacity: 0 } 20.91% { opacity: 0 } 24.09% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w9 { animation: w9k 11.0s linear infinite; }
+  @keyframes w10k { 0.00% { stroke-dashoffset: 21.6 } 12.27% { stroke-dashoffset: 21.6 } 22.27% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 21.6 } 100.00% { stroke-dashoffset: 21.6 } }
+  .w10 { animation: w10k 11.0s linear infinite; }
+  @keyframes w11k { 0.00% { opacity: 0 } 22.27% { opacity: 0 } 25.45% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w11 { animation: w11k 11.0s linear infinite; }
+  @keyframes w12k { 0.00% { stroke-dashoffset: 28.5 } 10.91% { stroke-dashoffset: 28.5 } 20.91% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 28.5 } 100.00% { stroke-dashoffset: 28.5 } }
+  .w12 { animation: w12k 11.0s linear infinite; }
+  @keyframes w13k { 0.00% { opacity: 0 } 20.91% { opacity: 0 } 24.09% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w13 { animation: w13k 11.0s linear infinite; }
+  @keyframes w14k { 0.00% { stroke-dashoffset: 25.8 } 12.27% { stroke-dashoffset: 25.8 } 22.27% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 25.8 } 100.00% { stroke-dashoffset: 25.8 } }
+  .w14 { animation: w14k 11.0s linear infinite; }
+  @keyframes w15k { 0.00% { opacity: 0 } 22.27% { opacity: 0 } 25.45% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w15 { animation: w15k 11.0s linear infinite; }
+  @keyframes w16k { 0.00% { stroke-dashoffset: 53.3 } 13.64% { stroke-dashoffset: 53.3 } 23.64% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 53.3 } 100.00% { stroke-dashoffset: 53.3 } }
+  .w16 { animation: w16k 11.0s linear infinite; }
+  @keyframes w17k { 0.00% { opacity: 0 } 23.64% { opacity: 0 } 26.82% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w17 { animation: w17k 11.0s linear infinite; }
+  @keyframes w18k { 0.00% { stroke-dashoffset: 8.9 } 15.00% { stroke-dashoffset: 8.9 } 25.00% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 8.9 } 100.00% { stroke-dashoffset: 8.9 } }
+  .w18 { animation: w18k 11.0s linear infinite; }
+  @keyframes w19k { 0.00% { opacity: 0 } 25.00% { opacity: 0 } 28.18% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w19 { animation: w19k 11.0s linear infinite; }
+  @keyframes w20k { 0.00% { stroke-dashoffset: 33.7 } 16.36% { stroke-dashoffset: 33.7 } 26.36% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 33.7 } 100.00% { stroke-dashoffset: 33.7 } }
+  .w20 { animation: w20k 11.0s linear infinite; }
+  @keyframes w21k { 0.00% { opacity: 0 } 26.36% { opacity: 0 } 29.55% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w21 { animation: w21k 11.0s linear infinite; }
+  @keyframes w22k { 0.00% { stroke-dashoffset: 38.8 } 17.73% { stroke-dashoffset: 38.8 } 27.73% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 38.8 } 100.00% { stroke-dashoffset: 38.8 } }
+  .w22 { animation: w22k 11.0s linear infinite; }
+  @keyframes w23k { 0.00% { opacity: 0 } 27.73% { opacity: 0 } 30.91% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w23 { animation: w23k 11.0s linear infinite; }
+  @keyframes w24k { 0.00% { stroke-dashoffset: 59.9 } 16.36% { stroke-dashoffset: 59.9 } 26.36% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 59.9 } 100.00% { stroke-dashoffset: 59.9 } }
+  .w24 { animation: w24k 11.0s linear infinite; }
+  @keyframes w25k { 0.00% { opacity: 0 } 26.36% { opacity: 0 } 29.55% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w25 { animation: w25k 11.0s linear infinite; }
+  @keyframes w26k { 0.00% { stroke-dashoffset: 102.4 } 17.73% { stroke-dashoffset: 102.4 } 27.73% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 102.4 } 100.00% { stroke-dashoffset: 102.4 } }
+  .w26 { animation: w26k 11.0s linear infinite; }
+  @keyframes w27k { 0.00% { opacity: 0 } 27.73% { opacity: 0 } 30.91% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w27 { animation: w27k 11.0s linear infinite; }
+  @keyframes w28k { 0.00% { stroke-dashoffset: 117.0 } 19.09% { stroke-dashoffset: 117.0 } 29.09% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 117.0 } 100.00% { stroke-dashoffset: 117.0 } }
+  .w28 { animation: w28k 11.0s linear infinite; }
+  @keyframes w29k { 0.00% { opacity: 0 } 29.09% { opacity: 0 } 32.27% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w29 { animation: w29k 11.0s linear infinite; }
+  @keyframes w30k { 0.00% { stroke-dashoffset: 126.3 } 20.45% { stroke-dashoffset: 126.3 } 30.45% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 126.3 } 100.00% { stroke-dashoffset: 126.3 } }
+  .w30 { animation: w30k 11.0s linear infinite; }
+  @keyframes w31k { 0.00% { opacity: 0 } 30.45% { opacity: 0 } 33.64% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w31 { animation: w31k 11.0s linear infinite; }
+  @keyframes w32k { 0.00% { stroke-dashoffset: 214.3 } 21.82% { stroke-dashoffset: 214.3 } 31.82% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 214.3 } 100.00% { stroke-dashoffset: 214.3 } }
+  .w32 { animation: w32k 11.0s linear infinite; }
+  @keyframes w33k { 0.00% { opacity: 0 } 31.82% { opacity: 0 } 35.00% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w33 { animation: w33k 11.0s linear infinite; }
+  @keyframes w34k { 0.00% { stroke-dashoffset: 218.3 } 23.18% { stroke-dashoffset: 218.3 } 33.18% { stroke-dashoffset: 0 } 94.55% { stroke-dashoffset: 0 } 97.73% { stroke-dashoffset: 218.3 } 100.00% { stroke-dashoffset: 218.3 } }
+  .w34 { animation: w34k 11.0s linear infinite; }
+  @keyframes w35k { 0.00% { opacity: 0 } 33.18% { opacity: 0 } 36.36% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w35 { animation: w35k 11.0s linear infinite; }
+  @keyframes w36k { 0.00% { opacity: 0 } 40.00% { opacity: 0 } 43.18% { opacity: 1 } 94.55% { opacity: 1 } 97.73% { opacity: 0 } 100.00% { opacity: 0 } }
+  .w36 { animation: w36k 11.0s linear infinite; }
+</style>
+<rect x="0.5" y="0.5" width="999" height="399" rx="12" style="fill: var(--bg); stroke: var(--line)"/>
+<text x="28" y="38" font-size="20" font-weight="700">Do style instructions move models closer to Human?</text>
+<text x="28" y="60" font-size="13" class="muted">AMW distance to Human before (dot) and after (arrow tip) each instruction, Creative Writing (paper Figure 12).</text>
+
+<text x="178" y="102" font-size="14" font-weight="700" style="fill: var(--lexical)">Lexical</text><line x1="178" y1="330" x2="428" y2="330" style="stroke: var(--line)"/><text x="178" y="346" font-size="10.5" class="muted">0</text><text x="428" y="346" font-size="10.5" text-anchor="end" class="muted">7 ×10⁻³</text>
+<text x="164" y="144" font-size="11.5" text-anchor="end"><tspan font-weight="600">GPT-5.6 Sol</tspan> <tspan style="fill: #3b82f6">ODP</tspan></text>
+<circle cx="356.7" cy="140" r="4.5" style="fill: var(--muted)"/><line x1="356.7" y1="140" x2="362.3" y2="140" class="w0" style="stroke: #cf222e; stroke-width: 3; stroke-dasharray: 5.7; stroke-linecap: round"/>
+<path class="w1" d="M367.3,140 l-9,-6 l0,12 z" style="fill: #cf222e"/>
+<text x="164" y="178" font-size="11.5" text-anchor="end"><tspan font-weight="600">GPT-5.6 Sol</tspan> <tspan style="fill: #d97706">Humanizer</tspan></text>
+<circle cx="356.7" cy="174" r="4.5" style="fill: var(--muted)"/><line x1="356.7" y1="174" x2="409.5" y2="174" class="w2" style="stroke: #cf222e; stroke-width: 3; stroke-dasharray: 52.8; stroke-linecap: round"/>
+<path class="w3" d="M414.5,174 l-9,-6 l0,12 z" style="fill: #cf222e"/>
+<text x="164" y="212" font-size="11.5" text-anchor="end"><tspan font-weight="600">GPT-5.6 Sol</tspan> <tspan style="fill: #22c55e">StopSlop</tspan></text>
+<circle cx="356.7" cy="208" r="4.5" style="fill: var(--muted)"/><line x1="356.7" y1="208" x2="397.9" y2="208" class="w4" style="stroke: #cf222e; stroke-width: 3; stroke-dasharray: 41.2; stroke-linecap: round"/>
+<path class="w5" d="M402.9,208 l-9,-6 l0,12 z" style="fill: #cf222e"/>
+<text x="164" y="246" font-size="11.5" text-anchor="end"><tspan font-weight="600">Claude Opus 5</tspan> <tspan style="fill: #3b82f6">ODP</tspan></text>
+<circle cx="336.8" cy="242" r="4.5" style="fill: var(--muted)"/><line x1="336.8" y1="242" x2="337.6" y2="242" class="w6" style="stroke: #cf222e; stroke-width: 3; stroke-dasharray: 0.9; stroke-linecap: round"/>
+<path class="w7" d="M342.6,242 l-9,-6 l0,12 z" style="fill: #cf222e"/>
+<text x="164" y="280" font-size="11.5" text-anchor="end"><tspan font-weight="600">Claude Opus 5</tspan> <tspan style="fill: #d97706">Humanizer</tspan></text>
+<circle cx="336.8" cy="276" r="4.5" style="fill: var(--muted)"/><line x1="336.8" y1="276" x2="311.9" y2="276" class="w8" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 24.8; stroke-linecap: round"/>
+<path class="w9" d="M306.9,276 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<text x="164" y="314" font-size="11.5" text-anchor="end"><tspan font-weight="600">Claude Opus 5</tspan> <tspan style="fill: #22c55e">StopSlop</tspan></text>
+<circle cx="336.8" cy="310" r="4.5" style="fill: var(--muted)"/><line x1="336.8" y1="310" x2="315.2" y2="310" class="w10" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 21.6; stroke-linecap: round"/>
+<path class="w11" d="M310.2,310 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<text x="460" y="102" font-size="14" font-weight="700" style="fill: var(--sentence)">Sentence</text><line x1="460" y1="330" x2="710" y2="330" style="stroke: var(--line)"/><text x="460" y="346" font-size="10.5" class="muted">0</text><text x="710" y="346" font-size="10.5" text-anchor="end" class="muted">16 ×10⁻³</text>
+<circle cx="665.7" cy="140" r="4.5" style="fill: var(--muted)"/><line x1="665.7" y1="140" x2="637.2" y2="140" class="w12" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 28.5; stroke-linecap: round"/>
+<path class="w13" d="M632.2,140 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<circle cx="665.7" cy="174" r="4.5" style="fill: var(--muted)"/><line x1="665.7" y1="174" x2="691.5" y2="174" class="w14" style="stroke: #cf222e; stroke-width: 3; stroke-dasharray: 25.8; stroke-linecap: round"/>
+<path class="w15" d="M696.5,174 l-9,-6 l0,12 z" style="fill: #cf222e"/>
+<circle cx="665.7" cy="208" r="4.5" style="fill: var(--muted)"/><line x1="665.7" y1="208" x2="612.3" y2="208" class="w16" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 53.3; stroke-linecap: round"/>
+<path class="w17" d="M607.3,208 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<circle cx="548.1" cy="242" r="4.5" style="fill: var(--muted)"/><line x1="548.1" y1="242" x2="539.1" y2="242" class="w18" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 8.9; stroke-linecap: round"/>
+<path class="w19" d="M534.1,242 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<circle cx="548.1" cy="276" r="4.5" style="fill: var(--muted)"/><line x1="548.1" y1="276" x2="514.4" y2="276" class="w20" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 33.7; stroke-linecap: round"/>
+<path class="w21" d="M509.4,276 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<circle cx="548.1" cy="310" r="4.5" style="fill: var(--muted)"/><line x1="548.1" y1="310" x2="509.3" y2="310" class="w22" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 38.8; stroke-linecap: round"/>
+<path class="w23" d="M504.3,310 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<text x="742" y="102" font-size="14" font-weight="700" style="fill: var(--paragraph)">Paragraph</text><line x1="742" y1="330" x2="992" y2="330" style="stroke: var(--line)"/><text x="742" y="346" font-size="10.5" class="muted">0</text><text x="992" y="346" font-size="10.5" text-anchor="end" class="muted">35 ×10⁻³</text>
+<circle cx="892.5" cy="140" r="4.5" style="fill: var(--muted)"/><line x1="892.5" y1="140" x2="832.6" y2="140" class="w24" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 59.9; stroke-linecap: round"/>
+<path class="w25" d="M827.6,140 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<circle cx="892.5" cy="174" r="4.5" style="fill: var(--muted)"/><line x1="892.5" y1="174" x2="790.2" y2="174" class="w26" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 102.4; stroke-linecap: round"/>
+<path class="w27" d="M785.2,174 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<circle cx="892.5" cy="208" r="4.5" style="fill: var(--muted)"/><line x1="892.5" y1="208" x2="775.5" y2="208" class="w28" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 117.0; stroke-linecap: round"/>
+<path class="w29" d="M770.5,208 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<circle cx="973.5" cy="242" r="4.5" style="fill: var(--muted)"/><line x1="973.5" y1="242" x2="847.2" y2="242" class="w30" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 126.3; stroke-linecap: round"/>
+<path class="w31" d="M842.2,242 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<circle cx="973.5" cy="276" r="4.5" style="fill: var(--muted)"/><line x1="973.5" y1="276" x2="759.2" y2="276" class="w32" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 214.3; stroke-linecap: round"/>
+<path class="w33" d="M754.2,276 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<circle cx="973.5" cy="310" r="4.5" style="fill: var(--muted)"/><line x1="973.5" y1="310" x2="755.1" y2="310" class="w34" style="stroke: #1a7f37; stroke-width: 3; stroke-dasharray: 218.3; stroke-linecap: round"/>
+<path class="w35" d="M750.1,310 l9,-6 l0,12 z" style="fill: #1a7f37"/>
+<text x="500.0" y="378" font-size="14" font-weight="600" text-anchor="middle" class="w36">Distances fall in all six pairs at the paragraph level, in five at the sentence level, in two at the lexical level</text>
+</svg>

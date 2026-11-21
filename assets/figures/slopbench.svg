@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" role="img" aria-label="Spearman correlation between rankings from 1-50% of the data and full-data rankings for 20 models (paper Figure 15). At 5%, the SlopBench budget, it is 0.917 (lexical), 0.928 (sentence) and 0.935 (paragraph).">
+<title>Spearman correlation between rankings from 1-50% of the data and full-data rankings for 20 models (paper Figure 15). At 5%, the SlopBench budget, it is 0.917 (lexical), 0.928 (sentence) and 0.935 (paragraph).</title>
+<defs><marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--muted)"/></marker></defs>
+<style>
+  :root {
+    --bg: #ffffff; --card: #f6f8fa; --line: #d0d7de; --text: #1f2328; --muted: #59636e; --faint: #eaeef2;
+    --lexical: #9a6700; --sentence: #0969da; --paragraph: #8250df; --human: #8c959f;
+    --lexical-soft: #fff1b8; --sentence-soft: #d6ebff; --paragraph-soft: #efe2ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --card: #161b22; --line: #30363d; --text: #e6edf3; --muted: #9198a1; --faint: #21262d;
+      --lexical: #d29922; --sentence: #4493f8; --paragraph: #a371f7; --human: #6e7681;
+      --lexical-soft: #3a2e0b; --sentence-soft: #12304f; --paragraph-soft: #2e2150;
+    }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: var(--text); }
+  .serif { font-family: Georgia, 'Times New Roman', serif; }
+  .muted { fill: var(--muted); }
+  .card { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+  .grow { transform-box: fill-box; transform-origin: left center; }
+  .pop { transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  @keyframes b0k { 0.00% { opacity: 0 } 13.33% { opacity: 0 } 17.22% { opacity: 1 } 93.33% { opacity: 1 } 97.22% { opacity: 0 } 100.00% { opacity: 0 } }
+  .b0 { animation: b0k 9.0s linear infinite; }
+  @keyframes b1k { 0.00% { stroke-dashoffset: 545.9px } 4.44% { stroke-dashoffset: 545.9px } 33.33% { stroke-dashoffset: 0px } 93.33% { stroke-dashoffset: 0px } 97.22% { stroke-dashoffset: 545.9px } 100.00% { stroke-dashoffset: 545.9px } }
+  .b1 { animation: b1k 9.0s linear infinite; }
+  @keyframes b2k { 0.00% { opacity: 0; transform: scale(0) } 4.44% { opacity: 0; transform: scale(0) } 6.67% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b2 { animation: b2k 9.0s linear infinite; }
+  @keyframes b3k { 0.00% { opacity: 0; transform: scale(0) } 9.56% { opacity: 0; transform: scale(0) } 11.79% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b3 { animation: b3k 9.0s linear infinite; }
+  @keyframes b4k { 0.00% { opacity: 0; transform: scale(0) } 16.33% { opacity: 0; transform: scale(0) } 18.55% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b4 { animation: b4k 9.0s linear infinite; }
+  @keyframes b5k { 0.00% { opacity: 0; transform: scale(0) } 21.45% { opacity: 0; transform: scale(0) } 23.67% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b5 { animation: b5k 9.0s linear infinite; }
+  @keyframes b6k { 0.00% { opacity: 0; transform: scale(0) } 29.56% { opacity: 0; transform: scale(0) } 31.78% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b6 { animation: b6k 9.0s linear infinite; }
+  @keyframes b7k { 0.00% { opacity: 0; transform: scale(0) } 33.33% { opacity: 0; transform: scale(0) } 35.56% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b7 { animation: b7k 9.0s linear infinite; }
+  @keyframes b8k { 0.00% { stroke-dashoffset: 606.2px } 4.44% { stroke-dashoffset: 606.2px } 33.33% { stroke-dashoffset: 0px } 93.33% { stroke-dashoffset: 0px } 97.22% { stroke-dashoffset: 606.2px } 100.00% { stroke-dashoffset: 606.2px } }
+  .b8 { animation: b8k 9.0s linear infinite; }
+  @keyframes b9k { 0.00% { opacity: 0; transform: scale(0) } 4.44% { opacity: 0; transform: scale(0) } 6.67% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b9 { animation: b9k 9.0s linear infinite; }
+  @keyframes b10k { 0.00% { opacity: 0; transform: scale(0) } 9.56% { opacity: 0; transform: scale(0) } 11.79% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b10 { animation: b10k 9.0s linear infinite; }
+  @keyframes b11k { 0.00% { opacity: 0; transform: scale(0) } 16.33% { opacity: 0; transform: scale(0) } 18.55% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b11 { animation: b11k 9.0s linear infinite; }
+  @keyframes b12k { 0.00% { opacity: 0; transform: scale(0) } 21.45% { opacity: 0; transform: scale(0) } 23.67% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b12 { animation: b12k 9.0s linear infinite; }
+  @keyframes b13k { 0.00% { opacity: 0; transform: scale(0) } 29.56% { opacity: 0; transform: scale(0) } 31.78% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b13 { animation: b13k 9.0s linear infinite; }
+  @keyframes b14k { 0.00% { opacity: 0; transform: scale(0) } 33.33% { opacity: 0; transform: scale(0) } 35.56% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b14 { animation: b14k 9.0s linear infinite; }
+  @keyframes b15k { 0.00% { stroke-dashoffset: 534.5px } 4.44% { stroke-dashoffset: 534.5px } 33.33% { stroke-dashoffset: 0px } 93.33% { stroke-dashoffset: 0px } 97.22% { stroke-dashoffset: 534.5px } 100.00% { stroke-dashoffset: 534.5px } }
+  .b15 { animation: b15k 9.0s linear infinite; }
+  @keyframes b16k { 0.00% { opacity: 0; transform: scale(0) } 4.44% { opacity: 0; transform: scale(0) } 6.67% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b16 { animation: b16k 9.0s linear infinite; }
+  @keyframes b17k { 0.00% { opacity: 0; transform: scale(0) } 9.56% { opacity: 0; transform: scale(0) } 11.79% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b17 { animation: b17k 9.0s linear infinite; }
+  @keyframes b18k { 0.00% { opacity: 0; transform: scale(0) } 16.33% { opacity: 0; transform: scale(0) } 18.55% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b18 { animation: b18k 9.0s linear infinite; }
+  @keyframes b19k { 0.00% { opacity: 0; transform: scale(0) } 21.45% { opacity: 0; transform: scale(0) } 23.67% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b19 { animation: b19k 9.0s linear infinite; }
+  @keyframes b20k { 0.00% { opacity: 0; transform: scale(0) } 29.56% { opacity: 0; transform: scale(0) } 31.78% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b20 { animation: b20k 9.0s linear infinite; }
+  @keyframes b21k { 0.00% { opacity: 0; transform: scale(0) } 33.33% { opacity: 0; transform: scale(0) } 35.56% { opacity: 1; transform: scale(1) } 93.33% { opacity: 1; transform: scale(1) } 95.56% { opacity: 0; transform: scale(0) } 100.00% { opacity: 0; transform: scale(0) } }
+  .b21 { animation: b21k 9.0s linear infinite; }
+  @keyframes b22k { 0.00% { opacity: 0; transform: translateX(-10px) } 23.00% { opacity: 0; transform: translateX(-10px) } 26.89% { opacity: 1; transform: translateX(0px) } 93.33% { opacity: 1; transform: translateX(0px) } 97.22% { opacity: 0; transform: translateX(-10px) } 100.00% { opacity: 0; transform: translateX(-10px) } }
+  .b22 { animation: b22k 9.0s linear infinite; }
+  @keyframes b23k { 0.00% { opacity: 0; transform: translateX(-10px) } 26.33% { opacity: 0; transform: translateX(-10px) } 30.22% { opacity: 1; transform: translateX(0px) } 93.33% { opacity: 1; transform: translateX(0px) } 97.22% { opacity: 0; transform: translateX(-10px) } 100.00% { opacity: 0; transform: translateX(-10px) } }
+  .b23 { animation: b23k 9.0s linear infinite; }
+  @keyframes b24k { 0.00% { opacity: 0; transform: translateX(-10px) } 29.66% { opacity: 0; transform: translateX(-10px) } 33.55% { opacity: 1; transform: translateX(0px) } 93.33% { opacity: 1; transform: translateX(0px) } 97.22% { opacity: 0; transform: translateX(-10px) } 100.00% { opacity: 0; transform: translateX(-10px) } }
+  .b24 { animation: b24k 9.0s linear infinite; }
+</style>
+<rect x="0.5" y="0.5" width="999" height="379" rx="12" style="fill: var(--bg); stroke: var(--line)"/>
+<text x="28" y="38" font-size="20" font-weight="700">SlopBench: 5% of the data recovers the full-data ranking</text>
+<text x="28" y="60" font-size="13" class="muted">Spearman ρ between rankings from a fraction of the data and from all of it, 20 models (paper Figure 15).</text>
+
+<line x1="90" y1="296.4" x2="620" y2="296.4" style="stroke: var(--faint)"/><text x="80" y="300.4" font-size="11" text-anchor="end" class="muted">0.6</text>
+<line x1="90" y1="249.3" x2="620" y2="249.3" style="stroke: var(--faint)"/><text x="80" y="253.3" font-size="11" text-anchor="end" class="muted">0.7</text>
+<line x1="90" y1="202.2" x2="620" y2="202.2" style="stroke: var(--faint)"/><text x="80" y="206.2" font-size="11" text-anchor="end" class="muted">0.8</text>
+<line x1="90" y1="155.1" x2="620" y2="155.1" style="stroke: var(--faint)"/><text x="80" y="159.1" font-size="11" text-anchor="end" class="muted">0.9</text>
+<line x1="90" y1="108.0" x2="620" y2="108.0" style="stroke: var(--faint)"/><text x="80" y="112.0" font-size="11" text-anchor="end" class="muted">1.0</text>
+<text x="90.0" y="340" font-size="11" text-anchor="middle" class="muted">1%</text>
+<text x="183.9" y="340" font-size="11" text-anchor="middle" class="muted">2%</text>
+<text x="308.0" y="340" font-size="11" text-anchor="middle" class="muted">5%</text>
+<text x="402.0" y="340" font-size="11" text-anchor="middle" class="muted">10%</text>
+<text x="550.8" y="340" font-size="11" text-anchor="middle" class="muted">30%</text>
+<text x="620.0" y="340" font-size="11" text-anchor="middle" class="muted">50%</text>
+<text x="355.0" y="362" font-size="12" text-anchor="middle" class="muted">share of the data (log scale)</text><text x="38" y="214.0" font-size="12" text-anchor="middle" class="muted" transform="rotate(-90 38 214.0)">Spearman ρ</text>
+<rect x="292.0" y="94" width="32" height="234" rx="6" class="b0" style="fill: var(--sentence-soft)"/><text x="308.0" y="88" font-size="12" font-weight="700" text-anchor="middle" class="b0" style="fill: var(--sentence)">SlopBench</text>
+<polyline points="90.0,203.2 183.9,150.4 308.0,147.1 402.0,143.3 550.8,141.9 620.0,141.4" class="b1" style="fill: none; stroke: var(--lexical); stroke-width: 2.6; stroke-dasharray: 545.9px; stroke-dashoffset: 0px; stroke-linejoin: round"/>
+<circle cx="90.0" cy="203.2" r="3.5" class="b2 pop" style="fill: var(--lexical)"/>
+<circle cx="183.9" cy="150.4" r="3.5" class="b3 pop" style="fill: var(--lexical)"/>
+<circle cx="308.0" cy="147.1" r="5.5" class="b4 pop" style="fill: var(--lexical)"/>
+<circle cx="402.0" cy="143.3" r="3.5" class="b5 pop" style="fill: var(--lexical)"/>
+<circle cx="550.8" cy="141.9" r="3.5" class="b6 pop" style="fill: var(--lexical)"/>
+<circle cx="620.0" cy="141.4" r="3.5" class="b7 pop" style="fill: var(--lexical)"/>
+<text x="630" y="150.0" font-size="12" font-weight="600" style="fill: var(--lexical)">Lexical</text>
+<polyline points="90.0,296.0 183.9,158.9 308.0,141.9 402.0,130.6 550.8,125.9 620.0,124.5" class="b8" style="fill: none; stroke: var(--sentence); stroke-width: 2.6; stroke-dasharray: 606.2px; stroke-dashoffset: 0px; stroke-linejoin: round"/>
+<circle cx="90.0" cy="296.0" r="3.5" class="b9 pop" style="fill: var(--sentence)"/>
+<circle cx="183.9" cy="158.9" r="3.5" class="b10 pop" style="fill: var(--sentence)"/>
+<circle cx="308.0" cy="141.9" r="5.5" class="b11 pop" style="fill: var(--sentence)"/>
+<circle cx="402.0" cy="130.6" r="3.5" class="b12 pop" style="fill: var(--sentence)"/>
+<circle cx="550.8" cy="125.9" r="3.5" class="b13 pop" style="fill: var(--sentence)"/>
+<circle cx="620.0" cy="124.5" r="3.5" class="b14 pop" style="fill: var(--sentence)"/>
+<text x="630" y="135.0" font-size="12" font-weight="600" style="fill: var(--sentence)">Sentence</text>
+<polyline points="90.0,164.1 183.9,156.1 308.0,138.6 402.0,130.6 550.8,123.5 620.0,116.0" class="b15" style="fill: none; stroke: var(--paragraph); stroke-width: 2.6; stroke-dasharray: 534.5px; stroke-dashoffset: 0px; stroke-linejoin: round"/>
+<circle cx="90.0" cy="164.1" r="3.5" class="b16 pop" style="fill: var(--paragraph)"/>
+<circle cx="183.9" cy="156.1" r="3.5" class="b17 pop" style="fill: var(--paragraph)"/>
+<circle cx="308.0" cy="138.6" r="5.5" class="b18 pop" style="fill: var(--paragraph)"/>
+<circle cx="402.0" cy="130.6" r="3.5" class="b19 pop" style="fill: var(--paragraph)"/>
+<circle cx="550.8" cy="123.5" r="3.5" class="b20 pop" style="fill: var(--paragraph)"/>
+<circle cx="620.0" cy="116.0" r="3.5" class="b21 pop" style="fill: var(--paragraph)"/>
+<text x="630" y="120.0" font-size="12" font-weight="600" style="fill: var(--paragraph)">Paragraph</text>
+<text x="720" y="116" font-size="13" font-weight="700">At 5%</text><text x="720" y="136" font-size="12" class="muted">500 responses per domain, 5,000 per model</text>
+<g class="b22"><text x="720" y="184" font-size="30" font-weight="700" style="fill: var(--lexical)">0.917</text><text x="820" y="180" font-size="13">Lexical</text></g>
+<g class="b23"><text x="720" y="238" font-size="30" font-weight="700" style="fill: var(--sentence)">0.928</text><text x="820" y="234" font-size="13">Sentence</text></g>
+<g class="b24"><text x="720" y="292" font-size="30" font-weight="700" style="fill: var(--paragraph)">0.935</text><text x="820" y="288" font-size="13">Paragraph</text></g>
+</svg>
