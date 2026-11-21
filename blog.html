@@ -48,9 +48,9 @@
     its answers, and people answering the same prompts almost never do, that pattern is a fingerprint of the model
     rather than of the task. We call such a pattern a <em>Slop pattern</em>.</p>
 
-  <figure class="wide">
+  <figure>
     <img src="assets/figures/patterns.svg" alt="Four Slop patterns in Creative Writing, out of 10,000 stories per source: the em dash in 99.23% of Kimi K3 stories vs 2.31% of human stories; a divider, a short paragraph and two longer paragraphs in 34.17% of Claude Opus 5 stories vs 0.24%; 'When he finished, she was quiet for a long time' in 1,128 Claude Opus 5.5 stories vs one human story; 'For a moment, neither of us spoke' in 1,178 GPT-6 Astra stories vs 2.">
-    <figcaption><b>Figure 1.</b> Four Slop patterns in Creative Writing. Each source wrote 10,000 stories for the
+    <figcaption>Four Slop patterns in Creative Writing. Each source wrote 10,000 stories for the
       same prompts. Ratios are the raw ratio of story counts, so a pattern seen in one human story and 1,128 model
       stories shows 1,128×; SlopDetector itself selects patterns with a smoothed ratio and its lower confidence
       bound.</figcaption>
@@ -77,7 +77,7 @@
     vector says how far a model's habits are from human writing.</p>
   <figure>
     <img src="assets/figures/overview.svg" alt="SlopDetector pipeline: the same prompts answered by models and humans, split into units at three levels, overused patterns kept, each source turned into a pattern vector, vectors compared with the human one.">
-    <figcaption><b>Figure 2.</b> From answers to distances.</figcaption>
+    <figcaption>From answers to distances.</figcaption>
   </figure>
 
   <h2>Every model has thousands of habits</h2>
@@ -86,7 +86,7 @@
     common in the model than in people, the models average <b>13,947.8 lexical patterns, 390.8 sentence constructions
     and 58.0 paragraph patterns</b>. The curves fall slowly: these are not a few quirks but a large, structured
     vocabulary of habits.</p>
-  <figure class="wide"><img src="assets/figures/threshold.svg" alt="Number of Slop patterns with a model/human frequency ratio of at least x for five models across ten domains."></figure>
+  <figure><img src="assets/figures/threshold.svg" alt="Number of Slop patterns with a model/human frequency ratio of at least x for five models across ten domains."></figure>
 
   <h2>Habits run in families</h2>
   <p>If the patterns were noise, models would not cluster. They do. Building a neighbor-joining tree from the
@@ -118,6 +118,9 @@
     measured how much each source's pattern use changes between its own ten domains. Averaged over models, the change
     is <b>10.1, 14.3 and 10.2 times Human's</b> at the lexical, sentence and paragraph levels. Models carry the same
     phrases, constructions and layouts from one task to the next.</p>
+  <figure><img src="assets/figures/domains.svg" alt="Mean cross-domain distance of each domain, averaged over 62 models and for Human."></figure>
+  <p>The domains that stand apart are not the same for models and people. For models, Student Essay, Creative Writing
+    and Peer Review differ most from the rest; for humans, Peer Review does. And per source, the gap is large:</p>
   <figure><img src="assets/figures/spread.svg" alt="Mean cross-domain distance of 62 models relative to Human."></figure>
 
   <h2>Can you prompt the slop away?</h2>
@@ -143,7 +146,9 @@
     farther from Human than their base models at every level, with OLMo 3 7B Instruct's paragraph distance 11.66
     times its base model's. (The patterns were found from post-trained models, so base models are expected to use
     them less; the size of the gap is the interesting part.)</p>
-  <figure><img src="assets/figures/evolution.svg" alt="Paired AMW distances to Human for thinking, agent harness and post-training configurations."></figure>
+  <figure><img src="assets/figures/evolution_thinking.svg" alt="AMW distance to Human for seven models without and with thinking in Creative Writing."></figure>
+  <figure><img src="assets/figures/evolution_harness.svg" alt="AMW distance to Human for three models called directly and inside an agent harness."></figure>
+  <figure><img src="assets/figures/evolution_posttraining.svg" alt="AMW distance to Human for base models and nine post-trained versions."></figure>
 
   <h2>A cheaper benchmark, and a pattern bank</h2>
   <p>Generating 100,000 answers per model is expensive. Rerunning everything on 5% of the data (500 answers per

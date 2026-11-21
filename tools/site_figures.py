@@ -117,7 +117,7 @@ def threshold() -> str:
     body = [
         header(
             "How many Slop patterns does a model have?",
-            "All ten domains: patterns whose model/human frequency ratio is at least x, for five models (paper Figure 1).",
+            "All ten domains: patterns whose model/human frequency ratio is at least x, for five models.",
         )
     ]
     pw, ph, top, left0 = 270, 220, 108, 70
@@ -225,7 +225,7 @@ def trees() -> str:
     body = [
         header(
             "Models cluster by family; Human sits with older open models",
-            "Neighbor-joining tree of 62 models and Human from Overall distances, all three levels combined (paper Figure 7d).",
+            "Neighbor-joining tree of 62 models and Human from Overall distances, all three levels combined.",
         )
     ]
     for d in range(max_d + 1):
@@ -310,7 +310,7 @@ def similarity() -> str:
     body = [
         header(
             "Which models write alike?",
-            "Rank of each candidate by distance to six reference models in Creative Writing (1 = closest; paper Figure 9).",
+            "Rank of each candidate by distance to six reference models in Creative Writing (1 = closest).",
         )
     ]
     x0, y0, cw, ch = 140, 200, 38, 30
@@ -403,7 +403,7 @@ def spread() -> str:
     body = [
         header(
             "Humans adapt to the domain; models keep their habits",
-            "Each model's mean distance between its own ten domains, divided by Human's (paper Figure 11).",
+            "Each model's mean distance between its own ten domains, divided by Human's.",
         )
     ]
     x0, x1 = 160, 940
@@ -480,7 +480,7 @@ def deslop_patterns() -> str:
         header(
             "Style instructions remove layout habits and add word habits",
             "Slop patterns no longer selected (left) and newly selected (right) after adding each instruction, "
-            "Creative Writing (paper Figure 13).",
+            "Creative Writing.",
         )
     ]
     panels = PAPER[13]["panels"]
@@ -545,7 +545,7 @@ def deslop_distance() -> str:
     body = [
         header(
             "Do style instructions move models closer to Human?",
-            "AMW distance to Human before (dot) and after (arrow tip) each instruction, Creative Writing (paper Figure 12).",
+            "AMW distance to Human before (dot) and after (arrow tip) each instruction, Creative Writing.",
         )
     ]
     panels = PAPER[12]["panels"]
@@ -610,83 +610,144 @@ def deslop_distance() -> str:
 
 
 # ---- Figure 14: thinking, harnesses, post-training ------------------------------------------------------------
-def evolution() -> str:
-    T = 13.0
-    tl = Timeline(T, "e")
-    e = PAPER[14]["panels"]
-    groups = [
-        ("Thinking (Creative Writing)", "non_thinking", "thinking", "non-thinking → thinking", e[0]["rows"]),
-        ("Agent harness (10 domains)", "direct", "harness", "direct API → agent harness", e[1]["rows"]),
-        ("Post-training (10 domains)", "base", "post_training", "base → post-trained", e[2]["rows"]),
-    ]
-    rh, gap, top = 21, 40, 118
-    H = top + sum(len(g[4]) for g in groups) * rh + len(groups) * gap + 40
+EVOLUTION = [
+    (
+        "Thinking makes final answers less human-like",
+        "Creative Writing: AMW distance to Human without and with thinking; each column has its own scale.",
+        "non_thinking", "thinking", "non-thinking → thinking", 0,
+        "In Creative Writing, all seven thinking configurations of Qwen 3.5 and Gemma 4 are farther from Human than "
+        "their non-thinking versions at all three levels.",
+    ),
+    (
+        "Agent harnesses bring answers closer to human writing",
+        "Ten domains: AMW distance to Human for a direct API call and the same model inside an agent harness.",
+        "direct", "harness", "direct API → agent harness", 1,
+        "Across ten domains, Claude Sonnet 5.5 in Claude Code, GPT-6.1 Sol in Codex CLI and GLM-5.3 in ZCode are "
+        "closer to Human in sentence and paragraph patterns than the same models called directly.",
+    ),
+    (
+        "Post-training moves models away from human writing",
+        "Ten domains: AMW distance to Human for a base model and its post-trained versions.",
+        "base", "post_training", "base → post-trained", 2,
+        "Across ten domains, all nine post-trained models are farther from Human than their base models at all three "
+        "levels, most of all in paragraph layout.",
+    ),
+]
+
+
+def evolution_part(k: int) -> str:
+    title, sub, a_key, b_key, legend_txt, idx, alt = EVOLUTION[k]
+    rows = PAPER[14]["panels"][idx]["rows"]
+    T = 9.0
+    tl = Timeline(T, f"e{k}")
+    rh, top = 26, 128
     W = 1000
-    body = [
-        header(
-            "Thinking and post-training move models away from Human; harnesses move them closer",
-            "AMW distance to Human for paired configurations; each column has its own scale (paper Figure 14).",
-        )
-    ]
+    H = top + len(rows) * rh + 64
+    body = [header(title, sub)]
     x_label, cw, c0 = 215, 245, 250
     for j, lv in enumerate(LEVELS):
         body.append(
-            f'<text x="{c0 + j * cw + cw / 2 - 20}" y="{top - 22}" font-size="14" font-weight="700" text-anchor="middle" '
-            f'style="fill: var(--{lv})">{LEVEL_NAME[lv]}</text>'
+            f'<text x="{c0 + j * cw + (cw - 60) / 2:.0f}" y="{top - 22}" font-size="14" font-weight="700" '
+            f'text-anchor="middle" style="fill: var(--{lv})">{LEVEL_NAME[lv]}</text>'
         )
-    y = top
-    for gi, (title, a_key, b_key, legend_txt, rows) in enumerate(groups):
-        t0 = 0.4 + 3.6 * gi
-        head = tl.show(t0)
-        body.append(
-            f'<g class="{head}"><text x="20" y="{y + 4}" font-size="13" font-weight="700">{esc(title)}</text>'
-            f'<text x="{x_label + 3 * cw + 20}" y="{y + 4}" font-size="11" text-anchor="end" class="muted">{esc(legend_txt)}</text></g>'
-        )
-        y += 14
-        for j, lv in enumerate(LEVELS):
-            vals = [r[lv][k] for r in rows for k in (a_key, b_key)]
-            lo, hi = min(vals), max(vals)
-            span = hi - lo or 1
-            lo, hi = lo - 0.08 * span, hi + 0.08 * span
-            for k, r in enumerate(rows):
-                yy = y + k * rh + 10
-                a, b = r[lv][a_key], r[lv][b_key]
-                xa = c0 + j * cw + (a - lo) / (hi - lo) * (cw - 60)
-                xb = c0 + j * cw + (b - lo) / (hi - lo) * (cw - 60)
-                up = b > a
-                col = "#cf222e" if up else "#1a7f37"
-                n = abs(xb - xa)
-                st = t0 + 0.5 + 0.08 * k
-                dash = tl.grow(st, 0.9, prop="stroke-dashoffset", a=f"{n:.1f}", b="0")
-                dot = tl.show(t0 + 0.2)
-                end = tl.show(st + 0.85)
+    for j, lv in enumerate(LEVELS):
+        vals = [r[lv][key] for r in rows for key in (a_key, b_key)]
+        lo, hi = min(vals), max(vals)
+        span = hi - lo or 1
+        lo, hi = lo - 0.08 * span, hi + 0.08 * span
+        for i, r in enumerate(rows):
+            yy = top + i * rh + 10
+            a, b = r[lv][a_key], r[lv][b_key]
+            xa = c0 + j * cw + (a - lo) / (hi - lo) * (cw - 60)
+            xb = c0 + j * cw + (b - lo) / (hi - lo) * (cw - 60)
+            col = "#cf222e" if b > a else "#1a7f37"
+            n = abs(xb - xa)
+            st = 0.9 + 0.12 * i + 0.25 * j
+            dash = tl.grow(st, 0.9, prop="stroke-dashoffset", a=f"{n:.1f}", b="0")
+            dot = tl.show(0.3 + 0.05 * i)
+            end = tl.show(st + 0.85)
+            body.append(
+                f'<circle class="{dot}" cx="{xa:.1f}" cy="{yy}" r="4.5" style="fill: var(--bg); stroke: var(--muted); stroke-width: 1.6"/>'
+                f'<line class="{dash}" x1="{xa:.1f}" y1="{yy}" x2="{xb:.1f}" y2="{yy}" '
+                f'style="stroke: {col}; stroke-width: 2.6; stroke-dasharray: {n:.1f}"/>'
+                f'<circle class="{end}" cx="{xb:.1f}" cy="{yy}" r="5" style="fill: {col}"/>'
+            )
+            if j == 2:
+                lab = tl.show(st + 1.0)
                 body.append(
-                    f'<circle class="{dot}" cx="{xa:.1f}" cy="{yy}" r="4" style="fill: var(--bg); stroke: var(--muted); stroke-width: 1.6"/>'
-                    f'<line class="{dash}" x1="{xa:.1f}" y1="{yy}" x2="{xb:.1f}" y2="{yy}" '
-                    f'style="stroke: {col}; stroke-width: 2.4; stroke-dasharray: {n:.1f}"/>'
-                    f'<circle class="{end}" cx="{xb:.1f}" cy="{yy}" r="4.5" style="fill: {col}"/>'
+                    f'<text class="{lab}" x="{W - 18}" y="{yy + 4}" font-size="11" text-anchor="end" '
+                    f'style="fill: {col}">{r[lv]["change_pct"]:+.0f}%</text>'
                 )
-                if j == 2:
-                    pct = r[lv]["change_pct"]
-                    lab = tl.show(st + 1.0)
-                    body.append(
-                        f'<text class="{lab}" x="{W - 18}" y="{yy + 4}" font-size="10.5" text-anchor="end" '
-                        f'style="fill: {col}">{pct:+.0f}%</text>'
-                    )
-        for k, r in enumerate(rows):
-            yy = y + k * rh + 10
-            body.append(f'<text x="{x_label}" y="{yy + 4}" font-size="11.5" text-anchor="end">{esc(r["pair"])}</text>')
-        y += len(rows) * rh + gap - 14
+    for i, r in enumerate(rows):
+        body.append(f'<text x="{x_label}" y="{top + i * rh + 14}" font-size="12.5" text-anchor="end">{esc(r["pair"])}</text>')
+    body.append(
+        f'<text x="{W / 2}" y="{H - 18}" font-size="11.5" text-anchor="middle" class="muted">'
+        f"open dot → filled dot: {esc(legend_txt)} · red: farther from Human · green: closer · "
+        "right column: paragraph change</text>"
+    )
+    return svg(W, H, alt, tl.css(), "\n".join(body))
+
+
+def evolution_thinking() -> str:
+    return evolution_part(0)
+
+
+def evolution_harness() -> str:
+    return evolution_part(1)
+
+
+def evolution_posttraining() -> str:
+    return evolution_part(2)
+
+
+# ---- Section 6: which domains are most distinctive -------------------------------------------------------------
+def domains() -> str:
+    W, T = 1000, 9.0
+    tl = Timeline(T, "m")
+    rows = PAPER[10]["panels"][0]["rows"]
+    rows = sorted(rows, key=lambda r: -r["model_mean_x1e-3"])
+    top, rh = 120, 34
+    H = top + len(rows) * rh + 56
+    body = [
+        header(
+            "Each domain has its own patterns, for models more than for people",
+            "Mean All-level AMW distance between a domain and the other nine, averaged over 62 models, and for Human.",
+        )
+    ]
+    x0, x1 = 190, 900
+    hi = max(r["model_mean_x1e-3"] for r in rows) * 1.08
+
+    def fx(v):
+        return x0 + v / hi * (x1 - x0)
+
+    for v in range(0, int(hi) + 1):
+        body.append(
+            f'<line x1="{fx(v):.1f}" y1="{top - 8}" x2="{fx(v):.1f}" y2="{top + len(rows) * rh}" style="stroke: var(--faint)"/>'
+            f'<text x="{fx(v):.1f}" y="{top + len(rows) * rh + 16}" font-size="11" text-anchor="middle" class="muted">{v}</text>'
+        )
+    for i, r in enumerate(rows):
+        y = top + i * rh
+        m, h = r["model_mean_x1e-3"], r["human_x1e-3"]
+        g1 = tl.grow(0.4 + 0.12 * i, 1.0)
+        g2 = tl.grow(1.4 + 0.12 * i, 0.6)
+        lab = tl.show(1.6 + 0.12 * i)
+        body.append(
+            f'<text x="{x0 - 12}" y="{y + 15}" font-size="13" text-anchor="end">{esc(r["domain"])}</text>'
+            f'<rect x="{x0}" y="{y + 2}" width="{fx(m) - x0:.1f}" height="14" rx="3" class="{g1} grow" style="fill: var(--sentence)"/>'
+            f'<rect x="{x0}" y="{y + 19}" width="{max(fx(h) - x0, 2):.1f}" height="8" rx="2" class="{g2} grow" style="fill: #cf222e"/>'
+            f'<text class="{lab}" x="{fx(m) + 8:.1f}" y="{y + 14}" font-size="11.5" font-weight="600">{m:.2f}</text>'
+            f'<text class="{lab}" x="{max(fx(h), x0 + 2) + 8:.1f}" y="{y + 28}" font-size="10.5" style="fill: #cf222e">{h:.2f}</text>'
+        )
     body.append(
         f'<text x="{W / 2}" y="{H - 16}" font-size="11.5" text-anchor="middle" class="muted">'
-        "open dot: first configuration · filled dot: second · red: farther from Human · green: closer · right: paragraph change</text>"
+        "blue: model average · red: Human · AMW ×10⁻³, all three levels combined</text>"
     )
     return svg(
         W,
         H,
-        "Paired AMW distances to Human. In Creative Writing, all seven thinking configurations are farther from Human "
-        "than their non-thinking versions at all three levels. Three agent harnesses reduce sentence and paragraph "
-        "distances. All nine post-trained models are farther from Human than their base models at all three levels.",
+        "Mean cross-domain distance of each domain, averaged over 62 models and for Human. Student Essay, Creative "
+        "Writing and Peer Review are the most distinctive domains for models; Peer Review is the most distinctive for "
+        "Human, and Human's values are far smaller in every domain.",
         tl.css(),
         "\n".join(body),
     )
@@ -699,5 +760,8 @@ FIGURES = [
     ("spread", spread),
     ("deslop_patterns", deslop_patterns),
     ("deslop_distance", deslop_distance),
-    ("evolution", evolution),
+    ("domains", domains),
+    ("evolution_thinking", evolution_thinking),
+    ("evolution_harness", evolution_harness),
+    ("evolution_posttraining", evolution_posttraining),
 ]

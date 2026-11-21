@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-label="Four patterns from the paper's Figure 1, Creative Writing: the em dash in 99.23% of Kimi K3 stories vs 2.31% of human ones (42.96 times); a divider, a short paragraph and two longer paragraphs in 34.17% of Claude Opus 5 stories vs 0.24% (142.38 times); 'When he finished, she was quiet for a long time' in 1,128 Claude Opus 5.5 stories vs 1 human story (1,128 times); 'For a moment, neither of us spoke' in 1,178 GPT-6 Astra stories vs 2 (589 times).">
-<title>Four patterns from the paper's Figure 1, Creative Writing: the em dash in 99.23% of Kimi K3 stories vs 2.31% of human ones (42.96 times); a divider, a short paragraph and two longer paragraphs in 34.17% of Claude Opus 5 stories vs 0.24% (142.38 times); 'When he finished, she was quiet for a long time' in 1,128 Claude Opus 5.5 stories vs 1 human story (1,128 times); 'For a moment, neither of us spoke' in 1,178 GPT-6 Astra stories vs 2 (589 times).</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-label="Four patterns from Creative Writing: the em dash in 99.23% of Kimi K3 stories vs 2.31% of human ones (42.96 times); a divider, a short paragraph and two longer paragraphs in 34.17% of Claude Opus 5 stories vs 0.24% (142.38 times); 'When he finished, she was quiet for a long time' in 1,128 Claude Opus 5.5 stories vs 1 human story (1,128 times); 'For a moment, neither of us spoke' in 1,178 GPT-6 Astra stories vs 2 (589 times).">
+<title>Four patterns from Creative Writing: the em dash in 99.23% of Kimi K3 stories vs 2.31% of human ones (42.96 times); a divider, a short paragraph and two longer paragraphs in 34.17% of Claude Opus 5 stories vs 0.24% (142.38 times); 'When he finished, she was quiet for a long time' in 1,128 Claude Opus 5.5 stories vs 1 human story (1,128 times); 'For a moment, neither of us spoke' in 1,178 GPT-6 Astra stories vs 2 (589 times).</title>
 <defs><marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--muted)"/></marker></defs>
 <style>
   :root {
@@ -67,7 +67,7 @@
 </style>
 <rect x="0.5" y="0.5" width="999" height="519" rx="12" style="fill: var(--bg); stroke: var(--line)"/>
 <text x="28" y="38" font-size="20" font-weight="700">Patterns models overuse, at three levels</text>
-<text x="28" y="60" font-size="13" class="muted">Creative Writing, 10,000 responses per source, with the model/human frequency ratio (paper Figure 1).</text>
+<text x="28" y="60" font-size="13" class="muted">Creative Writing, 10,000 responses per source, with the model/human frequency ratio.</text>
 
 <g class="p0">
 <rect x="24" y="80" width="466" height="202" rx="10" class="card"/>

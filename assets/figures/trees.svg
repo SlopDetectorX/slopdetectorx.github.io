@@ -67,7 +67,7 @@
 </style>
 <rect x="0.5" y="0.5" width="999" height="899" rx="12" style="fill: var(--bg); stroke: var(--line)"/>
 <text x="28" y="38" font-size="20" font-weight="700">Models cluster by family; Human sits with older open models</text>
-<text x="28" y="60" font-size="13" class="muted">Neighbor-joining tree of 62 models and Human from Overall distances, all three levels combined (paper Figure 7d).</text>
+<text x="28" y="60" font-size="13" class="muted">Neighbor-joining tree of 62 models and Human from Overall distances, all three levels combined.</text>
 
 <g class="r0" style="stroke: var(--muted); stroke-width: 1.1"><line x1="500.0" y1="482.0" x2="513.6" y2="473.5"/><line x1="500.0" y1="482.0" x2="739.9" y2="476.0"/><line x1="500.0" y1="482.0" x2="484.1" y2="480.7"/></g>
 <g class="r1" style="stroke: var(--muted); stroke-width: 1.1"><line x1="509.7" y1="469.3" x2="519.5" y2="456.6"/><line x1="514.6" y1="475.4" x2="718.8" y2="383.3"/><line x1="515.7" y1="478.8" x2="531.4" y2="475.7"/><path d="M509.7,469.3 A16.0,16.0 0 0 1 515.7,478.8" fill="none"/><line x1="496.6" y1="497.6" x2="493.3" y2="513.3"/><line x1="484.0" y1="481.1" x2="468.0" y2="480.2"/><line x1="497.6" y1="466.2" x2="464.2" y2="244.7"/><line x1="499.2" y1="466.0" x2="488.0" y2="242.3"/><path d="M496.6,497.6 A16.0,16.0 0 0 1 499.2,466.0" fill="none"/></g>

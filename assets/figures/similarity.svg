@@ -45,7 +45,7 @@
 </style>
 <rect x="0.5" y="0.5" width="999" height="469" rx="12" style="fill: var(--bg); stroke: var(--line)"/>
 <text x="28" y="38" font-size="20" font-weight="700">Which models write alike?</text>
-<text x="28" y="60" font-size="13" class="muted">Rank of each candidate by distance to six reference models in Creative Writing (1 = closest; paper Figure 9).</text>
+<text x="28" y="60" font-size="13" class="muted">Rank of each candidate by distance to six reference models in Creative Writing (1 = closest).</text>
 
 <text x="155.0" y="192" font-size="11" transform="rotate(-60 155.0 192)">Kimi K3</text>
 <text x="193.0" y="192" font-size="11" transform="rotate(-60 193.0 192)">Kimi K2.5</text>

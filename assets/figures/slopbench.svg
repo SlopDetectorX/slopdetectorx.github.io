@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" role="img" aria-label="Spearman correlation between rankings from 1-50% of the data and full-data rankings for 20 models (paper Figure 15). At 5%, the SlopBench budget, it is 0.917 (lexical), 0.928 (sentence) and 0.935 (paragraph).">
-<title>Spearman correlation between rankings from 1-50% of the data and full-data rankings for 20 models (paper Figure 15). At 5%, the SlopBench budget, it is 0.917 (lexical), 0.928 (sentence) and 0.935 (paragraph).</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" role="img" aria-label="Spearman correlation between rankings from 1-50% of the data and full-data rankings for 20 models. At 5%, the SlopBench budget, it is 0.917 (lexical), 0.928 (sentence) and 0.935 (paragraph).">
+<title>Spearman correlation between rankings from 1-50% of the data and full-data rankings for 20 models. At 5%, the SlopBench budget, it is 0.917 (lexical), 0.928 (sentence) and 0.935 (paragraph).</title>
 <defs><marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--muted)"/></marker></defs>
 <style>
   :root {
@@ -75,7 +75,7 @@
 </style>
 <rect x="0.5" y="0.5" width="999" height="379" rx="12" style="fill: var(--bg); stroke: var(--line)"/>
 <text x="28" y="38" font-size="20" font-weight="700">SlopBench: 5% of the data recovers the full-data ranking</text>
-<text x="28" y="60" font-size="13" class="muted">Spearman ρ between rankings from a fraction of the data and from all of it, 20 models (paper Figure 15).</text>
+<text x="28" y="60" font-size="13" class="muted">Spearman ρ between rankings from a fraction of the data and from all of it, 20 models.</text>
 
 <line x1="90" y1="296.4" x2="620" y2="296.4" style="stroke: var(--faint)"/><text x="80" y="300.4" font-size="11" text-anchor="end" class="muted">0.6</text>
 <line x1="90" y1="249.3" x2="620" y2="249.3" style="stroke: var(--faint)"/><text x="80" y="253.3" font-size="11" text-anchor="end" class="muted">0.7</text>

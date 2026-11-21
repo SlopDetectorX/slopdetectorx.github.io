@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Ranks of 20 models by distance to Human at the lexical, sentence and paragraph levels (paper Figure 8). Kimi K3 is closest at the lexical level, Grok 4.6 at the sentence level, and OLMo 2 32B Instruct at the paragraph level.">
-<title>Ranks of 20 models by distance to Human at the lexical, sentence and paragraph levels (paper Figure 8). Kimi K3 is closest at the lexical level, Grok 4.6 at the sentence level, and OLMo 2 32B Instruct at the paragraph level.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Ranks of 20 models by distance to Human at the lexical, sentence and paragraph levels. Kimi K3 is closest at the lexical level, Grok 4.6 at the sentence level, and OLMo 2 32B Instruct at the paragraph level.">
+<title>Ranks of 20 models by distance to Human at the lexical, sentence and paragraph levels. Kimi K3 is closest at the lexical level, Grok 4.6 at the sentence level, and OLMo 2 32B Instruct at the paragraph level.</title>
 <defs><marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--muted)"/></marker></defs>
 <style>
   :root {
@@ -39,7 +39,7 @@
 </style>
 <rect x="0.5" y="0.5" width="999" height="559" rx="12" style="fill: var(--bg); stroke: var(--line)"/>
 <text x="28" y="38" font-size="20" font-weight="700">The model closest to Human depends on the level</text>
-<text x="28" y="60" font-size="13" class="muted">Rank of each model's distance to Human among 20 selected models; 1 = closest (paper Figure 8).</text>
+<text x="28" y="60" font-size="13" class="muted">Rank of each model's distance to Human among 20 selected models; 1 = closest.</text>
 
 <text x="355" y="92" font-size="13" font-weight="700" text-anchor="middle" style="fill: var(--lexical)">Lexical</text>
 <line x1="355" y1="108" x2="355" y2="527" style="stroke: var(--faint); stroke-width: 18; stroke-linecap: round"/>

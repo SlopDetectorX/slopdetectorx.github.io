@@ -319,7 +319,7 @@ def patterns() -> str:
     body = [
         header(
             "Patterns models overuse, at three levels",
-            "Creative Writing, 10,000 responses per source, with the model/human frequency ratio (paper Figure 1).",
+            "Creative Writing, 10,000 responses per source, with the model/human frequency ratio.",
         )
     ]
     cw, chh = 466, 202
@@ -377,7 +377,7 @@ def patterns() -> str:
     return svg(
         W,
         H,
-        "Four patterns from the paper's Figure 1, Creative Writing: the em dash in 99.23% of Kimi K3 stories vs "
+        "Four patterns from Creative Writing: the em dash in 99.23% of Kimi K3 stories vs "
         "2.31% of human ones (42.96 times); a divider, a short paragraph and two longer paragraphs in 34.17% of "
         "Claude Opus 5 stories vs 0.24% (142.38 times); 'When he finished, she was quiet for a long time' in 1,128 "
         "Claude Opus 5.5 stories vs 1 human story (1,128 times); 'For a moment, neither of us spoke' in 1,178 GPT-6 "
@@ -448,7 +448,7 @@ def ranks() -> str:
     body = [
         header(
             "The model closest to Human depends on the level",
-            f"Rank of each model's distance to Human among {n} selected models; 1 = closest (paper Figure 8).",
+            f"Rank of each model's distance to Human among {n} selected models; 1 = closest.",
         )
     ]
     cols = [355, 500, 645]
@@ -517,7 +517,7 @@ def ranks() -> str:
     return svg(
         W,
         H,
-        "Ranks of 20 models by distance to Human at the lexical, sentence and paragraph levels (paper Figure 8). "
+        "Ranks of 20 models by distance to Human at the lexical, sentence and paragraph levels. "
         "Kimi K3 is closest at the lexical level, Grok 4.6 at the sentence level, and OLMo 2 32B Instruct at the "
         "paragraph level.",
         tl.css(),
@@ -533,7 +533,7 @@ def slopbench() -> str:
     body = [
         header(
             "SlopBench: 5% of the data recovers the full-data ranking",
-            "Spearman ρ between rankings from a fraction of the data and from all of it, 20 models (paper Figure 15).",
+            "Spearman ρ between rankings from a fraction of the data and from all of it, 20 models.",
         )
     ]
     x0, x1, y0, y1 = 90, 620, 108, 320
@@ -607,8 +607,7 @@ def slopbench() -> str:
     return svg(
         W,
         H,
-        "Spearman correlation between rankings from 1-50% of the data and full-data rankings for 20 models (paper "
-        "Figure 15). At 5%, the SlopBench budget, it is 0.917 (lexical), 0.928 (sentence) and 0.935 (paragraph).",
+        "Spearman correlation between rankings from 1-50% of the data and full-data rankings for 20 models. At 5%, the SlopBench budget, it is 0.917 (lexical), 0.928 (sentence) and 0.935 (paragraph).",
         tl.css(),
         "\n".join(body),
     )
@@ -622,7 +621,7 @@ def slopbank() -> str:
     body = [
         header(
             "SlopBank: highlight overused patterns in any text",
-            "Patterns from the paper's runs, organized by domain. Below: " + K["title"] + " (paper Figure 16).",
+            "Patterns from the paper's runs, organized by domain. Below: " + K["title"] + ".",
         )
     ]
     # document
@@ -712,7 +711,7 @@ def slopbank() -> str:
     return svg(
         W,
         H,
-        "SlopBank highlights overused patterns in a document (paper Figure 16): in a GPT-6 Astra peer review, the lexical "
+        "SlopBank highlights overused patterns in a document: in a GPT-6 Astra peer review, the lexical "
         "patterns 'moderately confident', 'materially' and 'central empirical' and two sentence patterns, the "
         "recommendation and confidence lines, are matched against the Peer Review bank.",
         tl.css(),
