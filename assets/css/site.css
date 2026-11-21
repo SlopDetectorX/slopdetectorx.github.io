@@ -173,3 +173,6 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 html { scroll-behavior: smooth; }
+
+/* Figures placed directly in <main> (the teaser) use the same width as the text. */
+main > figure { max-width: var(--col); margin-left: auto; margin-right: auto; }
