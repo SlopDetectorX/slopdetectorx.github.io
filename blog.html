@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Makes AI Writing Sound Like AI? · SlopDetector</title>
-<meta name="description" content="We compared 62 language models with human writers on 100,000 prompts and 6.63 billion tokens, and measured which words, sentence constructions and paragraph layouts models repeat far more often than people do.">
+<meta name="description" content="We compared 68 language models with human writers on 100,000 prompts and 7.21 billion tokens, and measured which words, sentence constructions and paragraph layouts models repeat far more often than people do.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono&display=swap">
@@ -33,9 +33,9 @@
   <section style="margin-top:28px">
     <p class="tldr"><b>TL;DR.</b> We built <b>SlopDetector</b>, which finds the writing patterns that language models
       repeat far more often than people answering the same prompts, at three levels: words and punctuation,
-      sentence constructions, and paragraph layout. Across <b>62 models</b>, <b>100,000 prompts</b> in ten domains
-      and <b>6.63 billion tokens</b>, we find that <b>which model writes most like a human depends on the level you
-      look at</b>, that models stay recognizable across domains while humans adapt (<b>10 to 14 times</b> less
+      sentence constructions, and paragraph layout. Across <b>68 models</b>, <b>100,000 prompts</b> in ten domains
+      and <b>7.21 billion tokens</b>, we find that <b>which model writes most like a human depends on the level you
+      look at</b>, that models stay recognizable across domains while humans adapt (<b>9.5 to 13.9 times</b> less
       cross-domain variation for humans), and that popular "write like a human" instructions <b>remove layout
       habits but add new word habits</b>.</p>
   </section>
@@ -90,8 +90,9 @@
 
   <h2>Habits run in families</h2>
   <p>If the patterns were noise, models would not cluster. They do. Building a neighbor-joining tree from the
-    distances between all 62 models and Human, the six Gemma 4 models form their own group in every tree, as do
-    Qwen 3 4B, 8B, 14B and 32B. Where Human lands depends on the level: next to GPT-6 Astra and GPT-5.6 Sol for word
+    distances between all 62 models and Human, the six Gemma 4 models form their own group, as do Qwen 3 4B, 8B,
+    14B and 32B, with all three levels combined; in the lexical tree, Gemma 4, Qwen 3.5 and Qwen 2.5 models each form
+    a separate group. Where Human lands depends on the level: next to GPT-6 Astra and GPT-5.6 Sol for word
     choice, next to Qwen 3.5 2B for sentence constructions, and next to the Llama 2 chat models for layout. With all
     three levels combined, Human sits in a broad group of older open models: Llama, OLMo 2 and Qwen 2.5.</p>
   <figure><img src="assets/figures/trees.svg" alt="Radial neighbor-joining tree of 62 models and Human from Overall distances, with Gemma 4, Qwen 3 and Human's group highlighted."></figure>
@@ -108,20 +109,20 @@
 
   <h2>Who writes like whom</h2>
   <p>The same machinery works with any model as the reference instead of Human. In Creative Writing, with 73 models,
-    the closest models to Claude Opus 5 are Kimi K3, MiniMax M3 and GLM 5.3, all from other labs, and Claude Opus 4.7
-    is closest to Kimi K3. The GPT models are more self-similar: for both GPT references, the two closest models are
-    GPT models. Pattern distances give a way to compare writing styles that does not depend on any judge's taste.</p>
-  <figure><img src="assets/figures/similarity.svg" alt="Ranks of 21 candidate models by distance to six reference models in Creative Writing."></figure>
+    the closest models to Claude Opus 5 are Kimi K3, GLM 5.3 and GLM-5.3 Flash, all from other labs; the closest
+    Claude model comes fourth. Families still show: GPT-6 Astra's two closest models are GPT-5.6 Sol and GPT-5.3
+    Codex, and every Claude reference has another Claude model among its four closest. Pattern distances give a way to compare writing styles that does not depend on any judge's taste.</p>
+  <figure><img src="assets/figures/similarity.svg" alt="Ranks of 20 candidate models by Overall distance to seven reference models in Creative Writing."></figure>
 
   <h2>People adapt to the task; models don't</h2>
   <p>A peer reviewer, an essay writer and someone answering a relationship question on Reddit write differently. We
-    measured how much each source's pattern use changes between its own ten domains. Averaged over models, the change
-    is <b>10.1, 14.3 and 10.2 times Human's</b> at the lexical, sentence and paragraph levels. Models carry the same
+    measured how much each source's pattern use changes between its own ten domains. Averaged over 68 models, the change
+    is <b>9.8, 13.9 and 9.5 times Human's</b> at the lexical, sentence and paragraph levels. Models carry the same
     phrases, constructions and layouts from one task to the next.</p>
-  <figure><img src="assets/figures/domains.svg" alt="Mean cross-domain distance of each domain, averaged over 62 models and for Human."></figure>
+  <figure><img src="assets/figures/domains.svg" alt="Mean cross-domain distance of each domain, averaged over 68 models and for Human."></figure>
   <p>The domains that stand apart are not the same for models and people. For models, Student Essay, Creative Writing
     and Peer Review differ most from the rest; for humans, Peer Review does. And per source, the gap is large:</p>
-  <figure><img src="assets/figures/spread.svg" alt="Mean cross-domain distance of 62 models relative to Human."></figure>
+  <figure><img src="assets/figures/spread.svg" alt="Mean cross-domain distance of models relative to Human."></figure>
 
   <h2>Can you prompt the slop away?</h2>
   <p>A popular fix is to tell the model how not to write. We tried three sets of style instructions, the OpenAI
@@ -151,9 +152,9 @@
   <figure><img src="assets/figures/evolution_posttraining.svg" alt="AMW distance to Human for base models and nine post-trained versions."></figure>
 
   <h2>A cheaper benchmark, and a pattern bank</h2>
-  <p>Generating 100,000 answers per model is expensive. Rerunning everything on 5% of the data (500 answers per
-    domain) ranks 20 models almost as the full data does: Spearman correlations of 0.917, 0.928 and 0.935 at the
-    three levels. That is the basis of <b>SlopBench</b>. And every pattern we found is collected in <b>SlopBank</b>,
+  <p>Generating 100,000 answers per model is expensive. In the paper's reduced-budget evaluation (Appendix H),
+    rerunning everything on 5% of the data (500 answers per domain) ranks 20 models almost as the full data does: Spearman correlations of 0.917, 0.928 and 0.935 at the
+    three levels. That is the basis of <b>SlopBench</b>, a companion benchmark. And every pattern we found is collected in <b>SlopBank</b>, a companion tool,
     organized by domain with its model and human frequencies, so that any document can be checked against it.</p>
   <figure><img src="assets/figures/slopbench.svg" alt="Spearman correlation between reduced-budget and full-data rankings of 20 models."></figure>
   <figure><img src="assets/figures/slopbank.svg" alt="SlopBank highlighting a GPT-6 Astra peer review."></figure>

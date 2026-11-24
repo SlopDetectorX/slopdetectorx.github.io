@@ -1,6 +1,6 @@
-"""The site's figures for the paper's results (Figures 1 right, 7, 9, 11, 12, 13, 14).
+"""The site's figures for the paper's results (paper v5: Figures 1 right, 3, 5, 6, 7, 8).
 
-Data: paper_figures_v3.json, extracted from the paper's figures and tables (values decoded from the vector
+Data: paper_figures_v5.json, extracted from the paper's figures and tables (values decoded from the vector
 drawing where the paper prints none; see each entry's "source"). Helpers and theme come from make_figures.
 """
 
@@ -12,7 +12,7 @@ import math
 
 from make_figures import HERE, Timeline, esc, header, svg, text_width
 
-PAPER = {e["figure"]: e for e in json.loads((HERE / "paper_figures_v3.json").read_text(encoding="utf-8"))}
+PAPER = {e["key"]: e for e in json.loads((HERE / "paper_figures_v5.json").read_text(encoding="utf-8"))}
 LEVELS = ("lexical", "sentence", "paragraph")
 LEVEL_NAME = {"lexical": "Lexical", "sentence": "Sentence", "paragraph": "Paragraph"}
 
@@ -109,7 +109,7 @@ def legend(items: list[tuple[str, str]], x: float, y: float, size: float = 12, g
 def threshold() -> str:
     W, H, T = 1000, 425, 11.0
     tl = Timeline(T, "t")
-    e = PAPER[1]
+    e = PAPER["threshold"]
     panels = [p for p in e["panels"] if p["name"].startswith("(right)")]
     colors = ["#3b82f6", "#ef4444", "#d97706", "#22c55e", "#8b5cf6"]
     names = [s["name"] for s in panels[0]["series"]]
@@ -172,11 +172,11 @@ def threshold() -> str:
     )
 
 
-# ---- Figure 7: family trees -------------------------------------------------------------------------------
+# ---- Figure 3: family trees -------------------------------------------------------------------------------
 def trees() -> str:
     W, H, T = 1000, 900, 14.0
     tl = Timeline(T, "r")
-    panel = next(p for p in PAPER[7]["panels"] if p["name"] == "(d) Overall")
+    panel = next(p for p in PAPER["trees"]["panels"] if p["name"] == "(d) Overall")
     tree = lit(panel["tree_nested"])
     cx, cy, R = 500, 482, 240
 
@@ -301,16 +301,16 @@ def trees() -> str:
     )
 
 
-# ---- Figure 9: which models write alike -------------------------------------------------------------------
+# ---- Figure 5: which models write alike -------------------------------------------------------------------
 def similarity() -> str:
-    W, H, T = 1000, 470, 12.0
+    W, H, T = 1000, 500, 12.0
     tl = Timeline(T, "s")
-    p = PAPER[9]["panels"][0]
+    p = PAPER["similarity"]["panels"][0]
     cols, rows = lit(p["columns"]), lit(p["rows"])
     body = [
         header(
             "Which models write alike?",
-            "Rank of each candidate by distance to six reference models in Creative Writing (1 = closest).",
+            "Rank of each candidate by Overall distance to seven reference models in Creative Writing (1 = closest).",
         )
     ]
     x0, y0, cw, ch = 140, 200, 38, 30
@@ -349,12 +349,12 @@ def similarity() -> str:
                 f'{"–" if r is None else r}</text>'
             )
         body.append(f'<g class="{c}">' + "".join(cells) + "</g>")
-    # Callouts: Claude Opus 5's closest three are from other families; GPT references pick GPT models.
+    # Callouts: Claude Opus 5's closest three are from other families; GPT-6 Astra's closest two are GPT models.
     ref_i = {r["reference"]: i for i, r in enumerate(rows)}
     col_j = {c: j for j, c in enumerate(cols)}
     spots = [
-        ("Claude Opus 5", ["Kimi K3", "MiniMax M3", "GLM 5.3"], "Claude Opus 5's three closest models are Kimi K3, MiniMax M3 and GLM 5.3"),
-        ("GPT-6 Astra", ["GPT-5.3 Codex", "GPT-5.6 Sol"], "GPT-6 Astra's two closest models are GPT models"),
+        ("Claude Opus 5", ["Kimi K3", "GLM 5.3", "GLM-5.3 Flash"], "Claude Opus 5's three closest models are Kimi K3, GLM 5.3 and GLM-5.3 Flash"),
+        ("GPT-6 Astra", ["GPT-5.6 Sol", "GPT-5.3 Codex"], "GPT-6 Astra's two closest models are GPT models"),
     ]
     for k, (ref, targets, caption) in enumerate(spots):
         t0 = 3.0 + 3.6 * k
@@ -366,12 +366,12 @@ def similarity() -> str:
             for t in targets
         )
         body.append(
-            f'<g class="{c}" style="opacity: 0">{boxes}<text x="{W / 2}" y="{y0 + 6 * ch + 34}" font-size="14" '
+            f'<g class="{c}" style="opacity: 0">{boxes}<text x="{W / 2}" y="{y0 + len(rows) * ch + 34}" font-size="14" '
             f'font-weight="600" text-anchor="middle">{esc(caption)}</text></g>'
         )
     body.append(
-        f'<text x="{W / 2}" y="{y0 + 6 * ch + 34}" font-size="14" font-weight="600" text-anchor="middle" '
-        f'class="{static_only(tl)}">Close matches cross families (Claude Opus 5 → Kimi K3, MiniMax M3, GLM 5.3)</text>'
+        f'<text x="{W / 2}" y="{y0 + len(rows) * ch + 34}" font-size="14" font-weight="600" text-anchor="middle" '
+        f'class="{static_only(tl)}">Close matches cross families (Claude Opus 5 → Kimi K3, GLM 5.3, GLM-5.3 Flash)</text>'
     )
     keys = [("1", "var(--b1)"), ("2–3", "var(--b2)"), ("4–10", "var(--b3)"), ("11+", "var(--b4)")]
     lx = 150
@@ -386,19 +386,19 @@ def similarity() -> str:
     return svg(
         W,
         H,
-        "Ranks of 21 candidate models by distance to six reference models in Creative Writing. Claude Opus 5's "
-        "three closest models are Kimi K3, MiniMax M3 and GLM 5.3; GPT-6 Astra's two closest are GPT-5.3 Codex and "
-        "GPT-5.6 Sol.",
+        "Ranks of 20 candidate models by Overall distance to seven reference models in Creative Writing. Claude "
+        "Opus 5's three closest models are Kimi K3, GLM 5.3 and GLM-5.3 Flash; GPT-6 Astra's two closest are "
+        "GPT-5.6 Sol and GPT-5.3 Codex.",
         css_bins + "\n  " + tl.css(),
         "\n".join(body),
     )
 
 
-# ---- Figure 11: cross-domain spread relative to Human -----------------------------------------------------------
+# ---- Figure 6(d): cross-domain spread relative to Human -----------------------------------------------------------
 def spread() -> str:
     W, H, T = 1000, 400, 10.0
     tl = Timeline(T, "d")
-    p = PAPER[11]["panels"][0]
+    p = PAPER["spread"]["panels"][0]
     rows, means = p["rows"], p["means"]
     body = [
         header(
@@ -457,19 +457,22 @@ def spread() -> str:
         )
     body.append(
         f'<text x="{W / 2}" y="{H - 18}" font-size="12" text-anchor="middle" class="muted">'
-        "dots: 62 models, colored by family · diamonds: model average · log scale</text>"
+        f"dots: the {len(rows)} models whose values the paper lists, colored by family · diamonds: average over "
+        f"all {p['means_models']} models · log scale</text>"
     )
     return svg(
         W,
         H,
-        "Mean cross-domain distance of each of 62 models divided by Human's: on average 10.1 times at the lexical "
-        "level, 14.3 times at the sentence level and 10.2 times at the paragraph level.",
+        f"Mean cross-domain distance of models divided by Human's. Averaged over {p['means_models']} models it is "
+        f"{means['lexical']} times at the lexical level, {means['sentence']} times at the sentence level and "
+        f"{means['paragraph']} times at the paragraph level; dots show the {len(rows)} models whose values the paper "
+        "lists.",
         tl.css(),
         "\n".join(body),
     )
 
 
-# ---- Figures 12 and 13: style instructions -----------------------------------------------------------------
+# ---- Figure 8: style instructions -----------------------------------------------------------------
 STYLE_COLOR = {"ODP": "#3b82f6", "Humanizer": "#d97706", "StopSlop": "#22c55e"}
 
 
@@ -483,7 +486,7 @@ def deslop_patterns() -> str:
             "Creative Writing.",
         )
     ]
-    panels = PAPER[13]["panels"]
+    panels = PAPER["deslop_patterns"]["panels"]
     pw, top, rh = 300, 128, 36
     for i, p in enumerate(panels):
         lv = LEVELS[i]
@@ -548,7 +551,7 @@ def deslop_distance() -> str:
             "AMW distance to Human before (dot) and after (arrow tip) each instruction, Creative Writing.",
         )
     ]
-    panels = PAPER[12]["panels"]
+    panels = PAPER["deslop_distance"]["panels"]
     pw, top, rh = 270, 124, 34
     for i, p in enumerate(panels):
         lv = LEVELS[i]
@@ -609,7 +612,7 @@ def deslop_distance() -> str:
     )
 
 
-# ---- Figure 14: thinking, harnesses, post-training ------------------------------------------------------------
+# ---- Figure 7: thinking, harnesses, post-training ------------------------------------------------------------
 EVOLUTION = [
     (
         "Thinking makes final answers less human-like",
@@ -637,7 +640,7 @@ EVOLUTION = [
 
 def evolution_part(k: int) -> str:
     title, sub, a_key, b_key, legend_txt, idx, alt = EVOLUTION[k]
-    rows = PAPER[14]["panels"][idx]["rows"]
+    rows = PAPER["evolution"]["panels"][idx]["rows"]
     T = 9.0
     tl = Timeline(T, f"e{k}")
     rh, top = 26, 128
@@ -700,18 +703,18 @@ def evolution_posttraining() -> str:
     return evolution_part(2)
 
 
-# ---- Section 6: which domains are most distinctive -------------------------------------------------------------
+# ---- Figure 6(a)–(c), Table 142: which domains are most distinctive -------------------------------------------------------------
 def domains() -> str:
     W, T = 1000, 9.0
     tl = Timeline(T, "m")
-    rows = PAPER[10]["panels"][0]["rows"]
+    rows = PAPER["domains"]["panels"][0]["rows"]
     rows = sorted(rows, key=lambda r: -r["model_mean_x1e-3"])
     top, rh = 120, 34
     H = top + len(rows) * rh + 56
     body = [
         header(
             "Each domain has its own patterns, for models more than for people",
-            "Mean All-level AMW distance between a domain and the other nine, averaged over 62 models, and for Human.",
+            "Mean All-level AMW distance between a domain and the other nine, averaged over 68 models, and for Human.",
         )
     ]
     x0, x1 = 190, 900
@@ -745,7 +748,7 @@ def domains() -> str:
     return svg(
         W,
         H,
-        "Mean cross-domain distance of each domain, averaged over 62 models and for Human. Student Essay, Creative "
+        "Mean cross-domain distance of each domain, averaged over 68 models and for Human. Student Essay, Creative "
         "Writing and Peer Review are the most distinctive domains for models; Peer Review is the most distinctive for "
         "Human, and Human's values are far smaller in every domain.",
         tl.css(),

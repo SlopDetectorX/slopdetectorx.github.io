@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SlopDetector: Catching AI Slop in 6,000,000,000 Tokens</title>
-<meta name="description" content="SlopDetector finds the words, sentence constructions and paragraph layouts that language models use far more often than humans, measured on 62 models, 100,000 examples and 6.63 billion tokens.">
+<title>SlopDetector: Catching AI Slop in 7,000,000,000 Tokens</title>
+<meta name="description" content="SlopDetector finds the words, sentence constructions and paragraph layouts that language models use far more often than humans, measured on 68 models, 100,000 examples and 7.21 billion tokens.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono&display=swap">
@@ -25,7 +25,7 @@
 <main>
   <div class="hero col">
     <h1><span class="slop">Slop</span>Detector</h1>
-    <div class="subtitle">Catching AI Slop in 6,000,000,000 Tokens</div>
+    <div class="subtitle">Catching AI Slop in 7,000,000,000 Tokens</div>
     <div class="authors">Anonymous authors · under review</div>
     <div class="buttons">
       <span class="btn off" title="Available after review">Paper (soon)</span>
@@ -38,10 +38,10 @@
   </div>
 
   <div class="stats">
-    <div><b>62</b><span>model configurations</span></div>
+    <div><b>68</b><span>models</span></div>
     <div><b>100,000</b><span>examples</span></div>
     <div><b>10</b><span>domains</span></div>
-    <div><b>6.63B</b><span>tokens</span></div>
+    <div><b>7.21B</b><span>tokens</span></div>
   </div>
 
   <figure>
@@ -55,14 +55,15 @@
     <p>We study one measurable aspect of AI Slop: the repetition of response patterns across model responses at
       higher frequencies than in human responses to the same prompts. We introduce SlopDetector to identify
       lexical patterns (words, phrases, and punctuation), sentence constructions, and paragraph structures, such
-      as sequences of headings, lists, and prose. We evaluate 62 language models on 100,000 examples across ten
-      domains, with the full collection totaling approximately 6.63 billion tokens. The model closest to the
-      human reference changes across linguistic levels. Mean cross-domain distances for models are 10.1 to 14.3
+      as sequences of headings, lists, and prose. We evaluate 68 language models on 100,000 examples across ten
+      domains, with the evaluation corpus totaling approximately 7.21 billion tokens. The model closest to the
+      human reference changes across linguistic levels. Mean cross-domain distances for models are 9.5 to 13.9
       times those for the human reference, depending on the linguistic level. We also evaluate three sets of
       style instructions, including adaptations of Humanizer and StopSlop, for generating stories with two
       models. All six model–instruction combinations reduce the number of repeated paragraph patterns and
       increase the number of repeated lexical patterns. By including patterns selected after adding the style
-      instructions, SlopDetector tracks both newly selected patterns and patterns no longer selected.</p>
+      instructions, SlopDetector tracks both newly selected patterns and patterns no longer selected. These
+      findings motivate evaluating style instructions across linguistic levels.</p>
   </section>
 
   <section class="col" id="method">
@@ -100,7 +101,7 @@
     <div class="finding">
       <div class="kicker">Model–human distances</div>
       <h3>Slop patterns carry a family signature</h3>
-      <p>Trees built from the pattern distances of 62 models and Human group models by family: the six Gemma 4 models form their own group in all four trees, as do Qwen 3 4B, 8B, 14B and 32B. Human's nearest group changes with the level; with all levels combined it sits with older open models (Llama, OLMo 2, Qwen 2.5).</p>
+      <p>Trees built from the pattern distances of 62 models and Human group models by family. With all levels combined, the six Gemma 4 models form their own group, as do Qwen 3 4B, 8B, 14B and 32B; in the lexical tree, Gemma 4, Qwen 3.5 and Qwen 2.5 models each form a separate group. Human's nearest group changes with the level; with all levels combined it sits with older open models (Llama, OLMo 2, Qwen 2.5).</p>
       <figure><img src="assets/figures/trees.svg" alt="Radial neighbor-joining tree of 62 models and Human from Overall distances. Gemma 4 and Qwen 3 models form their own groups; Human groups with Llama, OLMo 2 and Qwen 2.5 models."></figure>
     </div>
     <div class="finding">
@@ -112,20 +113,20 @@
     <div class="finding">
       <div class="kicker">Comparing models with each other</div>
       <h3>Some models write alike across families</h3>
-      <p>Using a model instead of Human as the reference shows which models share habits. Among 73 models in Creative Writing, Claude Opus 5's three closest models are Kimi K3, MiniMax M3 and GLM 5.3, and Claude Opus 4.7's closest is Kimi K3. For both GPT references, the two closest models are GPT models.</p>
-      <figure><img src="assets/figures/similarity.svg" alt="Ranks of 21 candidate models by distance to six reference models in Creative Writing. Claude Opus 5's closest models are Kimi K3, MiniMax M3 and GLM 5.3; GPT-6 Astra's closest are GPT-5.3 Codex and GPT-5.6 Sol."></figure>
+      <p>Using a model instead of Human as the reference shows which models share habits. Among 73 models in Creative Writing, Claude Opus 5's three closest models are Kimi K3, GLM 5.3 and GLM-5.3 Flash, all from other families; the closest Claude model is Claude Opus 4.7, in fourth place. Within families, GPT-6 Astra and GPT-5.6 Sol are close to each other and to GPT-5.3 Codex, and GPT-5.3 Codex is the closest GPT model to all five Claude references.</p>
+      <figure><img src="assets/figures/similarity.svg" alt="Ranks of 20 candidate models by Overall distance to seven reference models in Creative Writing. Claude Opus 5's closest models are Kimi K3, GLM 5.3 and GLM-5.3 Flash; GPT-6 Astra's closest are GPT-5.6 Sol and GPT-5.3 Codex."></figure>
     </div>
     <div class="finding">
       <div class="kicker">Patterns across domains</div>
       <h3>Each domain has its own patterns, for models more than for people</h3>
-      <p>We compare each source with itself across the ten domains. Averaged over models, Student Essay, Creative Writing and Peer Review differ most from the other domains; for Human, Peer Review does. In every domain, Human's cross-domain distance is a small fraction of the models'.</p>
-      <figure><img src="assets/figures/domains.svg" alt="Mean cross-domain distance of each domain, averaged over 62 models and for Human."></figure>
+      <p>We compare each source with itself across the ten domains. Averaged over 68 models and all three levels, Student Essay, Creative Writing and Peer Review differ most from the other domains; for Human, Peer Review does. In every domain, Human's cross-domain distance is a small fraction of the models'.</p>
+      <figure><img src="assets/figures/domains.svg" alt="Mean cross-domain distance of each domain, averaged over 68 models and for Human."></figure>
     </div>
     <div class="finding">
       <div class="kicker">Patterns across domains</div>
       <h3>Humans adapt to the domain; models keep their habits</h3>
-      <p>Models' mean cross-domain distances are 10.1, 14.3 and 10.2 times Human's at the lexical, sentence and paragraph levels. A model brings the same phrases, constructions and layouts from one task to the next.</p>
-      <figure><img src="assets/figures/spread.svg" alt="Mean cross-domain distance of 62 models relative to Human: 10.1 times at the lexical level, 14.3 times at the sentence level and 10.2 times at the paragraph level."></figure>
+      <p>Averaged over 68 models, models' mean cross-domain distances are 9.8, 13.9 and 9.5 times Human's at the lexical, sentence and paragraph levels, and every model is above Human at every level. A model brings the same phrases, constructions and layouts from one task to the next.</p>
+      <figure><img src="assets/figures/spread.svg" alt="Mean cross-domain distance of models relative to Human, averaged over 68 models: 9.8 times at the lexical level, 13.9 times at the sentence level and 9.5 times at the paragraph level."></figure>
     </div>
     <div class="finding">
       <div class="kicker">Deslopping</div>
@@ -161,13 +162,14 @@
 
   <section class="col" id="slopbench">
     <h2>SlopBench</h2>
-    <p>Collecting 100,000 responses per model is costly. SlopBench ranks a model from a small, fixed set of
-      questions. In the paper, rankings from 5% of the data (500 responses per domain) agree with the full-data
-      rankings with a Spearman correlation of 0.917, 0.928 and 0.935 at the three levels.</p>
+    <p>Collecting 100,000 responses per model is costly. SlopBench, a companion benchmark to the paper, ranks a
+      model from a small, fixed set of questions. It rests on the paper's reduced-budget evaluation (Appendix H):
+      rankings from 5% of the data (500 responses per domain) agree with the full-data rankings of 20 models with a
+      Spearman correlation of 0.917, 0.928 and 0.935 at the three levels.</p>
     <figure>
       <img src="assets/figures/slopbench.svg" alt="Spearman correlation between rankings from 1 to 50 percent of the data and the full-data rankings for 20 models. At 5 percent it is 0.917 (lexical), 0.928 (sentence) and 0.935 (paragraph).">
       <figcaption><b>Rank agreement across data budgets.</b> Spearman ρ between reduced-budget and full-data
-        rankings of 20 models.</figcaption>
+        AMW rankings of 20 models (paper, Appendix H, Table 215).</figcaption>
     </figure>
     <p>The released benchmark uses only questions and human answers from open datasets: 500 response slots in each
       of six domains. Answer the questions, then rank your model against the human answers in the paper's fixed
@@ -176,8 +178,8 @@
 
   <section class="col" id="slopbank">
     <h2>SlopBank</h2>
-    <p>SlopBank is the dataset of Slop patterns found in the paper, organized by domain, with each pattern's
-      frequency in model and human responses. Given a document, it highlights the patterns of the matching domain
+    <p>SlopBank, a companion tool to the paper, is the dataset of Slop patterns found in the paper, organized by
+      domain, with each pattern's frequency in model and human responses. Given a document, it highlights the patterns of the matching domain
       bank.</p>
     <figure>
       <img src="assets/figures/slopbank.svg" alt="SlopBank highlights overused patterns in a GPT-6 Astra peer review matched against the Peer Review bank.">
@@ -189,7 +191,7 @@
   <section class="col" id="cite">
     <h2>Citation</h2>
 <pre><code>@article{slopdetector2026,
-  title  = {SlopDetector: Catching AI Slop in 6,000,000,000 Tokens},
+  title  = {SlopDetector: Catching AI Slop in 7,000,000,000 Tokens},
   author = {Anonymous},
   year   = {2026}
 }</code></pre>

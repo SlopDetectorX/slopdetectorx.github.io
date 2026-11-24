@@ -1,0 +1,6350 @@
+[
+ {
+  "figure": "Figure 1 (right)",
+  "page": 1,
+  "section": "§1 Introduction",
+  "caption": "On the left, we compare model and human response patterns and their frequencies at the lexical, sentence, and paragraph levels in Creative Writing. For example, out of 10,000 stories in each group, the sentence pattern “When he finished, she was quiet for a long time” appears in 1,128 Claude Opus 5.5 stories but only one human story, a 1,128× difference. On the right, x is the frequency-ratio threshold, and y counts Slop patterns with ratios ≥ x across ten domains.",
+  "claim": "Models repeat response patterns far more often than humans answering the same prompts (e.g. 9,923 vs 231 Kimi K3/human stories with an em dash; 1,128 vs 1 for “When he finished, she was quiet for a long time”); across ten domains each of the five models has on average 13,947.8 lexical, 390.8 sentence, and 58.0 paragraph Slop patterns at least 100× as frequent as in human responses.",
+  "kind": "text-examples + line (survival curves)",
+  "panels": [
+   {
+    "name": "Lexical card",
+    "pattern": "Em dash (—)",
+    "model": "Kimi K3",
+    "model_count": "9,923 / 10,000",
+    "model_pct": "99.23%",
+    "human_count": "231 / 10,000",
+    "human_pct": "2.31%",
+    "ratio": "42.96×",
+    "examples": [
+     {
+      "text": "She could fly, of course—that was the first thing anyone learned in dreams, the way infants learn to crawl.",
+      "highlights": [
+       "—"
+      ]
+     },
+     {
+      "text": "Miss Delia noticed — noticing was her job — but she did not call attention to it.",
+      "highlights": [
+       "—",
+       "—"
+      ]
+     },
+     {
+      "text": "It hummed faintly when I bumped it—a low, sympathetic resonance from somewhere in its wooden depths.",
+      "highlights": [
+       "—"
+      ]
+     }
+    ],
+    "values_exact": true,
+    "source": "printed in figure; also text p.2"
+   },
+   {
+    "name": "Paragraph card",
+    "pattern": "Divider, short paragraph, two longer paragraphs",
+    "model": "Claude Opus 5",
+    "model_count": "3,417 / 10,000",
+    "model_pct": "34.17%",
+    "human_count": "24 / 10,000",
+    "human_pct": "0.24%",
+    "ratio": "142.38×",
+    "examples": [
+     {
+      "units": [
+       {
+        "kind": "divider",
+        "text": "---"
+       },
+       {
+        "kind": "short paragraph",
+        "text": "So."
+       },
+       {
+        "kind": "longer paragraph",
+        "text": "The thing you have to understand…"
+       },
+       {
+        "kind": "longer paragraph",
+        "text": "The problem was that I had decided…"
+       }
+      ]
+     },
+     {
+      "units": [
+       {
+        "kind": "divider",
+        "text": "---"
+       },
+       {
+        "kind": "short paragraph",
+        "text": "Nothing happens for eleven seconds."
+       },
+       {
+        "kind": "longer paragraph",
+        "text": "Then the phone rings,…"
+       },
+       {
+        "kind": "longer paragraph",
+        "text": "Then there’s a knock,…"
+       }
+      ]
+     }
+    ],
+    "highlight_colors": "divider = lavender, short paragraph = yellow, longer paragraphs = pink",
+    "values_exact": true,
+    "source": "printed in figure; also text p.2"
+   },
+   {
+    "name": "Sentence card 1",
+    "pattern": "When he finished, she was quiet for a long time.",
+    "model": "Claude Opus 5.5",
+    "model_count": "1,128 / 10,000",
+    "model_pct": "11.28%",
+    "human_count": "1 / 10,000",
+    "human_pct": "0.01%",
+    "ratio": "1,128.00×",
+    "examples": [
+     {
+      "text": "When he finished, she was quiet for a long time. \"Is he here now?\" she asked. Owen swallowed. \"Yes.\"",
+      "highlights": [
+       "When he finished, she was quiet for a long time."
+      ]
+     },
+     {
+      "text": "When she finished, he was silent for a long time. \"It's incomplete,\" he said. \"I'm sorry?\" \"The list. It's incomplete.\"",
+      "highlights": [
+       "When she finished, he was silent for a long time."
+      ]
+     },
+     {
+      "text": "When I finished, she was quiet for a long time. \"I wondered,\" she said finally.",
+      "highlights": [
+       "When I finished, she was quiet for a long time."
+      ]
+     }
+    ],
+    "values_exact": true,
+    "source": "printed in figure; also caption and text p.2"
+   },
+   {
+    "name": "Sentence card 2",
+    "pattern": "For a moment, neither of us spoke.",
+    "model": "GPT-6 Astra",
+    "model_count": "1,178 / 10,000",
+    "model_pct": "11.78%",
+    "human_count": "2 / 10,000",
+    "human_pct": "0.02%",
+    "ratio": "589.00×",
+    "examples": [
+     {
+      "text": "He set the knife down. For a moment, neither of us spoke. Then he said, “I’ve had two quiet mornings this week.”",
+      "highlights": [
+       "For a moment, neither of us spoke."
+      ]
+     },
+     {
+      "text": "“The woods are walking.” For a moment, neither of us spoke. “Which way?” he asked.",
+      "highlights": [
+       "For a moment, neither of us spoke."
+      ]
+     },
+     {
+      "text": "We both saw it. For a moment, neither of us spoke. Then he sat back down. “There’s a recording,” he said. “Did you know?”",
+      "highlights": [
+       "For a moment, neither of us spoke."
+      ]
+     }
+    ],
+    "values_exact": true,
+    "source": "printed in figure; also text p.2"
+   },
+   {
+    "name": "(right) Lexical",
+    "x_label": "Model/Human Frequency Ratio (×)",
+    "y_label": "Slop Counts",
+    "x_scale": "log10, ticks 10, 30, 100, 300, 1,000; axis spans 10–2,000",
+    "y_scale": "log10, 10^2–10^5",
+    "series": [
+     {
+      "name": "GLM-5",
+      "points": [
+       [
+        10.0,
+        21078
+       ],
+       [
+        12.5,
+        21076
+       ],
+       [
+        15,
+        21071
+       ],
+       [
+        15.6,
+        21070
+       ],
+       [
+        19.4,
+        21056
+       ],
+       [
+        20,
+        21052
+       ],
+       [
+        24.2,
+        20942
+       ],
+       [
+        30,
+        20468
+       ],
+       [
+        30.2,
+        20449
+       ],
+       [
+        37.6,
+        19362
+       ],
+       [
+        46.9,
+        17659
+       ],
+       [
+        50,
+        17197
+       ],
+       [
+        58.5,
+        16059
+       ],
+       [
+        72.9,
+        14660
+       ],
+       [
+        90.9,
+        13471
+       ],
+       [
+        100,
+        13089
+       ],
+       [
+        113.4,
+        12427
+       ],
+       [
+        141.4,
+        11560
+       ],
+       [
+        176.4,
+        10633
+       ],
+       [
+        219.9,
+        9896
+       ],
+       [
+        274.2,
+        9389
+       ],
+       [
+        300,
+        9256
+       ],
+       [
+        342.0,
+        8696
+       ],
+       [
+        426.5,
+        7949
+       ],
+       [
+        531.8,
+        7450
+       ],
+       [
+        663.2,
+        6245
+       ],
+       [
+        827.0,
+        4406
+       ],
+       [
+        1000,
+        3242
+       ],
+       [
+        1031.3,
+        3082
+       ],
+       [
+        1286.1,
+        2067
+       ],
+       [
+        1603.8,
+        1385
+       ],
+       [
+        2000.0,
+        928
+       ]
+      ]
+     },
+     {
+      "name": "Kimi K3",
+      "points": [
+       [
+        10.0,
+        17073
+       ],
+       [
+        12.5,
+        17072
+       ],
+       [
+        15,
+        17060
+       ],
+       [
+        15.6,
+        17059
+       ],
+       [
+        19.4,
+        16995
+       ],
+       [
+        20,
+        16969
+       ],
+       [
+        24.2,
+        16573
+       ],
+       [
+        30,
+        15532
+       ],
+       [
+        30.2,
+        15487
+       ],
+       [
+        37.6,
+        14141
+       ],
+       [
+        46.9,
+        12948
+       ],
+       [
+        50,
+        12649
+       ],
+       [
+        58.5,
+        11913
+       ],
+       [
+        72.9,
+        10919
+       ],
+       [
+        90.9,
+        9994
+       ],
+       [
+        100,
+        9688
+       ],
+       [
+        113.4,
+        9198
+       ],
+       [
+        141.4,
+        8489
+       ],
+       [
+        176.4,
+        7792
+       ],
+       [
+        219.9,
+        7203
+       ],
+       [
+        274.2,
+        6788
+       ],
+       [
+        300,
+        6663
+       ],
+       [
+        342.0,
+        6248
+       ],
+       [
+        426.5,
+        5676
+       ],
+       [
+        531.8,
+        5280
+       ],
+       [
+        663.2,
+        4372
+       ],
+       [
+        827.0,
+        2884
+       ],
+       [
+        1000,
+        2062
+       ],
+       [
+        1031.3,
+        1953
+       ],
+       [
+        1286.1,
+        1307
+       ],
+       [
+        1603.8,
+        825
+       ],
+       [
+        2000.0,
+        528
+       ]
+      ]
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "points": [
+       [
+        10.0,
+        22683
+       ],
+       [
+        12.5,
+        22680
+       ],
+       [
+        15,
+        22673
+       ],
+       [
+        15.6,
+        22671
+       ],
+       [
+        19.4,
+        22658
+       ],
+       [
+        20,
+        22647
+       ],
+       [
+        24.2,
+        22586
+       ],
+       [
+        30,
+        22234
+       ],
+       [
+        30.2,
+        22218
+       ],
+       [
+        37.6,
+        21235
+       ],
+       [
+        46.9,
+        19652
+       ],
+       [
+        50,
+        19154
+       ],
+       [
+        58.5,
+        17998
+       ],
+       [
+        72.9,
+        16547
+       ],
+       [
+        90.9,
+        15235
+       ],
+       [
+        100,
+        14761
+       ],
+       [
+        113.4,
+        14043
+       ],
+       [
+        141.4,
+        13100
+       ],
+       [
+        176.4,
+        12144
+       ],
+       [
+        219.9,
+        11250
+       ],
+       [
+        274.2,
+        10709
+       ],
+       [
+        300,
+        10508
+       ],
+       [
+        342.0,
+        9923
+       ],
+       [
+        426.5,
+        9183
+       ],
+       [
+        531.8,
+        8629
+       ],
+       [
+        663.2,
+        7325
+       ],
+       [
+        827.0,
+        5172
+       ],
+       [
+        1000,
+        3813
+       ],
+       [
+        1031.3,
+        3642
+       ],
+       [
+        1286.1,
+        2601
+       ],
+       [
+        1603.8,
+        1838
+       ],
+       [
+        2000.0,
+        1278
+       ]
+      ]
+     },
+     {
+      "name": "GPT-6 Astra",
+      "points": [
+       [
+        10.0,
+        32571
+       ],
+       [
+        12.5,
+        32564
+       ],
+       [
+        15,
+        32557
+       ],
+       [
+        15.6,
+        32552
+       ],
+       [
+        19.4,
+        32474
+       ],
+       [
+        20,
+        32443
+       ],
+       [
+        24.2,
+        32002
+       ],
+       [
+        30,
+        30611
+       ],
+       [
+        30.2,
+        30557
+       ],
+       [
+        37.6,
+        28333
+       ],
+       [
+        46.9,
+        26129
+       ],
+       [
+        50,
+        25563
+       ],
+       [
+        58.5,
+        24190
+       ],
+       [
+        72.9,
+        22412
+       ],
+       [
+        90.9,
+        20726
+       ],
+       [
+        100,
+        20212
+       ],
+       [
+        113.4,
+        19299
+       ],
+       [
+        141.4,
+        18061
+       ],
+       [
+        176.4,
+        16724
+       ],
+       [
+        219.9,
+        15714
+       ],
+       [
+        274.2,
+        14970
+       ],
+       [
+        300,
+        14758
+       ],
+       [
+        342.0,
+        13915
+       ],
+       [
+        426.5,
+        12787
+       ],
+       [
+        531.8,
+        12005
+       ],
+       [
+        663.2,
+        10186
+       ],
+       [
+        827.0,
+        7230
+       ],
+       [
+        1000,
+        5398
+       ],
+       [
+        1031.3,
+        5141
+       ],
+       [
+        1286.1,
+        3693
+       ],
+       [
+        1603.8,
+        2630
+       ],
+       [
+        2000.0,
+        1864
+       ]
+      ]
+     },
+     {
+      "name": "DeepSeek V4 Pro",
+      "points": [
+       [
+        10.0,
+        19405
+       ],
+       [
+        12.5,
+        19405
+       ],
+       [
+        15,
+        19403
+       ],
+       [
+        15.6,
+        19401
+       ],
+       [
+        19.4,
+        19388
+       ],
+       [
+        20,
+        19384
+       ],
+       [
+        24.2,
+        19340
+       ],
+       [
+        30,
+        19018
+       ],
+       [
+        30.2,
+        19003
+       ],
+       [
+        37.6,
+        18174
+       ],
+       [
+        46.9,
+        16798
+       ],
+       [
+        50,
+        16341
+       ],
+       [
+        58.5,
+        15181
+       ],
+       [
+        72.9,
+        13814
+       ],
+       [
+        90.9,
+        12461
+       ],
+       [
+        100,
+        12050
+       ],
+       [
+        113.4,
+        11317
+       ],
+       [
+        141.4,
+        10397
+       ],
+       [
+        176.4,
+        9402
+       ],
+       [
+        219.9,
+        8654
+       ],
+       [
+        274.2,
+        8147
+       ],
+       [
+        300,
+        7990
+       ],
+       [
+        342.0,
+        7315
+       ],
+       [
+        426.5,
+        6596
+       ],
+       [
+        531.8,
+        6085
+       ],
+       [
+        663.2,
+        4967
+       ],
+       [
+        827.0,
+        3284
+       ],
+       [
+        1000,
+        2293
+       ],
+       [
+        1031.3,
+        2182
+       ],
+       [
+        1286.1,
+        1432
+       ],
+       [
+        1603.8,
+        971
+       ],
+       [
+        2000.0,
+        618
+       ]
+      ]
+     }
+    ],
+    "values_exact": false,
+    "source": "decoded from the PDF vector paths of the step curves (mutool trace, p.1); counts are N(patterns with ratio ≥ x), rounded to integers; log-scale decoding error ~0.2% of the count. Cross-check: mean at x=100 is 13,960 / 390.6 / 58.0 vs text 13,947.8 / 390.8 / 58.0."
+   },
+   {
+    "name": "(right) Sentence",
+    "x_label": "Model/Human Frequency Ratio (×)",
+    "y_label": "Slop Counts",
+    "x_scale": "log10, ticks 10, 30, 100, 300, 1,000; axis spans 10–2,000",
+    "y_scale": "log10, 10^1–~10^3.4",
+    "series": [
+     {
+      "name": "GLM-5",
+      "points": [
+       [
+        10.0,
+        677
+       ],
+       [
+        12.5,
+        671
+       ],
+       [
+        15,
+        653
+       ],
+       [
+        15.6,
+        649
+       ],
+       [
+        19.4,
+        610
+       ],
+       [
+        20,
+        606
+       ],
+       [
+        24.2,
+        567
+       ],
+       [
+        30,
+        514
+       ],
+       [
+        30.2,
+        513
+       ],
+       [
+        37.6,
+        474
+       ],
+       [
+        46.9,
+        448
+       ],
+       [
+        50,
+        442
+       ],
+       [
+        58.5,
+        419
+       ],
+       [
+        72.9,
+        399
+       ],
+       [
+        90.9,
+        379
+       ],
+       [
+        100,
+        369
+       ],
+       [
+        113.4,
+        360
+       ],
+       [
+        141.4,
+        333
+       ],
+       [
+        176.4,
+        311
+       ],
+       [
+        219.9,
+        293
+       ],
+       [
+        274.2,
+        277
+       ],
+       [
+        300,
+        269
+       ],
+       [
+        342.0,
+        257
+       ],
+       [
+        426.5,
+        239
+       ],
+       [
+        531.8,
+        211
+       ],
+       [
+        663.2,
+        183
+       ],
+       [
+        827.0,
+        160
+       ],
+       [
+        1000,
+        137
+       ],
+       [
+        1031.3,
+        133
+       ],
+       [
+        1286.1,
+        114
+       ],
+       [
+        1603.8,
+        93
+       ],
+       [
+        2000.0,
+        75
+       ]
+      ]
+     },
+     {
+      "name": "Kimi K3",
+      "points": [
+       [
+        10.0,
+        450
+       ],
+       [
+        12.5,
+        446
+       ],
+       [
+        15,
+        435
+       ],
+       [
+        15.6,
+        432
+       ],
+       [
+        19.4,
+        417
+       ],
+       [
+        20,
+        409
+       ],
+       [
+        24.2,
+        377
+       ],
+       [
+        30,
+        348
+       ],
+       [
+        30.2,
+        347
+       ],
+       [
+        37.6,
+        317
+       ],
+       [
+        46.9,
+        293
+       ],
+       [
+        50,
+        278
+       ],
+       [
+        58.5,
+        264
+       ],
+       [
+        72.9,
+        249
+       ],
+       [
+        90.9,
+        237
+       ],
+       [
+        100,
+        233
+       ],
+       [
+        113.4,
+        224
+       ],
+       [
+        141.4,
+        210
+       ],
+       [
+        176.4,
+        198
+       ],
+       [
+        219.9,
+        178
+       ],
+       [
+        274.2,
+        166
+       ],
+       [
+        300,
+        161
+       ],
+       [
+        342.0,
+        149
+       ],
+       [
+        426.5,
+        136
+       ],
+       [
+        531.8,
+        119
+       ],
+       [
+        663.2,
+        99
+       ],
+       [
+        827.0,
+        81
+       ],
+       [
+        1000,
+        66
+       ],
+       [
+        1031.3,
+        65
+       ],
+       [
+        1286.1,
+        47
+       ],
+       [
+        1603.8,
+        28
+       ],
+       [
+        2000.0,
+        17
+       ]
+      ]
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "points": [
+       [
+        10.0,
+        1005
+       ],
+       [
+        12.5,
+        996
+       ],
+       [
+        15,
+        968
+       ],
+       [
+        15.6,
+        959
+       ],
+       [
+        19.4,
+        899
+       ],
+       [
+        20,
+        891
+       ],
+       [
+        24.2,
+        840
+       ],
+       [
+        30,
+        796
+       ],
+       [
+        30.2,
+        793
+       ],
+       [
+        37.6,
+        735
+       ],
+       [
+        46.9,
+        694
+       ],
+       [
+        50,
+        684
+       ],
+       [
+        58.5,
+        660
+       ],
+       [
+        72.9,
+        607
+       ],
+       [
+        90.9,
+        573
+       ],
+       [
+        100,
+        561
+       ],
+       [
+        113.4,
+        539
+       ],
+       [
+        141.4,
+        512
+       ],
+       [
+        176.4,
+        489
+       ],
+       [
+        219.9,
+        464
+       ],
+       [
+        274.2,
+        439
+       ],
+       [
+        300,
+        425
+       ],
+       [
+        342.0,
+        400
+       ],
+       [
+        426.5,
+        345
+       ],
+       [
+        531.8,
+        290
+       ],
+       [
+        663.2,
+        239
+       ],
+       [
+        827.0,
+        195
+       ],
+       [
+        1000,
+        149
+       ],
+       [
+        1031.3,
+        145
+       ],
+       [
+        1286.1,
+        103
+       ],
+       [
+        1603.8,
+        71
+       ],
+       [
+        2000.0,
+        59
+       ]
+      ]
+     },
+     {
+      "name": "GPT-6 Astra",
+      "points": [
+       [
+        10.0,
+        804
+       ],
+       [
+        12.5,
+        800
+       ],
+       [
+        15,
+        775
+       ],
+       [
+        15.6,
+        773
+       ],
+       [
+        19.4,
+        732
+       ],
+       [
+        20,
+        726
+       ],
+       [
+        24.2,
+        692
+       ],
+       [
+        30,
+        661
+       ],
+       [
+        30.2,
+        660
+       ],
+       [
+        37.6,
+        635
+       ],
+       [
+        46.9,
+        605
+       ],
+       [
+        50,
+        597
+       ],
+       [
+        58.5,
+        572
+       ],
+       [
+        72.9,
+        541
+       ],
+       [
+        90.9,
+        521
+       ],
+       [
+        100,
+        514
+       ],
+       [
+        113.4,
+        503
+       ],
+       [
+        141.4,
+        479
+       ],
+       [
+        176.4,
+        459
+       ],
+       [
+        219.9,
+        428
+       ],
+       [
+        274.2,
+        407
+       ],
+       [
+        300,
+        397
+       ],
+       [
+        342.0,
+        383
+       ],
+       [
+        426.5,
+        341
+       ],
+       [
+        531.8,
+        295
+       ],
+       [
+        663.2,
+        257
+       ],
+       [
+        827.0,
+        210
+       ],
+       [
+        1000,
+        177
+       ],
+       [
+        1031.3,
+        170
+       ],
+       [
+        1286.1,
+        123
+       ],
+       [
+        1603.8,
+        103
+       ],
+       [
+        2000.0,
+        79
+       ]
+      ]
+     },
+     {
+      "name": "DeepSeek V4 Pro",
+      "points": [
+       [
+        10.0,
+        640
+       ],
+       [
+        12.5,
+        628
+       ],
+       [
+        15,
+        599
+       ],
+       [
+        15.6,
+        589
+       ],
+       [
+        19.4,
+        544
+       ],
+       [
+        20,
+        539
+       ],
+       [
+        24.2,
+        490
+       ],
+       [
+        30,
+        453
+       ],
+       [
+        30.2,
+        452
+       ],
+       [
+        37.6,
+        397
+       ],
+       [
+        46.9,
+        370
+       ],
+       [
+        50,
+        358
+       ],
+       [
+        58.5,
+        335
+       ],
+       [
+        72.9,
+        313
+       ],
+       [
+        90.9,
+        287
+       ],
+       [
+        100,
+        277
+       ],
+       [
+        113.4,
+        269
+       ],
+       [
+        141.4,
+        251
+       ],
+       [
+        176.4,
+        236
+       ],
+       [
+        219.9,
+        218
+       ],
+       [
+        274.2,
+        197
+       ],
+       [
+        300,
+        193
+       ],
+       [
+        342.0,
+        187
+       ],
+       [
+        426.5,
+        174
+       ],
+       [
+        531.8,
+        155
+       ],
+       [
+        663.2,
+        123
+       ],
+       [
+        827.0,
+        101
+       ],
+       [
+        1000,
+        83
+       ],
+       [
+        1031.3,
+        82
+       ],
+       [
+        1286.1,
+        67
+       ],
+       [
+        1603.8,
+        52
+       ],
+       [
+        2000.0,
+        41
+       ]
+      ]
+     }
+    ],
+    "values_exact": false,
+    "source": "decoded from the PDF vector paths of the step curves (mutool trace, p.1); counts are N(patterns with ratio ≥ x), rounded to integers; log-scale decoding error ~0.2% of the count. Cross-check: mean at x=100 is 13,960 / 390.6 / 58.0 vs text 13,947.8 / 390.8 / 58.0."
+   },
+   {
+    "name": "(right) Paragraph",
+    "x_label": "Model/Human Frequency Ratio (×)",
+    "y_label": "Slop Counts",
+    "x_scale": "log10, ticks 10, 30, 100, 300, 1,000; axis spans 10–2,000",
+    "y_scale": "log10, 10^0–~10^2.4",
+    "series": [
+     {
+      "name": "GLM-5",
+      "points": [
+       [
+        10.0,
+        95
+       ],
+       [
+        12.5,
+        94
+       ],
+       [
+        15,
+        92
+       ],
+       [
+        15.6,
+        92
+       ],
+       [
+        19.4,
+        91
+       ],
+       [
+        20,
+        91
+       ],
+       [
+        24.2,
+        91
+       ],
+       [
+        30,
+        90
+       ],
+       [
+        30.2,
+        90
+       ],
+       [
+        37.6,
+        87
+       ],
+       [
+        46.9,
+        85
+       ],
+       [
+        50,
+        85
+       ],
+       [
+        58.5,
+        81
+       ],
+       [
+        72.9,
+        75
+       ],
+       [
+        90.9,
+        68
+       ],
+       [
+        100,
+        65
+       ],
+       [
+        113.4,
+        64
+       ],
+       [
+        141.4,
+        59
+       ],
+       [
+        176.4,
+        52
+       ],
+       [
+        219.9,
+        48
+       ],
+       [
+        274.2,
+        44
+       ],
+       [
+        300,
+        42
+       ],
+       [
+        342.0,
+        39
+       ],
+       [
+        426.5,
+        29
+       ],
+       [
+        531.8,
+        27
+       ],
+       [
+        663.2,
+        22
+       ],
+       [
+        827.0,
+        18
+       ],
+       [
+        1000,
+        16
+       ],
+       [
+        1031.3,
+        16
+       ],
+       [
+        1286.1,
+        11
+       ],
+       [
+        1603.8,
+        8
+       ],
+       [
+        2000.0,
+        5
+       ]
+      ]
+     },
+     {
+      "name": "Kimi K3",
+      "points": [
+       [
+        10.0,
+        85
+       ],
+       [
+        12.5,
+        85
+       ],
+       [
+        15,
+        83
+       ],
+       [
+        15.6,
+        83
+       ],
+       [
+        19.4,
+        82
+       ],
+       [
+        20,
+        81
+       ],
+       [
+        24.2,
+        79
+       ],
+       [
+        30,
+        76
+       ],
+       [
+        30.2,
+        76
+       ],
+       [
+        37.6,
+        72
+       ],
+       [
+        46.9,
+        67
+       ],
+       [
+        50,
+        66
+       ],
+       [
+        58.5,
+        63
+       ],
+       [
+        72.9,
+        59
+       ],
+       [
+        90.9,
+        59
+       ],
+       [
+        100,
+        58
+       ],
+       [
+        113.4,
+        58
+       ],
+       [
+        141.4,
+        45
+       ],
+       [
+        176.4,
+        33
+       ],
+       [
+        219.9,
+        23
+       ],
+       [
+        274.2,
+        16
+       ],
+       [
+        300,
+        16
+       ],
+       [
+        342.0,
+        10
+       ],
+       [
+        426.5,
+        9
+       ],
+       [
+        531.8,
+        7
+       ],
+       [
+        663.2,
+        6
+       ],
+       [
+        827.0,
+        3
+       ],
+       [
+        1000,
+        2
+       ],
+       [
+        1031.3,
+        2
+       ],
+       [
+        1286.1,
+        1
+       ],
+       [
+        1603.8,
+        0
+       ],
+       [
+        2000.0,
+        0
+       ]
+      ],
+      "last_pattern_ratio": 1439.0
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "points": [
+       [
+        10.0,
+        83
+       ],
+       [
+        12.5,
+        82
+       ],
+       [
+        15,
+        81
+       ],
+       [
+        15.6,
+        80
+       ],
+       [
+        19.4,
+        79
+       ],
+       [
+        20,
+        79
+       ],
+       [
+        24.2,
+        78
+       ],
+       [
+        30,
+        75
+       ],
+       [
+        30.2,
+        75
+       ],
+       [
+        37.6,
+        70
+       ],
+       [
+        46.9,
+        69
+       ],
+       [
+        50,
+        68
+       ],
+       [
+        58.5,
+        64
+       ],
+       [
+        72.9,
+        56
+       ],
+       [
+        90.9,
+        45
+       ],
+       [
+        100,
+        38
+       ],
+       [
+        113.4,
+        34
+       ],
+       [
+        141.4,
+        23
+       ],
+       [
+        176.4,
+        16
+       ],
+       [
+        219.9,
+        10
+       ],
+       [
+        274.2,
+        8
+       ],
+       [
+        300,
+        8
+       ],
+       [
+        342.0,
+        6
+       ],
+       [
+        426.5,
+        4
+       ],
+       [
+        531.8,
+        2
+       ],
+       [
+        663.2,
+        1
+       ],
+       [
+        827.0,
+        0
+       ],
+       [
+        1000,
+        0
+       ],
+       [
+        1031.3,
+        0
+       ],
+       [
+        1286.1,
+        0
+       ],
+       [
+        1603.8,
+        0
+       ],
+       [
+        2000.0,
+        0
+       ]
+      ],
+      "last_pattern_ratio": 686.0
+     },
+     {
+      "name": "GPT-6 Astra",
+      "points": [
+       [
+        10.0,
+        92
+       ],
+       [
+        12.5,
+        92
+       ],
+       [
+        15,
+        92
+       ],
+       [
+        15.6,
+        92
+       ],
+       [
+        19.4,
+        91
+       ],
+       [
+        20,
+        91
+       ],
+       [
+        24.2,
+        87
+       ],
+       [
+        30,
+        85
+       ],
+       [
+        30.2,
+        85
+       ],
+       [
+        37.6,
+        80
+       ],
+       [
+        46.9,
+        79
+       ],
+       [
+        50,
+        77
+       ],
+       [
+        58.5,
+        76
+       ],
+       [
+        72.9,
+        70
+       ],
+       [
+        90.9,
+        65
+       ],
+       [
+        100,
+        61
+       ],
+       [
+        113.4,
+        54
+       ],
+       [
+        141.4,
+        49
+       ],
+       [
+        176.4,
+        41
+       ],
+       [
+        219.9,
+        38
+       ],
+       [
+        274.2,
+        33
+       ],
+       [
+        300,
+        30
+       ],
+       [
+        342.0,
+        28
+       ],
+       [
+        426.5,
+        26
+       ],
+       [
+        531.8,
+        23
+       ],
+       [
+        663.2,
+        20
+       ],
+       [
+        827.0,
+        13
+       ],
+       [
+        1000,
+        9
+       ],
+       [
+        1031.3,
+        7
+       ],
+       [
+        1286.1,
+        4
+       ],
+       [
+        1603.8,
+        3
+       ],
+       [
+        2000.0,
+        1
+       ]
+      ]
+     },
+     {
+      "name": "DeepSeek V4 Pro",
+      "points": [
+       [
+        10.0,
+        88
+       ],
+       [
+        12.5,
+        87
+       ],
+       [
+        15,
+        86
+       ],
+       [
+        15.6,
+        85
+       ],
+       [
+        19.4,
+        85
+       ],
+       [
+        20,
+        85
+       ],
+       [
+        24.2,
+        84
+       ],
+       [
+        30,
+        84
+       ],
+       [
+        30.2,
+        84
+       ],
+       [
+        37.6,
+        82
+       ],
+       [
+        46.9,
+        80
+       ],
+       [
+        50,
+        79
+       ],
+       [
+        58.5,
+        78
+       ],
+       [
+        72.9,
+        72
+       ],
+       [
+        90.9,
+        70
+       ],
+       [
+        100,
+        68
+       ],
+       [
+        113.4,
+        65
+       ],
+       [
+        141.4,
+        59
+       ],
+       [
+        176.4,
+        56
+       ],
+       [
+        219.9,
+        46
+       ],
+       [
+        274.2,
+        31
+       ],
+       [
+        300,
+        28
+       ],
+       [
+        342.0,
+        23
+       ],
+       [
+        426.5,
+        20
+       ],
+       [
+        531.8,
+        13
+       ],
+       [
+        663.2,
+        10
+       ],
+       [
+        827.0,
+        6
+       ],
+       [
+        1000,
+        4
+       ],
+       [
+        1031.3,
+        4
+       ],
+       [
+        1286.1,
+        2
+       ],
+       [
+        1603.8,
+        1
+       ],
+       [
+        2000.0,
+        0
+       ]
+      ],
+      "last_pattern_ratio": 1777.0
+     }
+    ],
+    "values_exact": false,
+    "source": "decoded from the PDF vector paths of the step curves (mutool trace, p.1); counts are N(patterns with ratio ≥ x), rounded to integers; log-scale decoding error ~0.2% of the count. Cross-check: mean at x=100 is 13,960 / 390.6 / 58.0 vs text 13,947.8 / 390.8 / 58.0."
+   }
+  ],
+  "series_style": {
+   "GLM-5": {
+    "color": "#ed4999",
+    "marker": "circle"
+   },
+   "Kimi K3": {
+    "color": "#798898",
+    "marker": "square"
+   },
+   "Claude Opus 5.5": {
+    "color": "#b58b58",
+    "marker": "diamond"
+   },
+   "GPT-6 Astra": {
+    "color": "#16565c",
+    "marker": "triangle-up"
+   },
+   "DeepSeek V4 Pro": {
+    "color": "#9975a5",
+    "marker": "triangle-down"
+   }
+  },
+  "notes": "Card layout: Lexical (top-left), Paragraph (top-middle), Sentence/Claude Opus 5.5 (bottom-left), Sentence/GPT-6 Astra (bottom-middle); survival-curve column on the right. The right-panel curves are full step functions; plotted markers sit at x = 15, 50, 100, 300, 1000, 1800. Kimi K3 sentence curve drops below the axis floor (10) beyond x≈2000 and is clipped. A count of 0 means the curve had already ended (no pattern with ratio ≥ x); last_pattern_ratio is where the curve ends. The appendix has no table for these curves.",
+  "key": "threshold",
+  "source": "Paper v5 Figure 1 (right); values unchanged from the v3 extraction (v3 Figure 1). v5 text repeats 13,947.8 / 390.8 / 58.0."
+ },
+ {
+  "figure": "Figure 3",
+  "page": 9,
+  "section": "§4 Model–Human Pattern Distances",
+  "caption": "Model relationships across linguistic levels. Trees for (a) lexical, (b) sentence, (c) paragraph patterns, and (d) Overall. Colors denote model families.",
+  "claim": "Slop patterns show clear model-family structure: the six Gemma 4 models and Qwen 3 4B/8B/14B/32B each form a separate group in all four trees; Human’s smallest nontrivial split groups it with GPT-6 Astra and GPT-5.6 Sol (lexical), Qwen 3.5 2B (sentence), and Llama 2 13B Chat/70B/7B Chat (paragraph), and in Overall Human sits in a broader Llama/OLMo 2/Qwen 2.5 group.",
+  "kind": "tree (radial neighbor-joining, 63 leaves: 62 models + Human)",
+  "leaf_id_to_name": {
+   "17": "Llama 2 70B",
+   "33": "Llama 2 7B Chat",
+   "34": "Llama 2 13B Chat",
+   "18": "Llama 3 70B",
+   "35": "Llama 3 8B Instruct",
+   "60": "Qwen2.5-VL-32B-Instruct",
+   "59": "Qwen2.5-Coder-32B-Instruct",
+   "27": "Qwen 2.5 14B",
+   "28": "Qwen 2.5 32B",
+   "19": "Qwen 2.5 72B",
+   "25": "Qwen 2.5 3B",
+   "26": "Qwen 2.5 7B",
+   "48": "OLMo 2 32B Instruct",
+   "46": "OLMo 2 7B Instruct",
+   "47": "OLMo 2 13B Instruct",
+   "49": "OLMo 3 7B Instruct",
+   "32": "Qwen 3 32B",
+   "31": "Qwen 3 14B",
+   "29": "Qwen 3 4B",
+   "30": "Qwen 3 8B",
+   "04": "Devstral 2 123B",
+   "38": "DeepSeek R1",
+   "50": "OLMo 3 7B Think",
+   "51": "OLMo 3 32B Think",
+   "08": "Amazon Nova 2 Lite",
+   "43": "GPT-OSS 20B",
+   "44": "GPT-OSS 120B",
+   "06": "Nemotron 3 Super 120B",
+   "07": "Qwen3 235B A22B Instruct 2507",
+   "11": "Palmyra X5",
+   "01": "DeepSeek V3.2",
+   "56": "DeepSeek V4 Pro 0813",
+   "24": "Gemini 3.8 Flash",
+   "16": "Gemma 4 31B",
+   "41": "Gemma 4 31B Thinking",
+   "15": "Gemma 4 26B A4B",
+   "40": "Gemma 4 26B A4B Thinking",
+   "14": "Gemma 4 12B",
+   "39": "Gemma 4 12B Thinking",
+   "13": "GLM-5",
+   "42": "GLM-4.7",
+   "36": "Qwen 3.8 Flash",
+   "20": "Qwen 3.5 2B",
+   "21": "Qwen 3.5 4B",
+   "22": "Qwen 3.5 9B",
+   "23": "Qwen 3.5 27B",
+   "52": "Qwen 3.5 2B Thinking",
+   "55": "Qwen 3.5 27B Thinking",
+   "53": "Qwen 3.5 4B Thinking",
+   "54": "Qwen 3.5 9B Thinking",
+   "02": "DeepSeek V4.1 Flash",
+   "12": "Grok 4.6",
+   "09": "Claude Opus 5",
+   "61": "Claude Opus 5.5",
+   "37": "GLM-5.3 Flash",
+   "45": "Kimi K3",
+   "57": "GLM 5.3",
+   "H": "Human",
+   "10": "GPT-5.6 Sol",
+   "62": "GPT-6 Astra",
+   "58": "MiniMax M3",
+   "03": "MiniMax M2.5",
+   "05": "Kimi K2.5"
+  },
+  "family_colors": {
+   "Llama": "#4f916a",
+   "Qwen": "#7952aa",
+   "OLMo": "#9d699b",
+   "Devstral": "#9f7b16",
+   "DeepSeek": "#236b83",
+   "Amazon Nova": "#c15a73",
+   "GPT-OSS": "#5b7d9f",
+   "Nemotron": "#708a37",
+   "Palmyra": "#876255",
+   "Gemini": "#598cce",
+   "Gemma": "#21989e",
+   "GLM": "#aa87b9",
+   "Grok": "#3e4753",
+   "Claude": "#b46b43",
+   "Kimi": "#727c98",
+   "Human": "#c56a30",
+   "GPT": "#3966b0",
+   "MiniMax": "#bc4c83"
+  },
+  "panels": [
+   {
+    "name": "(a) Lexical",
+    "scale_bar": "2 × 10^-4 AMW",
+    "newick_topology": "((((((26 Qwen 2.5 7B,25 Qwen 2.5 3B),19 Qwen 2.5 72B),(28 Qwen 2.5 32B,27 Qwen 2.5 14B)),59 Qwen2.5-Coder-32B-Instruct),60 Qwen2.5-VL-32B-Instruct),((35 Llama 3 8B Instruct,18 Llama 3 70B),((34 Llama 2 13B Chat,33 Llama 2 7B Chat),17 Llama 2 70B)),(((((((((((((05 Kimi K2.5,03 MiniMax M2.5),58 MiniMax M3),((((62 GPT-6 Astra,10 GPT-5.6 Sol),H Human),(((57 GLM 5.3,45 Kimi K3),37 GLM-5.3 Flash),(61 Claude Opus 5.5,09 Claude Opus 5))),12 Grok 4.6)),02 DeepSeek V4.1 Flash),((((((((54 Qwen 3.5 9B Thinking,53 Qwen 3.5 4B Thinking),55 Qwen 3.5 27B Thinking),52 Qwen 3.5 2B Thinking),((23 Qwen 3.5 27B,22 Qwen 3.5 9B),21 Qwen 3.5 4B)),20 Qwen 3.5 2B),36 Qwen 3.8 Flash),((42 GLM-4.7,13 GLM-5),(((39 Gemma 4 12B Thinking,14 Gemma 4 12B),(40 Gemma 4 26B A4B Thinking,15 Gemma 4 26B A4B)),(41 Gemma 4 31B Thinking,16 Gemma 4 31B)))),24 Gemini 3.8 Flash)),56 DeepSeek V4 Pro 0813),01 DeepSeek V3.2),((11 Palmyra X5,07 Qwen3 235B A22B Instruct 2507),06 Nemotron 3 Super 120B)),((44 GPT-OSS 120B,43 GPT-OSS 20B),08 Amazon Nova 2 Lite)),((51 OLMo 3 32B Think,50 OLMo 3 7B Think),38 DeepSeek R1)),04 Devstral 2 123B),((((30 Qwen 3 8B,29 Qwen 3 4B),31 Qwen 3 14B),32 Qwen 3 32B),49 OLMo 3 7B Instruct)),((47 OLMo 2 13B Instruct,46 OLMo 2 7B Instruct),48 OLMo 2 32B Instruct)));",
+    "tree_nested": [
+     [
+      [
+       [
+        [
+         [
+          "26 Qwen 2.5 7B",
+          "25 Qwen 2.5 3B"
+         ],
+         "19 Qwen 2.5 72B"
+        ],
+        [
+         "28 Qwen 2.5 32B",
+         "27 Qwen 2.5 14B"
+        ]
+       ],
+       "59 Qwen2.5-Coder-32B-Instruct"
+      ],
+      "60 Qwen2.5-VL-32B-Instruct"
+     ],
+     [
+      [
+       "35 Llama 3 8B Instruct",
+       "18 Llama 3 70B"
+      ],
+      [
+       [
+        "34 Llama 2 13B Chat",
+        "33 Llama 2 7B Chat"
+       ],
+       "17 Llama 2 70B"
+      ]
+     ],
+     [
+      [
+       [
+        [
+         [
+          [
+           [
+            [
+             [
+              [
+               [
+                [
+                 [
+                  "05 Kimi K2.5",
+                  "03 MiniMax M2.5"
+                 ],
+                 "58 MiniMax M3"
+                ],
+                [
+                 [
+                  [
+                   [
+                    "62 GPT-6 Astra",
+                    "10 GPT-5.6 Sol"
+                   ],
+                   "H Human"
+                  ],
+                  [
+                   [
+                    [
+                     "57 GLM 5.3",
+                     "45 Kimi K3"
+                    ],
+                    "37 GLM-5.3 Flash"
+                   ],
+                   [
+                    "61 Claude Opus 5.5",
+                    "09 Claude Opus 5"
+                   ]
+                  ]
+                 ],
+                 "12 Grok 4.6"
+                ]
+               ],
+               "02 DeepSeek V4.1 Flash"
+              ],
+              [
+               [
+                [
+                 [
+                  [
+                   [
+                    [
+                     [
+                      "54 Qwen 3.5 9B Thinking",
+                      "53 Qwen 3.5 4B Thinking"
+                     ],
+                     "55 Qwen 3.5 27B Thinking"
+                    ],
+                    "52 Qwen 3.5 2B Thinking"
+                   ],
+                   [
+                    [
+                     "23 Qwen 3.5 27B",
+                     "22 Qwen 3.5 9B"
+                    ],
+                    "21 Qwen 3.5 4B"
+                   ]
+                  ],
+                  "20 Qwen 3.5 2B"
+                 ],
+                 "36 Qwen 3.8 Flash"
+                ],
+                [
+                 [
+                  "42 GLM-4.7",
+                  "13 GLM-5"
+                 ],
+                 [
+                  [
+                   [
+                    "39 Gemma 4 12B Thinking",
+                    "14 Gemma 4 12B"
+                   ],
+                   [
+                    "40 Gemma 4 26B A4B Thinking",
+                    "15 Gemma 4 26B A4B"
+                   ]
+                  ],
+                  [
+                   "41 Gemma 4 31B Thinking",
+                   "16 Gemma 4 31B"
+                  ]
+                 ]
+                ]
+               ],
+               "24 Gemini 3.8 Flash"
+              ]
+             ],
+             "56 DeepSeek V4 Pro 0813"
+            ],
+            "01 DeepSeek V3.2"
+           ],
+           [
+            [
+             "11 Palmyra X5",
+             "07 Qwen3 235B A22B Instruct 2507"
+            ],
+            "06 Nemotron 3 Super 120B"
+           ]
+          ],
+          [
+           [
+            "44 GPT-OSS 120B",
+            "43 GPT-OSS 20B"
+           ],
+           "08 Amazon Nova 2 Lite"
+          ]
+         ],
+         [
+          [
+           "51 OLMo 3 32B Think",
+           "50 OLMo 3 7B Think"
+          ],
+          "38 DeepSeek R1"
+         ]
+        ],
+        "04 Devstral 2 123B"
+       ],
+       [
+        [
+         [
+          [
+           "30 Qwen 3 8B",
+           "29 Qwen 3 4B"
+          ],
+          "31 Qwen 3 14B"
+         ],
+         "32 Qwen 3 32B"
+        ],
+        "49 OLMo 3 7B Instruct"
+       ]
+      ],
+      [
+       [
+        "47 OLMo 2 13B Instruct",
+        "46 OLMo 2 7B Instruct"
+       ],
+       "48 OLMo 2 32B Instruct"
+      ]
+     ]
+    ],
+    "leaf_order_clockwise_from_display_root": [
+     "26 Qwen 2.5 7B",
+     "25 Qwen 2.5 3B",
+     "19 Qwen 2.5 72B",
+     "28 Qwen 2.5 32B",
+     "27 Qwen 2.5 14B",
+     "59 Qwen2.5-Coder-32B-Instruct",
+     "60 Qwen2.5-VL-32B-Instruct",
+     "35 Llama 3 8B Instruct",
+     "18 Llama 3 70B",
+     "34 Llama 2 13B Chat",
+     "33 Llama 2 7B Chat",
+     "17 Llama 2 70B",
+     "05 Kimi K2.5",
+     "03 MiniMax M2.5",
+     "58 MiniMax M3",
+     "62 GPT-6 Astra",
+     "10 GPT-5.6 Sol",
+     "H Human",
+     "57 GLM 5.3",
+     "45 Kimi K3",
+     "37 GLM-5.3 Flash",
+     "61 Claude Opus 5.5",
+     "09 Claude Opus 5",
+     "12 Grok 4.6",
+     "02 DeepSeek V4.1 Flash",
+     "54 Qwen 3.5 9B Thinking",
+     "53 Qwen 3.5 4B Thinking",
+     "55 Qwen 3.5 27B Thinking",
+     "52 Qwen 3.5 2B Thinking",
+     "23 Qwen 3.5 27B",
+     "22 Qwen 3.5 9B",
+     "21 Qwen 3.5 4B",
+     "20 Qwen 3.5 2B",
+     "36 Qwen 3.8 Flash",
+     "42 GLM-4.7",
+     "13 GLM-5",
+     "39 Gemma 4 12B Thinking",
+     "14 Gemma 4 12B",
+     "40 Gemma 4 26B A4B Thinking",
+     "15 Gemma 4 26B A4B",
+     "41 Gemma 4 31B Thinking",
+     "16 Gemma 4 31B",
+     "24 Gemini 3.8 Flash",
+     "56 DeepSeek V4 Pro 0813",
+     "01 DeepSeek V3.2",
+     "11 Palmyra X5",
+     "07 Qwen3 235B A22B Instruct 2507",
+     "06 Nemotron 3 Super 120B",
+     "44 GPT-OSS 120B",
+     "43 GPT-OSS 20B",
+     "08 Amazon Nova 2 Lite",
+     "51 OLMo 3 32B Think",
+     "50 OLMo 3 7B Think",
+     "38 DeepSeek R1",
+     "04 Devstral 2 123B",
+     "30 Qwen 3 8B",
+     "29 Qwen 3 4B",
+     "31 Qwen 3 14B",
+     "32 Qwen 3 32B",
+     "49 OLMo 3 7B Instruct",
+     "47 OLMo 2 13B Instruct",
+     "46 OLMo 2 7B Instruct",
+     "48 OLMo 2 32B Instruct"
+    ],
+    "label_columns": {
+     "left_column_top_to_bottom": [
+      "41 Gemma 4 31B Thinking",
+      "16 Gemma 4 31B",
+      "15 Gemma 4 26B A4B",
+      "40 Gemma 4 26B A4B Thinking",
+      "24 Gemini 3.8 Flash",
+      "14 Gemma 4 12B",
+      "39 Gemma 4 12B Thinking",
+      "13 GLM-5",
+      "36 Qwen 3.8 Flash",
+      "42 GLM-4.7",
+      "20 Qwen 3.5 2B",
+      "21 Qwen 3.5 4B",
+      "22 Qwen 3.5 9B",
+      "23 Qwen 3.5 27B",
+      "52 Qwen 3.5 2B Thinking",
+      "55 Qwen 3.5 27B Thinking",
+      "53 Qwen 3.5 4B Thinking",
+      "54 Qwen 3.5 9B Thinking",
+      "02 DeepSeek V4.1 Flash",
+      "12 Grok 4.6",
+      "09 Claude Opus 5",
+      "37 GLM-5.3 Flash",
+      "61 Claude Opus 5.5",
+      "45 Kimi K3",
+      "57 GLM 5.3",
+      "58 MiniMax M3",
+      "H Human",
+      "03 MiniMax M2.5",
+      "05 Kimi K2.5",
+      "10 GPT-5.6 Sol",
+      "62 GPT-6 Astra"
+     ],
+     "right_column_top_to_bottom": [
+      "44 GPT-OSS 120B",
+      "08 Amazon Nova 2 Lite",
+      "56 DeepSeek V4 Pro 0813",
+      "11 Palmyra X5",
+      "43 GPT-OSS 20B",
+      "06 Nemotron 3 Super 120B",
+      "01 DeepSeek V3.2",
+      "07 Qwen3 235B A22B Instruct 2507",
+      "51 OLMo 3 32B Think",
+      "50 OLMo 3 7B Think",
+      "38 DeepSeek R1",
+      "30 Qwen 3 8B",
+      "04 Devstral 2 123B",
+      "29 Qwen 3 4B",
+      "31 Qwen 3 14B",
+      "32 Qwen 3 32B",
+      "49 OLMo 3 7B Instruct",
+      "47 OLMo 2 13B Instruct",
+      "46 OLMo 2 7B Instruct",
+      "48 OLMo 2 32B Instruct",
+      "26 Qwen 2.5 7B",
+      "25 Qwen 2.5 3B",
+      "28 Qwen 2.5 32B",
+      "27 Qwen 2.5 14B",
+      "35 Llama 3 8B Instruct",
+      "19 Qwen 2.5 72B",
+      "18 Llama 3 70B",
+      "34 Llama 2 13B Chat",
+      "33 Llama 2 7B Chat",
+      "17 Llama 2 70B",
+      "59 Qwen2.5-Coder-32B-Instruct",
+      "60 Qwen2.5-VL-32B-Instruct"
+     ]
+    },
+    "root_children": [
+     [
+      "26 Qwen 2.5 7B",
+      "25 Qwen 2.5 3B",
+      "19 Qwen 2.5 72B",
+      "28 Qwen 2.5 32B",
+      "27 Qwen 2.5 14B",
+      "59 Qwen2.5-Coder-32B-Instruct",
+      "60 Qwen2.5-VL-32B-Instruct"
+     ],
+     [
+      "35 Llama 3 8B Instruct",
+      "18 Llama 3 70B",
+      "34 Llama 2 13B Chat",
+      "33 Llama 2 7B Chat",
+      "17 Llama 2 70B"
+     ],
+     [
+      "05 Kimi K2.5",
+      "03 MiniMax M2.5",
+      "58 MiniMax M3",
+      "62 GPT-6 Astra",
+      "10 GPT-5.6 Sol",
+      "H Human",
+      "57 GLM 5.3",
+      "45 Kimi K3",
+      "37 GLM-5.3 Flash",
+      "61 Claude Opus 5.5",
+      "09 Claude Opus 5",
+      "12 Grok 4.6",
+      "02 DeepSeek V4.1 Flash",
+      "54 Qwen 3.5 9B Thinking",
+      "53 Qwen 3.5 4B Thinking",
+      "55 Qwen 3.5 27B Thinking",
+      "52 Qwen 3.5 2B Thinking",
+      "23 Qwen 3.5 27B",
+      "22 Qwen 3.5 9B",
+      "21 Qwen 3.5 4B",
+      "20 Qwen 3.5 2B",
+      "36 Qwen 3.8 Flash",
+      "42 GLM-4.7",
+      "13 GLM-5",
+      "39 Gemma 4 12B Thinking",
+      "14 Gemma 4 12B",
+      "40 Gemma 4 26B A4B Thinking",
+      "15 Gemma 4 26B A4B",
+      "41 Gemma 4 31B Thinking",
+      "16 Gemma 4 31B",
+      "24 Gemini 3.8 Flash",
+      "56 DeepSeek V4 Pro 0813",
+      "01 DeepSeek V3.2",
+      "11 Palmyra X5",
+      "07 Qwen3 235B A22B Instruct 2507",
+      "06 Nemotron 3 Super 120B",
+      "44 GPT-OSS 120B",
+      "43 GPT-OSS 20B",
+      "08 Amazon Nova 2 Lite",
+      "51 OLMo 3 32B Think",
+      "50 OLMo 3 7B Think",
+      "38 DeepSeek R1",
+      "04 Devstral 2 123B",
+      "30 Qwen 3 8B",
+      "29 Qwen 3 4B",
+      "31 Qwen 3 14B",
+      "32 Qwen 3 32B",
+      "49 OLMo 3 7B Instruct",
+      "47 OLMo 2 13B Instruct",
+      "46 OLMo 2 7B Instruct",
+      "48 OLMo 2 32B Instruct"
+     ]
+    ],
+    "smallest_split_with_Human": [
+     "62 GPT-6 Astra",
+     "10 GPT-5.6 Sol",
+     "H Human"
+    ],
+    "family_groups": {
+     "Gemma 4 (6)": {
+      "members": 6,
+      "smallest_split_size": 6,
+      "smallest_split": [
+       "39 Gemma 4 12B Thinking",
+       "14 Gemma 4 12B",
+       "40 Gemma 4 26B A4B Thinking",
+       "15 Gemma 4 26B A4B",
+       "41 Gemma 4 31B Thinking",
+       "16 Gemma 4 31B"
+      ]
+     },
+     "Qwen 3 4B/8B/14B/32B": {
+      "members": 4,
+      "smallest_split_size": 4,
+      "smallest_split": [
+       "30 Qwen 3 8B",
+       "29 Qwen 3 4B",
+       "31 Qwen 3 14B",
+       "32 Qwen 3 32B"
+      ]
+     },
+     "Llama (5)": {
+      "members": 5,
+      "smallest_split_size": 5,
+      "smallest_split": [
+       "35 Llama 3 8B Instruct",
+       "18 Llama 3 70B",
+       "34 Llama 2 13B Chat",
+       "33 Llama 2 7B Chat",
+       "17 Llama 2 70B"
+      ]
+     },
+     "OLMo 2 (3)": {
+      "members": 3,
+      "smallest_split_size": 3,
+      "smallest_split": [
+       "47 OLMo 2 13B Instruct",
+       "46 OLMo 2 7B Instruct",
+       "48 OLMo 2 32B Instruct"
+      ]
+     },
+     "OLMo 3 (3)": {
+      "members": 3,
+      "smallest_split_size": 24,
+      "smallest_split": "(24 leaves)"
+     },
+     "Qwen 2.5 incl. Coder/VL (7)": {
+      "members": 7,
+      "smallest_split_size": 7,
+      "smallest_split": [
+       "26 Qwen 2.5 7B",
+       "25 Qwen 2.5 3B",
+       "19 Qwen 2.5 72B",
+       "28 Qwen 2.5 32B",
+       "27 Qwen 2.5 14B",
+       "59 Qwen2.5-Coder-32B-Instruct",
+       "60 Qwen2.5-VL-32B-Instruct"
+      ]
+     },
+     "Qwen 3.5 incl. Thinking (8)": {
+      "members": 8,
+      "smallest_split_size": 8,
+      "smallest_split": [
+       "54 Qwen 3.5 9B Thinking",
+       "53 Qwen 3.5 4B Thinking",
+       "55 Qwen 3.5 27B Thinking",
+       "52 Qwen 3.5 2B Thinking",
+       "23 Qwen 3.5 27B",
+       "22 Qwen 3.5 9B",
+       "21 Qwen 3.5 4B",
+       "20 Qwen 3.5 2B"
+      ]
+     },
+     "GPT-6 Astra + GPT-5.6 Sol": {
+      "members": 2,
+      "smallest_split_size": 2,
+      "smallest_split": [
+       "62 GPT-6 Astra",
+       "10 GPT-5.6 Sol"
+      ]
+     },
+     "Claude (2)": {
+      "members": 2,
+      "smallest_split_size": 2,
+      "smallest_split": [
+       "61 Claude Opus 5.5",
+       "09 Claude Opus 5"
+      ]
+     },
+     "GPT-OSS (2)": {
+      "members": 2,
+      "smallest_split_size": 2,
+      "smallest_split": [
+       "44 GPT-OSS 120B",
+       "43 GPT-OSS 20B"
+      ]
+     }
+    },
+    "zero_length_internal_edges_collapsed": 0,
+    "values_exact": true,
+    "source": "topology reconstructed from the PDF vector paths (radial branches, circular connectors, dotted label guides) of p.9; no branch lengths"
+   },
+   {
+    "name": "(b) Sentence",
+    "scale_bar": "5 × 10^-4 AMW",
+    "newick_topology": "(((((34 Llama 2 13B Chat,33 Llama 2 7B Chat),17 Llama 2 70B),(35 Llama 3 8B Instruct,18 Llama 3 70B)),(((((26 Qwen 2.5 7B,25 Qwen 2.5 3B),19 Qwen 2.5 72B),59 Qwen2.5-Coder-32B-Instruct),60 Qwen2.5-VL-32B-Instruct),(28 Qwen 2.5 32B,27 Qwen 2.5 14B))),((47 OLMo 2 13B Instruct,46 OLMo 2 7B Instruct),48 OLMo 2 32B Instruct),((((((((((((61 Claude Opus 5.5,09 Claude Opus 5),((57 GLM 5.3,37 GLM-5.3 Flash),45 Kimi K3)),((((20 Qwen 3.5 2B,H Human),12 Grok 4.6),(62 GPT-6 Astra,10 GPT-5.6 Sol)),05 Kimi K2.5)),24 Gemini 3.8 Flash),(58 MiniMax M3,03 MiniMax M2.5)),02 DeepSeek V4.1 Flash),56 DeepSeek V4 Pro 0813),(((((23 Qwen 3.5 27B,22 Qwen 3.5 9B),21 Qwen 3.5 4B),(((55 Qwen 3.5 27B Thinking,54 Qwen 3.5 9B Thinking),53 Qwen 3.5 4B Thinking),52 Qwen 3.5 2B Thinking)),((42 GLM-4.7,13 GLM-5),(((40 Gemma 4 26B A4B Thinking,15 Gemma 4 26B A4B),(41 Gemma 4 31B Thinking,16 Gemma 4 31B)),(39 Gemma 4 12B Thinking,14 Gemma 4 12B)))),36 Qwen 3.8 Flash)),01 DeepSeek V3.2),(((11 Palmyra X5,07 Qwen3 235B A22B Instruct 2507),06 Nemotron 3 Super 120B),((44 GPT-OSS 120B,08 Amazon Nova 2 Lite),43 GPT-OSS 20B))),38 DeepSeek R1),((((((30 Qwen 3 8B,29 Qwen 3 4B),31 Qwen 3 14B),32 Qwen 3 32B),49 OLMo 3 7B Instruct),(51 OLMo 3 32B Think,50 OLMo 3 7B Think)),04 Devstral 2 123B)));",
+    "tree_nested": [
+     [
+      [
+       [
+        [
+         "34 Llama 2 13B Chat",
+         "33 Llama 2 7B Chat"
+        ],
+        "17 Llama 2 70B"
+       ],
+       [
+        "35 Llama 3 8B Instruct",
+        "18 Llama 3 70B"
+       ]
+      ],
+      [
+       [
+        [
+         [
+          [
+           "26 Qwen 2.5 7B",
+           "25 Qwen 2.5 3B"
+          ],
+          "19 Qwen 2.5 72B"
+         ],
+         "59 Qwen2.5-Coder-32B-Instruct"
+        ],
+        "60 Qwen2.5-VL-32B-Instruct"
+       ],
+       [
+        "28 Qwen 2.5 32B",
+        "27 Qwen 2.5 14B"
+       ]
+      ]
+     ],
+     [
+      [
+       "47 OLMo 2 13B Instruct",
+       "46 OLMo 2 7B Instruct"
+      ],
+      "48 OLMo 2 32B Instruct"
+     ],
+     [
+      [
+       [
+        [
+         [
+          [
+           [
+            [
+             [
+              [
+               [
+                [
+                 "61 Claude Opus 5.5",
+                 "09 Claude Opus 5"
+                ],
+                [
+                 [
+                  "57 GLM 5.3",
+                  "37 GLM-5.3 Flash"
+                 ],
+                 "45 Kimi K3"
+                ]
+               ],
+               [
+                [
+                 [
+                  [
+                   "20 Qwen 3.5 2B",
+                   "H Human"
+                  ],
+                  "12 Grok 4.6"
+                 ],
+                 [
+                  "62 GPT-6 Astra",
+                  "10 GPT-5.6 Sol"
+                 ]
+                ],
+                "05 Kimi K2.5"
+               ]
+              ],
+              "24 Gemini 3.8 Flash"
+             ],
+             [
+              "58 MiniMax M3",
+              "03 MiniMax M2.5"
+             ]
+            ],
+            "02 DeepSeek V4.1 Flash"
+           ],
+           "56 DeepSeek V4 Pro 0813"
+          ],
+          [
+           [
+            [
+             [
+              [
+               "23 Qwen 3.5 27B",
+               "22 Qwen 3.5 9B"
+              ],
+              "21 Qwen 3.5 4B"
+             ],
+             [
+              [
+               [
+                "55 Qwen 3.5 27B Thinking",
+                "54 Qwen 3.5 9B Thinking"
+               ],
+               "53 Qwen 3.5 4B Thinking"
+              ],
+              "52 Qwen 3.5 2B Thinking"
+             ]
+            ],
+            [
+             [
+              "42 GLM-4.7",
+              "13 GLM-5"
+             ],
+             [
+              [
+               [
+                "40 Gemma 4 26B A4B Thinking",
+                "15 Gemma 4 26B A4B"
+               ],
+               [
+                "41 Gemma 4 31B Thinking",
+                "16 Gemma 4 31B"
+               ]
+              ],
+              [
+               "39 Gemma 4 12B Thinking",
+               "14 Gemma 4 12B"
+              ]
+             ]
+            ]
+           ],
+           "36 Qwen 3.8 Flash"
+          ]
+         ],
+         "01 DeepSeek V3.2"
+        ],
+        [
+         [
+          [
+           "11 Palmyra X5",
+           "07 Qwen3 235B A22B Instruct 2507"
+          ],
+          "06 Nemotron 3 Super 120B"
+         ],
+         [
+          [
+           "44 GPT-OSS 120B",
+           "08 Amazon Nova 2 Lite"
+          ],
+          "43 GPT-OSS 20B"
+         ]
+        ]
+       ],
+       "38 DeepSeek R1"
+      ],
+      [
+       [
+        [
+         [
+          [
+           [
+            "30 Qwen 3 8B",
+            "29 Qwen 3 4B"
+           ],
+           "31 Qwen 3 14B"
+          ],
+          "32 Qwen 3 32B"
+         ],
+         "49 OLMo 3 7B Instruct"
+        ],
+        [
+         "51 OLMo 3 32B Think",
+         "50 OLMo 3 7B Think"
+        ]
+       ],
+       "04 Devstral 2 123B"
+      ]
+     ]
+    ],
+    "leaf_order_clockwise_from_display_root": [
+     "34 Llama 2 13B Chat",
+     "33 Llama 2 7B Chat",
+     "17 Llama 2 70B",
+     "35 Llama 3 8B Instruct",
+     "18 Llama 3 70B",
+     "26 Qwen 2.5 7B",
+     "25 Qwen 2.5 3B",
+     "19 Qwen 2.5 72B",
+     "59 Qwen2.5-Coder-32B-Instruct",
+     "60 Qwen2.5-VL-32B-Instruct",
+     "28 Qwen 2.5 32B",
+     "27 Qwen 2.5 14B",
+     "47 OLMo 2 13B Instruct",
+     "46 OLMo 2 7B Instruct",
+     "48 OLMo 2 32B Instruct",
+     "61 Claude Opus 5.5",
+     "09 Claude Opus 5",
+     "57 GLM 5.3",
+     "37 GLM-5.3 Flash",
+     "45 Kimi K3",
+     "20 Qwen 3.5 2B",
+     "H Human",
+     "12 Grok 4.6",
+     "62 GPT-6 Astra",
+     "10 GPT-5.6 Sol",
+     "05 Kimi K2.5",
+     "24 Gemini 3.8 Flash",
+     "58 MiniMax M3",
+     "03 MiniMax M2.5",
+     "02 DeepSeek V4.1 Flash",
+     "56 DeepSeek V4 Pro 0813",
+     "23 Qwen 3.5 27B",
+     "22 Qwen 3.5 9B",
+     "21 Qwen 3.5 4B",
+     "55 Qwen 3.5 27B Thinking",
+     "54 Qwen 3.5 9B Thinking",
+     "53 Qwen 3.5 4B Thinking",
+     "52 Qwen 3.5 2B Thinking",
+     "42 GLM-4.7",
+     "13 GLM-5",
+     "40 Gemma 4 26B A4B Thinking",
+     "15 Gemma 4 26B A4B",
+     "41 Gemma 4 31B Thinking",
+     "16 Gemma 4 31B",
+     "39 Gemma 4 12B Thinking",
+     "14 Gemma 4 12B",
+     "36 Qwen 3.8 Flash",
+     "01 DeepSeek V3.2",
+     "11 Palmyra X5",
+     "07 Qwen3 235B A22B Instruct 2507",
+     "06 Nemotron 3 Super 120B",
+     "44 GPT-OSS 120B",
+     "08 Amazon Nova 2 Lite",
+     "43 GPT-OSS 20B",
+     "38 DeepSeek R1",
+     "30 Qwen 3 8B",
+     "29 Qwen 3 4B",
+     "31 Qwen 3 14B",
+     "32 Qwen 3 32B",
+     "49 OLMo 3 7B Instruct",
+     "51 OLMo 3 32B Think",
+     "50 OLMo 3 7B Think",
+     "04 Devstral 2 123B"
+    ],
+    "label_columns": {
+     "left_column_top_to_bottom": [
+      "16 Gemma 4 31B",
+      "41 Gemma 4 31B Thinking",
+      "14 Gemma 4 12B",
+      "39 Gemma 4 12B Thinking",
+      "40 Gemma 4 26B A4B Thinking",
+      "15 Gemma 4 26B A4B",
+      "13 GLM-5",
+      "52 Qwen 3.5 2B Thinking",
+      "42 GLM-4.7",
+      "53 Qwen 3.5 4B Thinking",
+      "54 Qwen 3.5 9B Thinking",
+      "55 Qwen 3.5 27B Thinking",
+      "21 Qwen 3.5 4B",
+      "22 Qwen 3.5 9B",
+      "23 Qwen 3.5 27B",
+      "56 DeepSeek V4 Pro 0813",
+      "02 DeepSeek V4.1 Flash",
+      "03 MiniMax M2.5",
+      "58 MiniMax M3",
+      "24 Gemini 3.8 Flash",
+      "05 Kimi K2.5",
+      "10 GPT-5.6 Sol",
+      "62 GPT-6 Astra",
+      "12 Grok 4.6",
+      "45 Kimi K3",
+      "37 GLM-5.3 Flash",
+      "57 GLM 5.3",
+      "H Human",
+      "09 Claude Opus 5",
+      "20 Qwen 3.5 2B",
+      "61 Claude Opus 5.5"
+     ],
+     "right_column_top_to_bottom": [
+      "08 Amazon Nova 2 Lite",
+      "44 GPT-OSS 120B",
+      "36 Qwen 3.8 Flash",
+      "06 Nemotron 3 Super 120B",
+      "11 Palmyra X5",
+      "07 Qwen3 235B A22B Instruct 2507",
+      "01 DeepSeek V3.2",
+      "43 GPT-OSS 20B",
+      "30 Qwen 3 8B",
+      "29 Qwen 3 4B",
+      "38 DeepSeek R1",
+      "31 Qwen 3 14B",
+      "32 Qwen 3 32B",
+      "49 OLMo 3 7B Instruct",
+      "51 OLMo 3 32B Think",
+      "50 OLMo 3 7B Think",
+      "04 Devstral 2 123B",
+      "34 Llama 2 13B Chat",
+      "33 Llama 2 7B Chat",
+      "17 Llama 2 70B",
+      "48 OLMo 2 32B Instruct",
+      "35 Llama 3 8B Instruct",
+      "47 OLMo 2 13B Instruct",
+      "46 OLMo 2 7B Instruct",
+      "18 Llama 3 70B",
+      "26 Qwen 2.5 7B",
+      "28 Qwen 2.5 32B",
+      "25 Qwen 2.5 3B",
+      "27 Qwen 2.5 14B",
+      "59 Qwen2.5-Coder-32B-Instruct",
+      "19 Qwen 2.5 72B",
+      "60 Qwen2.5-VL-32B-Instruct"
+     ]
+    },
+    "root_children": [
+     [
+      "34 Llama 2 13B Chat",
+      "33 Llama 2 7B Chat",
+      "17 Llama 2 70B",
+      "35 Llama 3 8B Instruct",
+      "18 Llama 3 70B",
+      "26 Qwen 2.5 7B",
+      "25 Qwen 2.5 3B",
+      "19 Qwen 2.5 72B",
+      "59 Qwen2.5-Coder-32B-Instruct",
+      "60 Qwen2.5-VL-32B-Instruct",
+      "28 Qwen 2.5 32B",
+      "27 Qwen 2.5 14B"
+     ],
+     [
+      "47 OLMo 2 13B Instruct",
+      "46 OLMo 2 7B Instruct",
+      "48 OLMo 2 32B Instruct"
+     ],
+     [
+      "61 Claude Opus 5.5",
+      "09 Claude Opus 5",
+      "57 GLM 5.3",
+      "37 GLM-5.3 Flash",
+      "45 Kimi K3",
+      "20 Qwen 3.5 2B",
+      "H Human",
+      "12 Grok 4.6",
+      "62 GPT-6 Astra",
+      "10 GPT-5.6 Sol",
+      "05 Kimi K2.5",
+      "24 Gemini 3.8 Flash",
+      "58 MiniMax M3",
+      "03 MiniMax M2.5",
+      "02 DeepSeek V4.1 Flash",
+      "56 DeepSeek V4 Pro 0813",
+      "23 Qwen 3.5 27B",
+      "22 Qwen 3.5 9B",
+      "21 Qwen 3.5 4B",
+      "55 Qwen 3.5 27B Thinking",
+      "54 Qwen 3.5 9B Thinking",
+      "53 Qwen 3.5 4B Thinking",
+      "52 Qwen 3.5 2B Thinking",
+      "42 GLM-4.7",
+      "13 GLM-5",
+      "40 Gemma 4 26B A4B Thinking",
+      "15 Gemma 4 26B A4B",
+      "41 Gemma 4 31B Thinking",
+      "16 Gemma 4 31B",
+      "39 Gemma 4 12B Thinking",
+      "14 Gemma 4 12B",
+      "36 Qwen 3.8 Flash",
+      "01 DeepSeek V3.2",
+      "11 Palmyra X5",
+      "07 Qwen3 235B A22B Instruct 2507",
+      "06 Nemotron 3 Super 120B",
+      "44 GPT-OSS 120B",
+      "08 Amazon Nova 2 Lite",
+      "43 GPT-OSS 20B",
+      "38 DeepSeek R1",
+      "30 Qwen 3 8B",
+      "29 Qwen 3 4B",
+      "31 Qwen 3 14B",
+      "32 Qwen 3 32B",
+      "49 OLMo 3 7B Instruct",
+      "51 OLMo 3 32B Think",
+      "50 OLMo 3 7B Think",
+      "04 Devstral 2 123B"
+     ]
+    ],
+    "smallest_split_with_Human": [
+     "20 Qwen 3.5 2B",
+     "H Human"
+    ],
+    "family_groups": {
+     "Gemma 4 (6)": {
+      "members": 6,
+      "smallest_split_size": 6,
+      "smallest_split": [
+       "40 Gemma 4 26B A4B Thinking",
+       "15 Gemma 4 26B A4B",
+       "41 Gemma 4 31B Thinking",
+       "16 Gemma 4 31B",
+       "39 Gemma 4 12B Thinking",
+       "14 Gemma 4 12B"
+      ]
+     },
+     "Qwen 3 4B/8B/14B/32B": {
+      "members": 4,
+      "smallest_split_size": 4,
+      "smallest_split": [
+       "30 Qwen 3 8B",
+       "29 Qwen 3 4B",
+       "31 Qwen 3 14B",
+       "32 Qwen 3 32B"
+      ]
+     },
+     "Llama (5)": {
+      "members": 5,
+      "smallest_split_size": 5,
+      "smallest_split": [
+       "34 Llama 2 13B Chat",
+       "33 Llama 2 7B Chat",
+       "17 Llama 2 70B",
+       "35 Llama 3 8B Instruct",
+       "18 Llama 3 70B"
+      ]
+     },
+     "OLMo 2 (3)": {
+      "members": 3,
+      "smallest_split_size": 3,
+      "smallest_split": [
+       "47 OLMo 2 13B Instruct",
+       "46 OLMo 2 7B Instruct",
+       "48 OLMo 2 32B Instruct"
+      ]
+     },
+     "OLMo 3 (3)": {
+      "members": 3,
+      "smallest_split_size": 7,
+      "smallest_split": [
+       "30 Qwen 3 8B",
+       "29 Qwen 3 4B",
+       "31 Qwen 3 14B",
+       "32 Qwen 3 32B",
+       "49 OLMo 3 7B Instruct",
+       "51 OLMo 3 32B Think",
+       "50 OLMo 3 7B Think"
+      ]
+     },
+     "Qwen 2.5 incl. Coder/VL (7)": {
+      "members": 7,
+      "smallest_split_size": 7,
+      "smallest_split": [
+       "26 Qwen 2.5 7B",
+       "25 Qwen 2.5 3B",
+       "19 Qwen 2.5 72B",
+       "59 Qwen2.5-Coder-32B-Instruct",
+       "60 Qwen2.5-VL-32B-Instruct",
+       "28 Qwen 2.5 32B",
+       "27 Qwen 2.5 14B"
+      ]
+     },
+     "Qwen 3.5 incl. Thinking (8)": {
+      "members": 8,
+      "smallest_split_size": 32,
+      "smallest_split": "(32 leaves)"
+     },
+     "GPT-6 Astra + GPT-5.6 Sol": {
+      "members": 2,
+      "smallest_split_size": 2,
+      "smallest_split": [
+       "62 GPT-6 Astra",
+       "10 GPT-5.6 Sol"
+      ]
+     },
+     "Claude (2)": {
+      "members": 2,
+      "smallest_split_size": 2,
+      "smallest_split": [
+       "61 Claude Opus 5.5",
+       "09 Claude Opus 5"
+      ]
+     },
+     "GPT-OSS (2)": {
+      "members": 2,
+      "smallest_split_size": 3,
+      "smallest_split": [
+       "44 GPT-OSS 120B",
+       "08 Amazon Nova 2 Lite",
+       "43 GPT-OSS 20B"
+      ]
+     }
+    },
+    "zero_length_internal_edges_collapsed": 0,
+    "values_exact": true,
+    "source": "topology reconstructed from the PDF vector paths (radial branches, circular connectors, dotted label guides) of p.9; no branch lengths"
+   },
+   {
+    "name": "(c) Paragraph",
+    "scale_bar": "2 × 10^-3 AMW",
+    "newick_topology": "((((51 OLMo 3 32B Think,50 OLMo 3 7B Think),38 DeepSeek R1),60 Qwen2.5-VL-32B-Instruct),(((((31 Qwen 3 14B,29 Qwen 3 4B),(32 Qwen 3 32B,30 Qwen 3 8B)),49 OLMo 3 7B Instruct),(((44 GPT-OSS 120B,43 GPT-OSS 20B),08 Amazon Nova 2 Lite),((11 Palmyra X5,07 Qwen3 235B A22B Instruct 2507),06 Nemotron 3 Super 120B))),24 Gemini 3.8 Flash),((((((((61 Claude Opus 5.5,58 MiniMax M3),02 DeepSeek V4.1 Flash),(((((((((23 Qwen 3.5 27B,22 Qwen 3.5 9B),21 Qwen 3.5 4B),((55 Qwen 3.5 27B Thinking,54 Qwen 3.5 9B Thinking),53 Qwen 3.5 4B Thinking)),52 Qwen 3.5 2B Thinking),20 Qwen 3.5 2B),((((41 Gemma 4 31B Thinking,40 Gemma 4 26B A4B Thinking),16 Gemma 4 31B),((39 Gemma 4 12B Thinking,14 Gemma 4 12B),15 Gemma 4 26B A4B)),(42 GLM-4.7,13 GLM-5))),36 Qwen 3.8 Flash),56 DeepSeek V4 Pro 0813),01 DeepSeek V3.2)),09 Claude Opus 5),((57 GLM 5.3,37 GLM-5.3 Flash),45 Kimi K3)),(05 Kimi K2.5,03 MiniMax M2.5)),((62 GPT-6 Astra,10 GPT-5.6 Sol),12 Grok 4.6)),((((((59 Qwen2.5-Coder-32B-Instruct,28 Qwen 2.5 32B),(((47 OLMo 2 13B Instruct,46 OLMo 2 7B Instruct),((((((33 Llama 2 7B Chat,17 Llama 2 70B),34 Llama 2 13B Chat),H Human),35 Llama 3 8B Instruct),18 Llama 3 70B),48 OLMo 2 32B Instruct)),27 Qwen 2.5 14B)),26 Qwen 2.5 7B),25 Qwen 2.5 3B),19 Qwen 2.5 72B),04 Devstral 2 123B)));",
+    "tree_nested": [
+     [
+      [
+       [
+        "51 OLMo 3 32B Think",
+        "50 OLMo 3 7B Think"
+       ],
+       "38 DeepSeek R1"
+      ],
+      "60 Qwen2.5-VL-32B-Instruct"
+     ],
+     [
+      [
+       [
+        [
+         [
+          "31 Qwen 3 14B",
+          "29 Qwen 3 4B"
+         ],
+         [
+          "32 Qwen 3 32B",
+          "30 Qwen 3 8B"
+         ]
+        ],
+        "49 OLMo 3 7B Instruct"
+       ],
+       [
+        [
+         [
+          "44 GPT-OSS 120B",
+          "43 GPT-OSS 20B"
+         ],
+         "08 Amazon Nova 2 Lite"
+        ],
+        [
+         [
+          "11 Palmyra X5",
+          "07 Qwen3 235B A22B Instruct 2507"
+         ],
+         "06 Nemotron 3 Super 120B"
+        ]
+       ]
+      ],
+      "24 Gemini 3.8 Flash"
+     ],
+     [
+      [
+       [
+        [
+         [
+          [
+           [
+            [
+             "61 Claude Opus 5.5",
+             "58 MiniMax M3"
+            ],
+            "02 DeepSeek V4.1 Flash"
+           ],
+           [
+            [
+             [
+              [
+               [
+                [
+                 [
+                  [
+                   [
+                    "23 Qwen 3.5 27B",
+                    "22 Qwen 3.5 9B"
+                   ],
+                   "21 Qwen 3.5 4B"
+                  ],
+                  [
+                   [
+                    "55 Qwen 3.5 27B Thinking",
+                    "54 Qwen 3.5 9B Thinking"
+                   ],
+                   "53 Qwen 3.5 4B Thinking"
+                  ]
+                 ],
+                 "52 Qwen 3.5 2B Thinking"
+                ],
+                "20 Qwen 3.5 2B"
+               ],
+               [
+                [
+                 [
+                  [
+                   "41 Gemma 4 31B Thinking",
+                   "40 Gemma 4 26B A4B Thinking"
+                  ],
+                  "16 Gemma 4 31B"
+                 ],
+                 [
+                  [
+                   "39 Gemma 4 12B Thinking",
+                   "14 Gemma 4 12B"
+                  ],
+                  "15 Gemma 4 26B A4B"
+                 ]
+                ],
+                [
+                 "42 GLM-4.7",
+                 "13 GLM-5"
+                ]
+               ]
+              ],
+              "36 Qwen 3.8 Flash"
+             ],
+             "56 DeepSeek V4 Pro 0813"
+            ],
+            "01 DeepSeek V3.2"
+           ]
+          ],
+          "09 Claude Opus 5"
+         ],
+         [
+          [
+           "57 GLM 5.3",
+           "37 GLM-5.3 Flash"
+          ],
+          "45 Kimi K3"
+         ]
+        ],
+        [
+         "05 Kimi K2.5",
+         "03 MiniMax M2.5"
+        ]
+       ],
+       [
+        [
+         "62 GPT-6 Astra",
+         "10 GPT-5.6 Sol"
+        ],
+        "12 Grok 4.6"
+       ]
+      ],
+      [
+       [
+        [
+         [
+          [
+           [
+            "59 Qwen2.5-Coder-32B-Instruct",
+            "28 Qwen 2.5 32B"
+           ],
+           [
+            [
+             [
+              "47 OLMo 2 13B Instruct",
+              "46 OLMo 2 7B Instruct"
+             ],
+             [
+              [
+               [
+                [
+                 [
+                  [
+                   "33 Llama 2 7B Chat",
+                   "17 Llama 2 70B"
+                  ],
+                  "34 Llama 2 13B Chat"
+                 ],
+                 "H Human"
+                ],
+                "35 Llama 3 8B Instruct"
+               ],
+               "18 Llama 3 70B"
+              ],
+              "48 OLMo 2 32B Instruct"
+             ]
+            ],
+            "27 Qwen 2.5 14B"
+           ]
+          ],
+          "26 Qwen 2.5 7B"
+         ],
+         "25 Qwen 2.5 3B"
+        ],
+        "19 Qwen 2.5 72B"
+       ],
+       "04 Devstral 2 123B"
+      ]
+     ]
+    ],
+    "leaf_order_clockwise_from_display_root": [
+     "51 OLMo 3 32B Think",
+     "50 OLMo 3 7B Think",
+     "38 DeepSeek R1",
+     "60 Qwen2.5-VL-32B-Instruct",
+     "31 Qwen 3 14B",
+     "29 Qwen 3 4B",
+     "32 Qwen 3 32B",
+     "30 Qwen 3 8B",
+     "49 OLMo 3 7B Instruct",
+     "44 GPT-OSS 120B",
+     "43 GPT-OSS 20B",
+     "08 Amazon Nova 2 Lite",
+     "11 Palmyra X5",
+     "07 Qwen3 235B A22B Instruct 2507",
+     "06 Nemotron 3 Super 120B",
+     "24 Gemini 3.8 Flash",
+     "61 Claude Opus 5.5",
+     "58 MiniMax M3",
+     "02 DeepSeek V4.1 Flash",
+     "23 Qwen 3.5 27B",
+     "22 Qwen 3.5 9B",
+     "21 Qwen 3.5 4B",
+     "55 Qwen 3.5 27B Thinking",
+     "54 Qwen 3.5 9B Thinking",
+     "53 Qwen 3.5 4B Thinking",
+     "52 Qwen 3.5 2B Thinking",
+     "20 Qwen 3.5 2B",
+     "41 Gemma 4 31B Thinking",
+     "40 Gemma 4 26B A4B Thinking",
+     "16 Gemma 4 31B",
+     "39 Gemma 4 12B Thinking",
+     "14 Gemma 4 12B",
+     "15 Gemma 4 26B A4B",
+     "42 GLM-4.7",
+     "13 GLM-5",
+     "36 Qwen 3.8 Flash",
+     "56 DeepSeek V4 Pro 0813",
+     "01 DeepSeek V3.2",
+     "09 Claude Opus 5",
+     "57 GLM 5.3",
+     "37 GLM-5.3 Flash",
+     "45 Kimi K3",
+     "05 Kimi K2.5",
+     "03 MiniMax M2.5",
+     "62 GPT-6 Astra",
+     "10 GPT-5.6 Sol",
+     "12 Grok 4.6",
+     "59 Qwen2.5-Coder-32B-Instruct",
+     "28 Qwen 2.5 32B",
+     "47 OLMo 2 13B Instruct",
+     "46 OLMo 2 7B Instruct",
+     "33 Llama 2 7B Chat",
+     "17 Llama 2 70B",
+     "34 Llama 2 13B Chat",
+     "H Human",
+     "35 Llama 3 8B Instruct",
+     "18 Llama 3 70B",
+     "48 OLMo 2 32B Instruct",
+     "27 Qwen 2.5 14B",
+     "26 Qwen 2.5 7B",
+     "25 Qwen 2.5 3B",
+     "19 Qwen 2.5 72B",
+     "04 Devstral 2 123B"
+    ],
+    "label_columns": {
+     "left_column_top_to_bottom": [
+      "62 GPT-6 Astra",
+      "10 GPT-5.6 Sol",
+      "12 Grok 4.6",
+      "03 MiniMax M2.5",
+      "05 Kimi K2.5",
+      "09 Claude Opus 5",
+      "36 Qwen 3.8 Flash",
+      "56 DeepSeek V4 Pro 0813",
+      "01 DeepSeek V3.2",
+      "37 GLM-5.3 Flash",
+      "45 Kimi K3",
+      "13 GLM-5",
+      "57 GLM 5.3",
+      "42 GLM-4.7",
+      "15 Gemma 4 26B A4B",
+      "14 Gemma 4 12B",
+      "39 Gemma 4 12B Thinking",
+      "16 Gemma 4 31B",
+      "40 Gemma 4 26B A4B Thinking",
+      "41 Gemma 4 31B Thinking",
+      "20 Qwen 3.5 2B",
+      "02 DeepSeek V4.1 Flash",
+      "58 MiniMax M3",
+      "52 Qwen 3.5 2B Thinking",
+      "61 Claude Opus 5.5",
+      "53 Qwen 3.5 4B Thinking",
+      "54 Qwen 3.5 9B Thinking",
+      "55 Qwen 3.5 27B Thinking",
+      "21 Qwen 3.5 4B",
+      "22 Qwen 3.5 9B",
+      "23 Qwen 3.5 27B"
+     ],
+     "right_column_top_to_bottom": [
+      "33 Llama 2 7B Chat",
+      "17 Llama 2 70B",
+      "34 Llama 2 13B Chat",
+      "H Human",
+      "47 OLMo 2 13B Instruct",
+      "35 Llama 3 8B Instruct",
+      "46 OLMo 2 7B Instruct",
+      "59 Qwen2.5-Coder-32B-Instruct",
+      "28 Qwen 2.5 32B",
+      "18 Llama 3 70B",
+      "48 OLMo 2 32B Instruct",
+      "27 Qwen 2.5 14B",
+      "26 Qwen 2.5 7B",
+      "25 Qwen 2.5 3B",
+      "19 Qwen 2.5 72B",
+      "04 Devstral 2 123B",
+      "51 OLMo 3 32B Think",
+      "50 OLMo 3 7B Think",
+      "38 DeepSeek R1",
+      "60 Qwen2.5-VL-32B-Instruct",
+      "31 Qwen 3 14B",
+      "29 Qwen 3 4B",
+      "32 Qwen 3 32B",
+      "30 Qwen 3 8B",
+      "49 OLMo 3 7B Instruct",
+      "24 Gemini 3.8 Flash",
+      "11 Palmyra X5",
+      "07 Qwen3 235B A22B Instruct 2507",
+      "43 GPT-OSS 20B",
+      "06 Nemotron 3 Super 120B",
+      "08 Amazon Nova 2 Lite",
+      "44 GPT-OSS 120B"
+     ]
+    },
+    "root_children": [
+     [
+      "51 OLMo 3 32B Think",
+      "50 OLMo 3 7B Think",
+      "38 DeepSeek R1",
+      "60 Qwen2.5-VL-32B-Instruct"
+     ],
+     [
+      "31 Qwen 3 14B",
+      "29 Qwen 3 4B",
+      "32 Qwen 3 32B",
+      "30 Qwen 3 8B",
+      "49 OLMo 3 7B Instruct",
+      "44 GPT-OSS 120B",
+      "43 GPT-OSS 20B",
+      "08 Amazon Nova 2 Lite",
+      "11 Palmyra X5",
+      "07 Qwen3 235B A22B Instruct 2507",
+      "06 Nemotron 3 Super 120B",
+      "24 Gemini 3.8 Flash"
+     ],
+     [
+      "61 Claude Opus 5.5",
+      "58 MiniMax M3",
+      "02 DeepSeek V4.1 Flash",
+      "23 Qwen 3.5 27B",
+      "22 Qwen 3.5 9B",
+      "21 Qwen 3.5 4B",
+      "55 Qwen 3.5 27B Thinking",
+      "54 Qwen 3.5 9B Thinking",
+      "53 Qwen 3.5 4B Thinking",
+      "52 Qwen 3.5 2B Thinking",
+      "20 Qwen 3.5 2B",
+      "41 Gemma 4 31B Thinking",
+      "40 Gemma 4 26B A4B Thinking",
+      "16 Gemma 4 31B",
+      "39 Gemma 4 12B Thinking",
+      "14 Gemma 4 12B",
+      "15 Gemma 4 26B A4B",
+      "42 GLM-4.7",
+      "13 GLM-5",
+      "36 Qwen 3.8 Flash",
+      "56 DeepSeek V4 Pro 0813",
+      "01 DeepSeek V3.2",
+      "09 Claude Opus 5",
+      "57 GLM 5.3",
+      "37 GLM-5.3 Flash",
+      "45 Kimi K3",
+      "05 Kimi K2.5",
+      "03 MiniMax M2.5",
+      "62 GPT-6 Astra",
+      "10 GPT-5.6 Sol",
+      "12 Grok 4.6",
+      "59 Qwen2.5-Coder-32B-Instruct",
+      "28 Qwen 2.5 32B",
+      "47 OLMo 2 13B Instruct",
+      "46 OLMo 2 7B Instruct",
+      "33 Llama 2 7B Chat",
+      "17 Llama 2 70B",
+      "34 Llama 2 13B Chat",
+      "H Human",
+      "35 Llama 3 8B Instruct",
+      "18 Llama 3 70B",
+      "48 OLMo 2 32B Instruct",
+      "27 Qwen 2.5 14B",
+      "26 Qwen 2.5 7B",
+      "25 Qwen 2.5 3B",
+      "19 Qwen 2.5 72B",
+      "04 Devstral 2 123B"
+     ]
+    ],
+    "smallest_split_with_Human": [
+     "33 Llama 2 7B Chat",
+     "17 Llama 2 70B",
+     "34 Llama 2 13B Chat",
+     "H Human"
+    ],
+    "family_groups": {
+     "Gemma 4 (6)": {
+      "members": 6,
+      "smallest_split_size": 6,
+      "smallest_split": [
+       "41 Gemma 4 31B Thinking",
+       "40 Gemma 4 26B A4B Thinking",
+       "16 Gemma 4 31B",
+       "39 Gemma 4 12B Thinking",
+       "14 Gemma 4 12B",
+       "15 Gemma 4 26B A4B"
+      ]
+     },
+     "Qwen 3 4B/8B/14B/32B": {
+      "members": 4,
+      "smallest_split_size": 4,
+      "smallest_split": [
+       "31 Qwen 3 14B",
+       "29 Qwen 3 4B",
+       "32 Qwen 3 32B",
+       "30 Qwen 3 8B"
+      ]
+     },
+     "Llama (5)": {
+      "members": 5,
+      "smallest_split_size": 6,
+      "smallest_split": [
+       "33 Llama 2 7B Chat",
+       "17 Llama 2 70B",
+       "34 Llama 2 13B Chat",
+       "H Human",
+       "35 Llama 3 8B Instruct",
+       "18 Llama 3 70B"
+      ]
+     },
+     "OLMo 2 (3)": {
+      "members": 3,
+      "smallest_split_size": 9,
+      "smallest_split": [
+       "47 OLMo 2 13B Instruct",
+       "46 OLMo 2 7B Instruct",
+       "33 Llama 2 7B Chat",
+       "17 Llama 2 70B",
+       "34 Llama 2 13B Chat",
+       "H Human",
+       "35 Llama 3 8B Instruct",
+       "18 Llama 3 70B",
+       "48 OLMo 2 32B Instruct"
+      ]
+     },
+     "OLMo 3 (3)": {
+      "members": 3,
+      "smallest_split_size": 16,
+      "smallest_split": [
+       "51 OLMo 3 32B Think",
+       "50 OLMo 3 7B Think",
+       "38 DeepSeek R1",
+       "60 Qwen2.5-VL-32B-Instruct",
+       "31 Qwen 3 14B",
+       "29 Qwen 3 4B",
+       "32 Qwen 3 32B",
+       "30 Qwen 3 8B",
+       "49 OLMo 3 7B Instruct",
+       "44 GPT-OSS 120B",
+       "43 GPT-OSS 20B",
+       "08 Amazon Nova 2 Lite",
+       "11 Palmyra X5",
+       "07 Qwen3 235B A22B Instruct 2507",
+       "06 Nemotron 3 Super 120B",
+       "24 Gemini 3.8 Flash"
+      ]
+     },
+     "Qwen 2.5 incl. Coder/VL (7)": {
+      "members": 7,
+      "smallest_split_size": 32,
+      "smallest_split": "(32 leaves)"
+     },
+     "Qwen 3.5 incl. Thinking (8)": {
+      "members": 8,
+      "smallest_split_size": 8,
+      "smallest_split": [
+       "23 Qwen 3.5 27B",
+       "22 Qwen 3.5 9B",
+       "21 Qwen 3.5 4B",
+       "55 Qwen 3.5 27B Thinking",
+       "54 Qwen 3.5 9B Thinking",
+       "53 Qwen 3.5 4B Thinking",
+       "52 Qwen 3.5 2B Thinking",
+       "20 Qwen 3.5 2B"
+      ]
+     },
+     "GPT-6 Astra + GPT-5.6 Sol": {
+      "members": 2,
+      "smallest_split_size": 2,
+      "smallest_split": [
+       "62 GPT-6 Astra",
+       "10 GPT-5.6 Sol"
+      ]
+     },
+     "Claude (2)": {
+      "members": 2,
+      "smallest_split_size": 23,
+      "smallest_split": "(23 leaves)"
+     },
+     "GPT-OSS (2)": {
+      "members": 2,
+      "smallest_split_size": 2,
+      "smallest_split": [
+       "44 GPT-OSS 120B",
+       "43 GPT-OSS 20B"
+      ]
+     }
+    },
+    "zero_length_internal_edges_collapsed": 0,
+    "values_exact": true,
+    "source": "topology reconstructed from the PDF vector paths (radial branches, circular connectors, dotted label guides) of p.9; no branch lengths"
+   },
+   {
+    "name": "(d) Overall",
+    "scale_bar": "2 × 10^-1 Mean percentile rank",
+    "newick_topology": "((((((30 Qwen 3 8B,29 Qwen 3 4B),31 Qwen 3 14B,32 Qwen 3 32B),49 OLMo 3 7B Instruct),((44 GPT-OSS 120B,43 GPT-OSS 20B),08 Amazon Nova 2 Lite),((51 OLMo 3 32B Think,50 OLMo 3 7B Think),38 DeepSeek R1)),04 Devstral 2 123B,((11 Palmyra X5,07 Qwen3 235B A22B Instruct 2507),06 Nemotron 3 Super 120B)),60 Qwen2.5-VL-32B-Instruct,(((((((23 Qwen 3.5 27B,22 Qwen 3.5 9B,((55 Qwen 3.5 27B Thinking,54 Qwen 3.5 9B Thinking),53 Qwen 3.5 4B Thinking,52 Qwen 3.5 2B Thinking)),21 Qwen 3.5 4B),20 Qwen 3.5 2B,((((((41 Gemma 4 31B Thinking,16 Gemma 4 31B,40 Gemma 4 26B A4B Thinking),15 Gemma 4 26B A4B),39 Gemma 4 12B Thinking),14 Gemma 4 12B),13 GLM-5),42 GLM-4.7)),36 Qwen 3.8 Flash),24 Gemini 3.8 Flash,56 DeepSeek V4 Pro 0813),01 DeepSeek V3.2),((05 Kimi K2.5,03 MiniMax M2.5),((61 Claude Opus 5.5,09 Claude Opus 5),57 GLM 5.3),((((((((((((26 Qwen 2.5 7B,19 Qwen 2.5 72B),25 Qwen 2.5 3B),27 Qwen 2.5 14B),28 Qwen 2.5 32B,59 Qwen2.5-Coder-32B-Instruct),((((33 Llama 2 7B Chat,17 Llama 2 70B),34 Llama 2 13B Chat),35 Llama 3 8B Instruct),18 Llama 3 70B)),47 OLMo 2 13B Instruct),46 OLMo 2 7B Instruct),48 OLMo 2 32B Instruct),H Human),12 Grok 4.6),(62 GPT-6 Astra,10 GPT-5.6 Sol)),45 Kimi K3,37 GLM-5.3 Flash)),58 MiniMax M3,02 DeepSeek V4.1 Flash));",
+    "tree_nested": [
+     [
+      [
+       [
+        [
+         [
+          "30 Qwen 3 8B",
+          "29 Qwen 3 4B"
+         ],
+         "31 Qwen 3 14B",
+         "32 Qwen 3 32B"
+        ],
+        "49 OLMo 3 7B Instruct"
+       ],
+       [
+        [
+         "44 GPT-OSS 120B",
+         "43 GPT-OSS 20B"
+        ],
+        "08 Amazon Nova 2 Lite"
+       ],
+       [
+        [
+         "51 OLMo 3 32B Think",
+         "50 OLMo 3 7B Think"
+        ],
+        "38 DeepSeek R1"
+       ]
+      ],
+      "04 Devstral 2 123B",
+      [
+       [
+        "11 Palmyra X5",
+        "07 Qwen3 235B A22B Instruct 2507"
+       ],
+       "06 Nemotron 3 Super 120B"
+      ]
+     ],
+     "60 Qwen2.5-VL-32B-Instruct",
+     [
+      [
+       [
+        [
+         [
+          [
+           [
+            "23 Qwen 3.5 27B",
+            "22 Qwen 3.5 9B",
+            [
+             [
+              "55 Qwen 3.5 27B Thinking",
+              "54 Qwen 3.5 9B Thinking"
+             ],
+             "53 Qwen 3.5 4B Thinking",
+             "52 Qwen 3.5 2B Thinking"
+            ]
+           ],
+           "21 Qwen 3.5 4B"
+          ],
+          "20 Qwen 3.5 2B",
+          [
+           [
+            [
+             [
+              [
+               [
+                "41 Gemma 4 31B Thinking",
+                "16 Gemma 4 31B",
+                "40 Gemma 4 26B A4B Thinking"
+               ],
+               "15 Gemma 4 26B A4B"
+              ],
+              "39 Gemma 4 12B Thinking"
+             ],
+             "14 Gemma 4 12B"
+            ],
+            "13 GLM-5"
+           ],
+           "42 GLM-4.7"
+          ]
+         ],
+         "36 Qwen 3.8 Flash"
+        ],
+        "24 Gemini 3.8 Flash",
+        "56 DeepSeek V4 Pro 0813"
+       ],
+       "01 DeepSeek V3.2"
+      ],
+      [
+       [
+        "05 Kimi K2.5",
+        "03 MiniMax M2.5"
+       ],
+       [
+        [
+         "61 Claude Opus 5.5",
+         "09 Claude Opus 5"
+        ],
+        "57 GLM 5.3"
+       ],
+       [
+        [
+         [
+          [
+           [
+            [
+             [
+              [
+               [
+                [
+                 [
+                  [
+                   "26 Qwen 2.5 7B",
+                   "19 Qwen 2.5 72B"
+                  ],
+                  "25 Qwen 2.5 3B"
+                 ],
+                 "27 Qwen 2.5 14B"
+                ],
+                "28 Qwen 2.5 32B",
+                "59 Qwen2.5-Coder-32B-Instruct"
+               ],
+               [
+                [
+                 [
+                  [
+                   "33 Llama 2 7B Chat",
+                   "17 Llama 2 70B"
+                  ],
+                  "34 Llama 2 13B Chat"
+                 ],
+                 "35 Llama 3 8B Instruct"
+                ],
+                "18 Llama 3 70B"
+               ]
+              ],
+              "47 OLMo 2 13B Instruct"
+             ],
+             "46 OLMo 2 7B Instruct"
+            ],
+            "48 OLMo 2 32B Instruct"
+           ],
+           "H Human"
+          ],
+          "12 Grok 4.6"
+         ],
+         [
+          "62 GPT-6 Astra",
+          "10 GPT-5.6 Sol"
+         ]
+        ],
+        "45 Kimi K3",
+        "37 GLM-5.3 Flash"
+       ]
+      ],
+      "58 MiniMax M3",
+      "02 DeepSeek V4.1 Flash"
+     ]
+    ],
+    "leaf_order_clockwise_from_display_root": [
+     "30 Qwen 3 8B",
+     "29 Qwen 3 4B",
+     "31 Qwen 3 14B",
+     "32 Qwen 3 32B",
+     "49 OLMo 3 7B Instruct",
+     "44 GPT-OSS 120B",
+     "43 GPT-OSS 20B",
+     "08 Amazon Nova 2 Lite",
+     "51 OLMo 3 32B Think",
+     "50 OLMo 3 7B Think",
+     "38 DeepSeek R1",
+     "04 Devstral 2 123B",
+     "11 Palmyra X5",
+     "07 Qwen3 235B A22B Instruct 2507",
+     "06 Nemotron 3 Super 120B",
+     "60 Qwen2.5-VL-32B-Instruct",
+     "23 Qwen 3.5 27B",
+     "22 Qwen 3.5 9B",
+     "55 Qwen 3.5 27B Thinking",
+     "54 Qwen 3.5 9B Thinking",
+     "53 Qwen 3.5 4B Thinking",
+     "52 Qwen 3.5 2B Thinking",
+     "21 Qwen 3.5 4B",
+     "20 Qwen 3.5 2B",
+     "41 Gemma 4 31B Thinking",
+     "16 Gemma 4 31B",
+     "40 Gemma 4 26B A4B Thinking",
+     "15 Gemma 4 26B A4B",
+     "39 Gemma 4 12B Thinking",
+     "14 Gemma 4 12B",
+     "13 GLM-5",
+     "42 GLM-4.7",
+     "36 Qwen 3.8 Flash",
+     "24 Gemini 3.8 Flash",
+     "56 DeepSeek V4 Pro 0813",
+     "01 DeepSeek V3.2",
+     "05 Kimi K2.5",
+     "03 MiniMax M2.5",
+     "61 Claude Opus 5.5",
+     "09 Claude Opus 5",
+     "57 GLM 5.3",
+     "26 Qwen 2.5 7B",
+     "19 Qwen 2.5 72B",
+     "25 Qwen 2.5 3B",
+     "27 Qwen 2.5 14B",
+     "28 Qwen 2.5 32B",
+     "59 Qwen2.5-Coder-32B-Instruct",
+     "33 Llama 2 7B Chat",
+     "17 Llama 2 70B",
+     "34 Llama 2 13B Chat",
+     "35 Llama 3 8B Instruct",
+     "18 Llama 3 70B",
+     "47 OLMo 2 13B Instruct",
+     "46 OLMo 2 7B Instruct",
+     "48 OLMo 2 32B Instruct",
+     "H Human",
+     "12 Grok 4.6",
+     "62 GPT-6 Astra",
+     "10 GPT-5.6 Sol",
+     "45 Kimi K3",
+     "37 GLM-5.3 Flash",
+     "58 MiniMax M3",
+     "02 DeepSeek V4.1 Flash"
+    ],
+    "label_columns": {
+     "left_column_top_to_bottom": [
+      "59 Qwen2.5-Coder-32B-Instruct",
+      "19 Qwen 2.5 72B",
+      "25 Qwen 2.5 3B",
+      "27 Qwen 2.5 14B",
+      "28 Qwen 2.5 32B",
+      "26 Qwen 2.5 7B",
+      "09 Claude Opus 5",
+      "61 Claude Opus 5.5",
+      "57 GLM 5.3",
+      "56 DeepSeek V4 Pro 0813",
+      "05 Kimi K2.5",
+      "01 DeepSeek V3.2",
+      "03 MiniMax M2.5",
+      "24 Gemini 3.8 Flash",
+      "36 Qwen 3.8 Flash",
+      "42 GLM-4.7",
+      "13 GLM-5",
+      "14 Gemma 4 12B",
+      "39 Gemma 4 12B Thinking",
+      "15 Gemma 4 26B A4B",
+      "40 Gemma 4 26B A4B Thinking",
+      "20 Qwen 3.5 2B",
+      "16 Gemma 4 31B",
+      "21 Qwen 3.5 4B",
+      "41 Gemma 4 31B Thinking",
+      "52 Qwen 3.5 2B Thinking",
+      "22 Qwen 3.5 9B",
+      "53 Qwen 3.5 4B Thinking",
+      "54 Qwen 3.5 9B Thinking",
+      "55 Qwen 3.5 27B Thinking",
+      "23 Qwen 3.5 27B"
+     ],
+     "right_column_top_to_bottom": [
+      "17 Llama 2 70B",
+      "33 Llama 2 7B Chat",
+      "34 Llama 2 13B Chat",
+      "35 Llama 3 8B Instruct",
+      "18 Llama 3 70B",
+      "47 OLMo 2 13B Instruct",
+      "46 OLMo 2 7B Instruct",
+      "H Human",
+      "48 OLMo 2 32B Instruct",
+      "62 GPT-6 Astra",
+      "10 GPT-5.6 Sol",
+      "12 Grok 4.6",
+      "45 Kimi K3",
+      "37 GLM-5.3 Flash",
+      "58 MiniMax M3",
+      "02 DeepSeek V4.1 Flash",
+      "30 Qwen 3 8B",
+      "29 Qwen 3 4B",
+      "04 Devstral 2 123B",
+      "31 Qwen 3 14B",
+      "32 Qwen 3 32B",
+      "38 DeepSeek R1",
+      "49 OLMo 3 7B Instruct",
+      "07 Qwen3 235B A22B Instruct 2507",
+      "11 Palmyra X5",
+      "43 GPT-OSS 20B",
+      "50 OLMo 3 7B Think",
+      "51 OLMo 3 32B Think",
+      "06 Nemotron 3 Super 120B",
+      "44 GPT-OSS 120B",
+      "08 Amazon Nova 2 Lite",
+      "60 Qwen2.5-VL-32B-Instruct"
+     ]
+    },
+    "root_children": [
+     [
+      "30 Qwen 3 8B",
+      "29 Qwen 3 4B",
+      "31 Qwen 3 14B",
+      "32 Qwen 3 32B",
+      "49 OLMo 3 7B Instruct",
+      "44 GPT-OSS 120B",
+      "43 GPT-OSS 20B",
+      "08 Amazon Nova 2 Lite",
+      "51 OLMo 3 32B Think",
+      "50 OLMo 3 7B Think",
+      "38 DeepSeek R1",
+      "04 Devstral 2 123B",
+      "11 Palmyra X5",
+      "07 Qwen3 235B A22B Instruct 2507",
+      "06 Nemotron 3 Super 120B"
+     ],
+     [
+      "60 Qwen2.5-VL-32B-Instruct"
+     ],
+     [
+      "23 Qwen 3.5 27B",
+      "22 Qwen 3.5 9B",
+      "55 Qwen 3.5 27B Thinking",
+      "54 Qwen 3.5 9B Thinking",
+      "53 Qwen 3.5 4B Thinking",
+      "52 Qwen 3.5 2B Thinking",
+      "21 Qwen 3.5 4B",
+      "20 Qwen 3.5 2B",
+      "41 Gemma 4 31B Thinking",
+      "16 Gemma 4 31B",
+      "40 Gemma 4 26B A4B Thinking",
+      "15 Gemma 4 26B A4B",
+      "39 Gemma 4 12B Thinking",
+      "14 Gemma 4 12B",
+      "13 GLM-5",
+      "42 GLM-4.7",
+      "36 Qwen 3.8 Flash",
+      "24 Gemini 3.8 Flash",
+      "56 DeepSeek V4 Pro 0813",
+      "01 DeepSeek V3.2",
+      "05 Kimi K2.5",
+      "03 MiniMax M2.5",
+      "61 Claude Opus 5.5",
+      "09 Claude Opus 5",
+      "57 GLM 5.3",
+      "26 Qwen 2.5 7B",
+      "19 Qwen 2.5 72B",
+      "25 Qwen 2.5 3B",
+      "27 Qwen 2.5 14B",
+      "28 Qwen 2.5 32B",
+      "59 Qwen2.5-Coder-32B-Instruct",
+      "33 Llama 2 7B Chat",
+      "17 Llama 2 70B",
+      "34 Llama 2 13B Chat",
+      "35 Llama 3 8B Instruct",
+      "18 Llama 3 70B",
+      "47 OLMo 2 13B Instruct",
+      "46 OLMo 2 7B Instruct",
+      "48 OLMo 2 32B Instruct",
+      "H Human",
+      "12 Grok 4.6",
+      "62 GPT-6 Astra",
+      "10 GPT-5.6 Sol",
+      "45 Kimi K3",
+      "37 GLM-5.3 Flash",
+      "58 MiniMax M3",
+      "02 DeepSeek V4.1 Flash"
+     ]
+    ],
+    "smallest_split_with_Human": [
+     "26 Qwen 2.5 7B",
+     "19 Qwen 2.5 72B",
+     "25 Qwen 2.5 3B",
+     "27 Qwen 2.5 14B",
+     "28 Qwen 2.5 32B",
+     "59 Qwen2.5-Coder-32B-Instruct",
+     "33 Llama 2 7B Chat",
+     "17 Llama 2 70B",
+     "34 Llama 2 13B Chat",
+     "35 Llama 3 8B Instruct",
+     "18 Llama 3 70B",
+     "47 OLMo 2 13B Instruct",
+     "46 OLMo 2 7B Instruct",
+     "48 OLMo 2 32B Instruct",
+     "H Human"
+    ],
+    "family_groups": {
+     "Gemma 4 (6)": {
+      "members": 6,
+      "smallest_split_size": 6,
+      "smallest_split": [
+       "41 Gemma 4 31B Thinking",
+       "16 Gemma 4 31B",
+       "40 Gemma 4 26B A4B Thinking",
+       "15 Gemma 4 26B A4B",
+       "39 Gemma 4 12B Thinking",
+       "14 Gemma 4 12B"
+      ]
+     },
+     "Qwen 3 4B/8B/14B/32B": {
+      "members": 4,
+      "smallest_split_size": 4,
+      "smallest_split": [
+       "30 Qwen 3 8B",
+       "29 Qwen 3 4B",
+       "31 Qwen 3 14B",
+       "32 Qwen 3 32B"
+      ]
+     },
+     "Llama (5)": {
+      "members": 5,
+      "smallest_split_size": 5,
+      "smallest_split": [
+       "33 Llama 2 7B Chat",
+       "17 Llama 2 70B",
+       "34 Llama 2 13B Chat",
+       "35 Llama 3 8B Instruct",
+       "18 Llama 3 70B"
+      ]
+     },
+     "OLMo 2 (3)": {
+      "members": 3,
+      "smallest_split_size": 14,
+      "smallest_split": [
+       "26 Qwen 2.5 7B",
+       "19 Qwen 2.5 72B",
+       "25 Qwen 2.5 3B",
+       "27 Qwen 2.5 14B",
+       "28 Qwen 2.5 32B",
+       "59 Qwen2.5-Coder-32B-Instruct",
+       "33 Llama 2 7B Chat",
+       "17 Llama 2 70B",
+       "34 Llama 2 13B Chat",
+       "35 Llama 3 8B Instruct",
+       "18 Llama 3 70B",
+       "47 OLMo 2 13B Instruct",
+       "46 OLMo 2 7B Instruct",
+       "48 OLMo 2 32B Instruct"
+      ]
+     },
+     "OLMo 3 (3)": {
+      "members": 3,
+      "smallest_split_size": 11,
+      "smallest_split": [
+       "30 Qwen 3 8B",
+       "29 Qwen 3 4B",
+       "31 Qwen 3 14B",
+       "32 Qwen 3 32B",
+       "49 OLMo 3 7B Instruct",
+       "44 GPT-OSS 120B",
+       "43 GPT-OSS 20B",
+       "08 Amazon Nova 2 Lite",
+       "51 OLMo 3 32B Think",
+       "50 OLMo 3 7B Think",
+       "38 DeepSeek R1"
+      ]
+     },
+     "Qwen 2.5 incl. Coder/VL (7)": {
+      "members": 7,
+      "smallest_split_size": 43,
+      "smallest_split": "(43 leaves)"
+     },
+     "Qwen 3.5 incl. Thinking (8)": {
+      "members": 8,
+      "smallest_split_size": 16,
+      "smallest_split": [
+       "23 Qwen 3.5 27B",
+       "22 Qwen 3.5 9B",
+       "55 Qwen 3.5 27B Thinking",
+       "54 Qwen 3.5 9B Thinking",
+       "53 Qwen 3.5 4B Thinking",
+       "52 Qwen 3.5 2B Thinking",
+       "21 Qwen 3.5 4B",
+       "20 Qwen 3.5 2B",
+       "41 Gemma 4 31B Thinking",
+       "16 Gemma 4 31B",
+       "40 Gemma 4 26B A4B Thinking",
+       "15 Gemma 4 26B A4B",
+       "39 Gemma 4 12B Thinking",
+       "14 Gemma 4 12B",
+       "13 GLM-5",
+       "42 GLM-4.7"
+      ]
+     },
+     "GPT-6 Astra + GPT-5.6 Sol": {
+      "members": 2,
+      "smallest_split_size": 2,
+      "smallest_split": [
+       "62 GPT-6 Astra",
+       "10 GPT-5.6 Sol"
+      ]
+     },
+     "Claude (2)": {
+      "members": 2,
+      "smallest_split_size": 2,
+      "smallest_split": [
+       "61 Claude Opus 5.5",
+       "09 Claude Opus 5"
+      ]
+     },
+     "GPT-OSS (2)": {
+      "members": 2,
+      "smallest_split_size": 2,
+      "smallest_split": [
+       "44 GPT-OSS 120B",
+       "43 GPT-OSS 20B"
+      ]
+     }
+    },
+    "zero_length_internal_edges_collapsed": 13,
+    "values_exact": true,
+    "source": "topology reconstructed from the PDF vector paths (radial branches, circular connectors, dotted label guides) of p.9; no branch lengths"
+   }
+  ],
+  "notes": "Unrooted NJ trees drawn radially from a display root at the centre, which has three children (root_children). leaf_order_clockwise_from_display_root is the order of the leaf tips going clockwise on screen, starting at a boundary between root subtrees; tree_nested/newick_topology list children in that same order, so a radial or linear layout that follows it reproduces the figure without crossings. The printed label columns (label_columns) are not exactly in tip order: dotted guides cross slightly, so use the column lists to reproduce label placement. Panel (d) has 13 zero-length internal edges (non-negative least-squares fit); they are collapsed into polytomies. Checked against the text: Human’s smallest groups are {GPT-6 Astra, GPT-5.6 Sol} (lexical), {Qwen 3.5 2B} (sentence) and {Llama 2 7B Chat, Llama 2 70B, Llama 2 13B Chat} (paragraph). Gemma 4 forms a 6-leaf clade in all four panels, and Qwen 3 4B/8B/14B/32B forms a 4-leaf clade. In Overall, Human’s smallest clade holds Llama, OLMo 2 and Qwen 2.5 models. Branch lengths are not extracted. The scale bars are listed per panel.",
+  "key": "trees",
+  "source": "Paper v5 Figure 3; values unchanged from the v3 extraction (v3 Figure 7). 62 models and Human, as in v3."
+ },
+ {
+  "key": "similarity",
+  "figure": "Figure 5",
+  "section": "§5 Comparing Slop Patterns Across Models",
+  "caption": "Similarity in model patterns. Rows are reference models; columns are candidates grouped by family. Ranks use Overall among the other 72 models. Darker cells indicate closer ranks (1 is closest); dashes mark self-comparisons.",
+  "claim": "For Claude Opus 5, the closest models in Overall are Kimi K3 (1st), GLM 5.3 (2nd), and GLM-5.3 Flash (3rd), all from other families. Within the Claude family, Claude Opus 4.7 (4th) is closest.",
+  "kind": "rank matrix",
+  "source": "Paper v5 Figure 5 (p. 7): cell values via pdftotext -bbox, rotated column labels via mutool stext; checked against the v5 §5 text (Opus 5 row: Kimi K3 1, GLM 5.3 2, GLM-5.3 Flash 3, Opus 4.7 4; GPT-5.3 Codex is the closest GPT model to all five Claude references).",
+  "panels": [
+   {
+    "name": "Rank matrix",
+    "columns": [
+     "Kimi K3",
+     "Kimi K2.5",
+     "GLM-5.3 Flash",
+     "GLM 5.3",
+     "MiniMax M3",
+     "MiniMax M2.5",
+     "DeepSeek V4 Pro",
+     "Gemini 3.8 Flash",
+     "Qwen 3.8 Flash",
+     "Nemotron 3 Super 120B",
+     "Grok 4.6",
+     "GPT-5.6 Sol",
+     "GPT-5.3 Codex",
+     "GPT-5.4",
+     "GPT-5.5",
+     "Claude Opus 5",
+     "Opus 4.8",
+     "Opus 4.7",
+     "Opus 4.5",
+     "Claude Opus 5.5"
+    ],
+    "column_families": [
+     "Kimi",
+     "Kimi",
+     "GLM",
+     "GLM",
+     "MiniMax",
+     "MiniMax",
+     "DeepSeek",
+     "Gemini",
+     "Qwen",
+     "Nemotron",
+     "Grok",
+     "GPT",
+     "GPT",
+     "GPT",
+     "GPT",
+     "Claude",
+     "Claude",
+     "Claude",
+     "Claude",
+     "Claude"
+    ],
+    "rows": [
+     {
+      "reference": "GPT-6 Astra",
+      "ranks": [
+       6,
+       16,
+       8,
+       9,
+       5,
+       11,
+       52,
+       27,
+       47,
+       15,
+       12,
+       1,
+       2,
+       21,
+       19,
+       13,
+       4,
+       3,
+       10,
+       7
+      ]
+     },
+     {
+      "reference": "GPT-5.6 Sol",
+      "ranks": [
+       8,
+       32,
+       7,
+       10,
+       14,
+       15,
+       40,
+       18,
+       35,
+       11,
+       4,
+       null,
+       1,
+       9,
+       3,
+       27,
+       6,
+       5,
+       12,
+       30
+      ]
+     },
+     {
+      "reference": "Claude Opus 5.5",
+      "ranks": [
+       7,
+       11,
+       9,
+       8,
+       1,
+       3,
+       45,
+       26,
+       52,
+       16,
+       12,
+       17,
+       13,
+       55,
+       62,
+       2,
+       6,
+       4,
+       10,
+       null
+      ]
+     },
+     {
+      "reference": "Claude Opus 5",
+      "ranks": [
+       1,
+       10,
+       3,
+       2,
+       7,
+       9,
+       56,
+       31,
+       60,
+       13,
+       11,
+       30,
+       17,
+       69,
+       70,
+       null,
+       6,
+       4,
+       8,
+       5
+      ]
+     },
+     {
+      "reference": "Opus 4.8",
+      "ranks": [
+       2,
+       13,
+       5,
+       4,
+       8,
+       6,
+       47,
+       35,
+       53,
+       10,
+       9,
+       40,
+       18,
+       69,
+       70,
+       11,
+       null,
+       1,
+       3,
+       19
+      ]
+     },
+     {
+      "reference": "Opus 4.7",
+      "ranks": [
+       1,
+       12,
+       5,
+       4,
+       6,
+       7,
+       47,
+       28,
+       54,
+       11,
+       10,
+       32,
+       19,
+       69,
+       70,
+       9,
+       2,
+       null,
+       3,
+       16
+      ]
+     },
+     {
+      "reference": "Opus 4.6",
+      "ranks": [
+       8,
+       4,
+       10,
+       7,
+       2,
+       1,
+       29,
+       22,
+       41,
+       14,
+       13,
+       17,
+       11,
+       45,
+       53,
+       9,
+       6,
+       5,
+       12,
+       3
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "domains",
+  "figure": "Figure 6(a)–(c) / Table 142",
+  "section": "§6 Slop Patterns Across Domains",
+  "caption": "Mean AMW from each domain to the other nine; models = equal mean over the 68 models.",
+  "kind": "per-domain bars",
+  "source": "Paper v5 Table 142 (p. 162; 68 models). The All-level value is (lexical + sentence + 10·paragraph)/3 in units of 1e-3, the same combination as the v3 extraction. The v5 Figure 6(a)–(c) graphic still prints the 62-model values of v3 Table 146.",
+  "panels": [
+   {
+    "name": "Domain means",
+    "rows": [
+     {
+      "domain": "Career",
+      "lexical_x1e-3": {
+       "human": 0.057,
+       "models": 0.565
+      },
+      "sentence_x1e-3": {
+       "human": 0.15,
+       "models": 1.971
+      },
+      "paragraph_x1e-2": {
+       "human": 0.075,
+       "models": 0.736
+      },
+      "model_mean_x1e-3": 3.299,
+      "human_x1e-3": 0.319
+     },
+     {
+      "domain": "Creative Writing",
+      "lexical_x1e-3": {
+       "human": 0.053,
+       "models": 0.564
+      },
+      "sentence_x1e-3": {
+       "human": 0.101,
+       "models": 1.461
+      },
+      "paragraph_x1e-2": {
+       "human": 0.096,
+       "models": 1.391
+      },
+      "model_mean_x1e-3": 5.312,
+      "human_x1e-3": 0.371
+     },
+     {
+      "domain": "Finance",
+      "lexical_x1e-3": {
+       "human": 0.054,
+       "models": 0.509
+      },
+      "sentence_x1e-3": {
+       "human": 0.131,
+       "models": 1.636
+      },
+      "paragraph_x1e-2": {
+       "human": 0.067,
+       "models": 0.704
+      },
+      "model_mean_x1e-3": 3.062,
+      "human_x1e-3": 0.285
+     },
+     {
+      "domain": "General",
+      "lexical_x1e-3": {
+       "human": 0.05,
+       "models": 0.474
+      },
+      "sentence_x1e-3": {
+       "human": 0.097,
+       "models": 1.332
+      },
+      "paragraph_x1e-2": {
+       "human": 0.07,
+       "models": 0.746
+      },
+      "model_mean_x1e-3": 3.089,
+      "human_x1e-3": 0.282
+     },
+     {
+      "domain": "Legal",
+      "lexical_x1e-3": {
+       "human": 0.078,
+       "models": 0.612
+      },
+      "sentence_x1e-3": {
+       "human": 0.157,
+       "models": 1.958
+      },
+      "paragraph_x1e-2": {
+       "human": 0.067,
+       "models": 0.81
+      },
+      "model_mean_x1e-3": 3.557,
+      "human_x1e-3": 0.302
+     },
+     {
+      "domain": "Medical",
+      "lexical_x1e-3": {
+       "human": 0.07,
+       "models": 0.6
+      },
+      "sentence_x1e-3": {
+       "human": 0.263,
+       "models": 2.716
+      },
+      "paragraph_x1e-2": {
+       "human": 0.068,
+       "models": 0.772
+      },
+      "model_mean_x1e-3": 3.679,
+      "human_x1e-3": 0.338
+     },
+     {
+      "domain": "Peer Review",
+      "lexical_x1e-3": {
+       "human": 0.118,
+       "models": 1.031
+      },
+      "sentence_x1e-3": {
+       "human": 0.091,
+       "models": 1.281
+      },
+      "paragraph_x1e-2": {
+       "human": 0.312,
+       "models": 1.233
+      },
+      "model_mean_x1e-3": 4.881,
+      "human_x1e-3": 1.11
+     },
+     {
+      "domain": "Personal Life",
+      "lexical_x1e-3": {
+       "human": 0.051,
+       "models": 0.597
+      },
+      "sentence_x1e-3": {
+       "human": 0.117,
+       "models": 2.083
+      },
+      "paragraph_x1e-2": {
+       "human": 0.069,
+       "models": 0.829
+      },
+      "model_mean_x1e-3": 3.657,
+      "human_x1e-3": 0.286
+     },
+     {
+      "domain": "Student Essay",
+      "lexical_x1e-3": {
+       "human": 0.087,
+       "models": 1.121
+      },
+      "sentence_x1e-3": {
+       "human": 0.202,
+       "models": 3.843
+      },
+      "paragraph_x1e-2": {
+       "human": 0.086,
+       "models": 1.405
+      },
+      "model_mean_x1e-3": 6.338,
+      "human_x1e-3": 0.383
+     },
+     {
+      "domain": "Technology",
+      "lexical_x1e-3": {
+       "human": 0.053,
+       "models": 0.49
+      },
+      "sentence_x1e-3": {
+       "human": 0.111,
+       "models": 1.476
+      },
+      "paragraph_x1e-2": {
+       "human": 0.071,
+       "models": 0.742
+      },
+      "model_mean_x1e-3": 3.129,
+      "human_x1e-3": 0.291
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "spread",
+  "figure": "Figure 6(d)",
+  "section": "§6 Slop Patterns Across Domains",
+  "caption": "Each model's mean AMW over 45 domain pairs divided by Human's; diamonds show model averages.",
+  "kind": "dot strip",
+  "source": "Means 9.8×/13.9×/9.5× over 68 models: v5 §6 text (Human 6.72e-5, 1.42e-4, 9.81e-4; model means 6.56e-4, 1.98e-3, 9.37e-3 in Appendix E.1). Dots: the 62 per-model values printed in v5 Figures 138–140 (parsed from pp. 162–164; identical to the v3 extraction). The six post-training models added in v5 have no printed per-model values, so they are not drawn.",
+  "panels": [
+   {
+    "name": "Cross-domain AMW / Human",
+    "x_label": "Cross-domain AMW / Human",
+    "x_scale": "linear, ticks 1, 10, 20; dashed line at 1 = Human",
+    "means": {
+     "lexical": 9.8,
+     "sentence": 13.9,
+     "paragraph": 9.5
+    },
+    "human_values": {
+     "lexical": "6.72e-5",
+     "sentence": "1.42e-4",
+     "paragraph": "9.81e-4"
+    },
+    "rows": [
+     {
+      "model": "Llama 2 70B",
+      "family": "Llama",
+      "lexical_ratio": 9.49,
+      "sentence_ratio": 13.18,
+      "paragraph_ratio": 2.18,
+      "lexical_x1e-3": 0.638,
+      "sentence_x1e-3": 1.871,
+      "paragraph_x1e-2": 0.214
+     },
+     {
+      "model": "Llama 2 7B Chat",
+      "family": "Llama",
+      "lexical_ratio": 8.47,
+      "sentence_ratio": 13.23,
+      "paragraph_ratio": 2.31,
+      "lexical_x1e-3": 0.569,
+      "sentence_x1e-3": 1.879,
+      "paragraph_x1e-2": 0.227
+     },
+     {
+      "model": "Llama 2 13B Chat",
+      "family": "Llama",
+      "lexical_ratio": 8.41,
+      "sentence_ratio": 13.11,
+      "paragraph_ratio": 2.52,
+      "lexical_x1e-3": 0.565,
+      "sentence_x1e-3": 1.861,
+      "paragraph_x1e-2": 0.247
+     },
+     {
+      "model": "Llama 3 8B Instruct",
+      "family": "Llama",
+      "lexical_ratio": 8.99,
+      "sentence_ratio": 13.89,
+      "paragraph_ratio": 3.6,
+      "lexical_x1e-3": 0.604,
+      "sentence_x1e-3": 1.972,
+      "paragraph_x1e-2": 0.353
+     },
+     {
+      "model": "OLMo 2 32B Instruct",
+      "family": "OLMo",
+      "lexical_ratio": 8.41,
+      "sentence_ratio": 11.7,
+      "paragraph_ratio": 4.19,
+      "lexical_x1e-3": 0.565,
+      "sentence_x1e-3": 1.662,
+      "paragraph_x1e-2": 0.411
+     },
+     {
+      "model": "OLMo 2 13B Instruct",
+      "family": "OLMo",
+      "lexical_ratio": 8.71,
+      "sentence_ratio": 11.88,
+      "paragraph_ratio": 4.2,
+      "lexical_x1e-3": 0.585,
+      "sentence_x1e-3": 1.687,
+      "paragraph_x1e-2": 0.412
+     },
+     {
+      "model": "OLMo 2 7B Instruct",
+      "family": "OLMo",
+      "lexical_ratio": 8.51,
+      "sentence_ratio": 11.38,
+      "paragraph_ratio": 4.33,
+      "lexical_x1e-3": 0.572,
+      "sentence_x1e-3": 1.616,
+      "paragraph_x1e-2": 0.425
+     },
+     {
+      "model": "Llama 3 70B",
+      "family": "Llama",
+      "lexical_ratio": 9.93,
+      "sentence_ratio": 15.01,
+      "paragraph_ratio": 4.4,
+      "lexical_x1e-3": 0.667,
+      "sentence_x1e-3": 2.132,
+      "paragraph_x1e-2": 0.432
+     },
+     {
+      "model": "Grok 4.6",
+      "family": "Grok",
+      "lexical_ratio": 6.68,
+      "sentence_ratio": 6.55,
+      "paragraph_ratio": 6.08,
+      "lexical_x1e-3": 0.449,
+      "sentence_x1e-3": 0.93,
+      "paragraph_x1e-2": 0.596
+     },
+     {
+      "model": "Qwen 2.5 14B",
+      "family": "Qwen",
+      "lexical_ratio": 11.32,
+      "sentence_ratio": 15.78,
+      "paragraph_ratio": 6.14,
+      "lexical_x1e-3": 0.761,
+      "sentence_x1e-3": 2.241,
+      "paragraph_x1e-2": 0.602
+     },
+     {
+      "model": "Qwen 2.5 32B",
+      "family": "Qwen",
+      "lexical_ratio": 11.41,
+      "sentence_ratio": 15.64,
+      "paragraph_ratio": 6.32,
+      "lexical_x1e-3": 0.767,
+      "sentence_x1e-3": 2.221,
+      "paragraph_x1e-2": 0.62
+     },
+     {
+      "model": "Qwen 2.5 7B",
+      "family": "Qwen",
+      "lexical_ratio": 12.28,
+      "sentence_ratio": 18.64,
+      "paragraph_ratio": 5.92,
+      "lexical_x1e-3": 0.825,
+      "sentence_x1e-3": 2.647,
+      "paragraph_x1e-2": 0.581
+     },
+     {
+      "model": "Qwen 2.5 3B",
+      "family": "Qwen",
+      "lexical_ratio": 12.6,
+      "sentence_ratio": 18.13,
+      "paragraph_ratio": 6.18,
+      "lexical_x1e-3": 0.847,
+      "sentence_x1e-3": 2.575,
+      "paragraph_x1e-2": 0.606
+     },
+     {
+      "model": "Qwen2.5-Coder-32B-Instruct",
+      "family": "Qwen",
+      "lexical_ratio": 14.55,
+      "sentence_ratio": 19.02,
+      "paragraph_ratio": 6.06,
+      "lexical_x1e-3": 0.978,
+      "sentence_x1e-3": 2.701,
+      "paragraph_x1e-2": 0.594
+     },
+     {
+      "model": "Devstral 2 123B",
+      "family": "Devstral",
+      "lexical_ratio": 9.43,
+      "sentence_ratio": 15.48,
+      "paragraph_ratio": 7.15,
+      "lexical_x1e-3": 0.634,
+      "sentence_x1e-3": 2.198,
+      "paragraph_x1e-2": 0.701
+     },
+     {
+      "model": "GLM-5.3 Flash",
+      "family": "GLM",
+      "lexical_ratio": 5.94,
+      "sentence_ratio": 8.42,
+      "paragraph_ratio": 8.62,
+      "lexical_x1e-3": 0.399,
+      "sentence_x1e-3": 1.195,
+      "paragraph_x1e-2": 0.846
+     },
+     {
+      "model": "DeepSeek R1",
+      "family": "DeepSeek",
+      "lexical_ratio": 8.38,
+      "sentence_ratio": 13.03,
+      "paragraph_ratio": 7.88,
+      "lexical_x1e-3": 0.563,
+      "sentence_x1e-3": 1.85,
+      "paragraph_x1e-2": 0.773
+     },
+     {
+      "model": "Qwen 2.5 72B",
+      "family": "Qwen",
+      "lexical_ratio": 14.72,
+      "sentence_ratio": 22.96,
+      "paragraph_ratio": 6.64,
+      "lexical_x1e-3": 0.989,
+      "sentence_x1e-3": 3.261,
+      "paragraph_x1e-2": 0.651
+     },
+     {
+      "model": "DeepSeek V3.2",
+      "family": "DeepSeek",
+      "lexical_ratio": 9.17,
+      "sentence_ratio": 13.28,
+      "paragraph_ratio": 8.64,
+      "lexical_x1e-3": 0.616,
+      "sentence_x1e-3": 1.886,
+      "paragraph_x1e-2": 0.848
+     },
+     {
+      "model": "GLM 5.3",
+      "family": "GLM",
+      "lexical_ratio": 6.93,
+      "sentence_ratio": 8.74,
+      "paragraph_ratio": 9.61,
+      "lexical_x1e-3": 0.466,
+      "sentence_x1e-3": 1.241,
+      "paragraph_x1e-2": 0.943
+     },
+     {
+      "model": "Kimi K3",
+      "family": "Kimi",
+      "lexical_ratio": 6.53,
+      "sentence_ratio": 8.66,
+      "paragraph_ratio": 9.78,
+      "lexical_x1e-3": 0.439,
+      "sentence_x1e-3": 1.23,
+      "paragraph_x1e-2": 0.959
+     },
+     {
+      "model": "OLMo 3 7B Think",
+      "family": "OLMo",
+      "lexical_ratio": 12.05,
+      "sentence_ratio": 16.08,
+      "paragraph_ratio": 8.53,
+      "lexical_x1e-3": 0.81,
+      "sentence_x1e-3": 2.284,
+      "paragraph_x1e-2": 0.837
+     },
+     {
+      "model": "MiniMax M2.5",
+      "family": "MiniMax",
+      "lexical_ratio": 7.34,
+      "sentence_ratio": 12.78,
+      "paragraph_ratio": 9.79,
+      "lexical_x1e-3": 0.493,
+      "sentence_x1e-3": 1.815,
+      "paragraph_x1e-2": 0.96
+     },
+     {
+      "model": "Qwen 3 4B",
+      "family": "Qwen",
+      "lexical_ratio": 11.64,
+      "sentence_ratio": 18.65,
+      "paragraph_ratio": 8.73,
+      "lexical_x1e-3": 0.782,
+      "sentence_x1e-3": 2.649,
+      "paragraph_x1e-2": 0.856
+     },
+     {
+      "model": "Qwen 3 14B",
+      "family": "Qwen",
+      "lexical_ratio": 12.56,
+      "sentence_ratio": 18.06,
+      "paragraph_ratio": 8.84,
+      "lexical_x1e-3": 0.844,
+      "sentence_x1e-3": 2.564,
+      "paragraph_x1e-2": 0.867
+     },
+     {
+      "model": "OLMo 3 32B Think",
+      "family": "OLMo",
+      "lexical_ratio": 12.54,
+      "sentence_ratio": 18.52,
+      "paragraph_ratio": 8.79,
+      "lexical_x1e-3": 0.843,
+      "sentence_x1e-3": 2.63,
+      "paragraph_x1e-2": 0.862
+     },
+     {
+      "model": "Kimi K2.5",
+      "family": "Kimi",
+      "lexical_ratio": 6.79,
+      "sentence_ratio": 7.23,
+      "paragraph_ratio": 11.04,
+      "lexical_x1e-3": 0.456,
+      "sentence_x1e-3": 1.027,
+      "paragraph_x1e-2": 1.083
+     },
+     {
+      "model": "DeepSeek V4.1 Flash",
+      "family": "DeepSeek",
+      "lexical_ratio": 8.62,
+      "sentence_ratio": 12.05,
+      "paragraph_ratio": 10.49,
+      "lexical_x1e-3": 0.579,
+      "sentence_x1e-3": 1.711,
+      "paragraph_x1e-2": 1.029
+     },
+     {
+      "model": "Qwen 3 32B",
+      "family": "Qwen",
+      "lexical_ratio": 11.74,
+      "sentence_ratio": 18.64,
+      "paragraph_ratio": 9.62,
+      "lexical_x1e-3": 0.789,
+      "sentence_x1e-3": 2.647,
+      "paragraph_x1e-2": 0.944
+     },
+     {
+      "model": "GPT-OSS 20B",
+      "family": "GPT-OSS",
+      "lexical_ratio": 10.77,
+      "sentence_ratio": 13.25,
+      "paragraph_ratio": 10.73,
+      "lexical_x1e-3": 0.724,
+      "sentence_x1e-3": 1.882,
+      "paragraph_x1e-2": 1.053
+     },
+     {
+      "model": "Qwen 3.5 2B",
+      "family": "Qwen",
+      "lexical_ratio": 7.53,
+      "sentence_ratio": 6.74,
+      "paragraph_ratio": 11.93,
+      "lexical_x1e-3": 0.506,
+      "sentence_x1e-3": 0.957,
+      "paragraph_x1e-2": 1.17
+     },
+     {
+      "model": "Qwen 3 8B",
+      "family": "Qwen",
+      "lexical_ratio": 12.93,
+      "sentence_ratio": 20.86,
+      "paragraph_ratio": 9.59,
+      "lexical_x1e-3": 0.869,
+      "sentence_x1e-3": 2.962,
+      "paragraph_x1e-2": 0.941
+     },
+     {
+      "model": "Claude Opus 5.5",
+      "family": "Claude",
+      "lexical_ratio": 7.28,
+      "sentence_ratio": 11.39,
+      "paragraph_ratio": 11.62,
+      "lexical_x1e-3": 0.489,
+      "sentence_x1e-3": 1.618,
+      "paragraph_x1e-2": 1.14
+     },
+     {
+      "model": "MiniMax M3",
+      "family": "MiniMax",
+      "lexical_ratio": 7.83,
+      "sentence_ratio": 11.51,
+      "paragraph_ratio": 11.7,
+      "lexical_x1e-3": 0.526,
+      "sentence_x1e-3": 1.635,
+      "paragraph_x1e-2": 1.148
+     },
+     {
+      "model": "Gemini 3.8 Flash",
+      "family": "Gemini",
+      "lexical_ratio": 8.02,
+      "sentence_ratio": 10.65,
+      "paragraph_ratio": 11.85,
+      "lexical_x1e-3": 0.539,
+      "sentence_x1e-3": 1.512,
+      "paragraph_x1e-2": 1.162
+     },
+     {
+      "model": "DeepSeek V4 Pro",
+      "family": "DeepSeek",
+      "lexical_ratio": 9.63,
+      "sentence_ratio": 12.74,
+      "paragraph_ratio": 11.69,
+      "lexical_x1e-3": 0.647,
+      "sentence_x1e-3": 1.809,
+      "paragraph_x1e-2": 1.147
+     },
+     {
+      "model": "OLMo 3 7B Instruct",
+      "family": "OLMo",
+      "lexical_ratio": 12.66,
+      "sentence_ratio": 16.26,
+      "paragraph_ratio": 11.02,
+      "lexical_x1e-3": 0.851,
+      "sentence_x1e-3": 2.309,
+      "paragraph_x1e-2": 1.081
+     },
+     {
+      "model": "Qwen2.5-VL-32B-Instruct",
+      "family": "Qwen",
+      "lexical_ratio": 21.03,
+      "sentence_ratio": 26.4,
+      "paragraph_ratio": 9.12,
+      "lexical_x1e-3": 1.413,
+      "sentence_x1e-3": 3.749,
+      "paragraph_x1e-2": 0.895
+     },
+     {
+      "model": "Claude Opus 5",
+      "family": "Claude",
+      "lexical_ratio": 8.2,
+      "sentence_ratio": 7.54,
+      "paragraph_ratio": 13.14,
+      "lexical_x1e-3": 0.551,
+      "sentence_x1e-3": 1.07,
+      "paragraph_x1e-2": 1.289
+     },
+     {
+      "model": "Qwen 3.5 2B Thinking",
+      "family": "Qwen",
+      "lexical_ratio": 10.43,
+      "sentence_ratio": 13.02,
+      "paragraph_ratio": 12.63,
+      "lexical_x1e-3": 0.701,
+      "sentence_x1e-3": 1.849,
+      "paragraph_x1e-2": 1.239
+     },
+     {
+      "model": "Qwen 3.5 4B",
+      "family": "Qwen",
+      "lexical_ratio": 9.7,
+      "sentence_ratio": 10.54,
+      "paragraph_ratio": 13.11,
+      "lexical_x1e-3": 0.652,
+      "sentence_x1e-3": 1.496,
+      "paragraph_x1e-2": 1.286
+     },
+     {
+      "model": "Gemma 4 12B",
+      "family": "Gemma",
+      "lexical_ratio": 8.88,
+      "sentence_ratio": 14.66,
+      "paragraph_ratio": 12.98,
+      "lexical_x1e-3": 0.597,
+      "sentence_x1e-3": 2.082,
+      "paragraph_x1e-2": 1.273
+     },
+     {
+      "model": "GLM-4.7",
+      "family": "GLM",
+      "lexical_ratio": 8.35,
+      "sentence_ratio": 13.3,
+      "paragraph_ratio": 13.22,
+      "lexical_x1e-3": 0.561,
+      "sentence_x1e-3": 1.888,
+      "paragraph_x1e-2": 1.297
+     },
+     {
+      "model": "GLM-5",
+      "family": "GLM",
+      "lexical_ratio": 8.69,
+      "sentence_ratio": 13.73,
+      "paragraph_ratio": 13.4,
+      "lexical_x1e-3": 0.584,
+      "sentence_x1e-3": 1.95,
+      "paragraph_x1e-2": 1.315
+     },
+     {
+      "model": "Qwen 3.5 9B",
+      "family": "Qwen",
+      "lexical_ratio": 10.43,
+      "sentence_ratio": 12.01,
+      "paragraph_ratio": 13.63,
+      "lexical_x1e-3": 0.701,
+      "sentence_x1e-3": 1.706,
+      "paragraph_x1e-2": 1.337
+     },
+     {
+      "model": "Palmyra X5",
+      "family": "Palmyra",
+      "lexical_ratio": 10.73,
+      "sentence_ratio": 15.6,
+      "paragraph_ratio": 13.43,
+      "lexical_x1e-3": 0.721,
+      "sentence_x1e-3": 2.215,
+      "paragraph_x1e-2": 1.317
+     },
+     {
+      "model": "Gemma 4 26B A4B",
+      "family": "Gemma",
+      "lexical_ratio": 9.35,
+      "sentence_ratio": 14.54,
+      "paragraph_ratio": 13.7,
+      "lexical_x1e-3": 0.628,
+      "sentence_x1e-3": 2.065,
+      "paragraph_x1e-2": 1.344
+     },
+     {
+      "model": "Gemma 4 12B Thinking",
+      "family": "Gemma",
+      "lexical_ratio": 9.18,
+      "sentence_ratio": 15.21,
+      "paragraph_ratio": 13.72,
+      "lexical_x1e-3": 0.617,
+      "sentence_x1e-3": 2.16,
+      "paragraph_x1e-2": 1.346
+     },
+     {
+      "model": "GPT-6 Astra",
+      "family": "GPT",
+      "lexical_ratio": 7.44,
+      "sentence_ratio": 7.85,
+      "paragraph_ratio": 14.91,
+      "lexical_x1e-3": 0.5,
+      "sentence_x1e-3": 1.114,
+      "paragraph_x1e-2": 1.463
+     },
+     {
+      "model": "Gemma 4 31B",
+      "family": "Gemma",
+      "lexical_ratio": 8.69,
+      "sentence_ratio": 14.94,
+      "paragraph_ratio": 13.86,
+      "lexical_x1e-3": 0.584,
+      "sentence_x1e-3": 2.122,
+      "paragraph_x1e-2": 1.36
+     },
+     {
+      "model": "GPT-OSS 120B",
+      "family": "GPT-OSS",
+      "lexical_ratio": 16.12,
+      "sentence_ratio": 17.94,
+      "paragraph_ratio": 12.99,
+      "lexical_x1e-3": 1.083,
+      "sentence_x1e-3": 2.548,
+      "paragraph_x1e-2": 1.274
+     },
+     {
+      "model": "Qwen 3.5 27B",
+      "family": "Qwen",
+      "lexical_ratio": 12.87,
+      "sentence_ratio": 15.65,
+      "paragraph_ratio": 13.84,
+      "lexical_x1e-3": 0.865,
+      "sentence_x1e-3": 2.223,
+      "paragraph_x1e-2": 1.358
+     },
+     {
+      "model": "Qwen 3.8 Flash",
+      "family": "Qwen",
+      "lexical_ratio": 12.07,
+      "sentence_ratio": 16.77,
+      "paragraph_ratio": 13.78,
+      "lexical_x1e-3": 0.811,
+      "sentence_x1e-3": 2.382,
+      "paragraph_x1e-2": 1.352
+     },
+     {
+      "model": "Gemma 4 26B A4B Thinking",
+      "family": "Gemma",
+      "lexical_ratio": 9.78,
+      "sentence_ratio": 16.13,
+      "paragraph_ratio": 14.16,
+      "lexical_x1e-3": 0.657,
+      "sentence_x1e-3": 2.29,
+      "paragraph_x1e-2": 1.389
+     },
+     {
+      "model": "Qwen 3 235B-A22B",
+      "family": "Qwen",
+      "lexical_ratio": 10.33,
+      "sentence_ratio": 14.89,
+      "paragraph_ratio": 14.32,
+      "lexical_x1e-3": 0.694,
+      "sentence_x1e-3": 2.115,
+      "paragraph_x1e-2": 1.405
+     },
+     {
+      "model": "GPT-5.6 Sol",
+      "family": "GPT",
+      "lexical_ratio": 7.32,
+      "sentence_ratio": 8.54,
+      "paragraph_ratio": 15.47,
+      "lexical_x1e-3": 0.492,
+      "sentence_x1e-3": 1.213,
+      "paragraph_x1e-2": 1.518
+     },
+     {
+      "model": "Qwen 3.5 27B Thinking",
+      "family": "Qwen",
+      "lexical_ratio": 10.85,
+      "sentence_ratio": 16.49,
+      "paragraph_ratio": 14.12,
+      "lexical_x1e-3": 0.729,
+      "sentence_x1e-3": 2.341,
+      "paragraph_x1e-2": 1.385
+     },
+     {
+      "model": "Gemma 4 31B Thinking",
+      "family": "Gemma",
+      "lexical_ratio": 9.38,
+      "sentence_ratio": 16.01,
+      "paragraph_ratio": 14.3,
+      "lexical_x1e-3": 0.63,
+      "sentence_x1e-3": 2.273,
+      "paragraph_x1e-2": 1.403
+     },
+     {
+      "model": "Qwen 3.5 4B Thinking",
+      "family": "Qwen",
+      "lexical_ratio": 10.71,
+      "sentence_ratio": 14.55,
+      "paragraph_ratio": 14.52,
+      "lexical_x1e-3": 0.72,
+      "sentence_x1e-3": 2.066,
+      "paragraph_x1e-2": 1.424
+     },
+     {
+      "model": "Qwen 3.5 9B Thinking",
+      "family": "Qwen",
+      "lexical_ratio": 10.73,
+      "sentence_ratio": 15.51,
+      "paragraph_ratio": 14.45,
+      "lexical_x1e-3": 0.721,
+      "sentence_x1e-3": 2.203,
+      "paragraph_x1e-2": 1.418
+     },
+     {
+      "model": "Nemotron 3 Super 120B",
+      "family": "Nemotron",
+      "lexical_ratio": 9.29,
+      "sentence_ratio": 15.89,
+      "paragraph_ratio": 14.88,
+      "lexical_x1e-3": 0.624,
+      "sentence_x1e-3": 2.256,
+      "paragraph_x1e-2": 1.46
+     },
+     {
+      "model": "Amazon Nova 2 Lite",
+      "family": "Amazon Nova",
+      "lexical_ratio": 15.57,
+      "sentence_ratio": 23.41,
+      "paragraph_ratio": 14.03,
+      "lexical_x1e-3": 1.046,
+      "sentence_x1e-3": 3.324,
+      "paragraph_x1e-2": 1.376
+     }
+    ],
+    "values_exact": false,
+    "source": "means printed in figure; per-model ratios computed from the per-model values printed in Figures 142–144(b) divided by Human’s level means from Appendix E.1 text; the 186 plotted dot positions (decoded from vectors) agree with these ratios within 0.02 and the diamonds decode to 10.10, 14.26, 10.17",
+    "means_models": 68,
+    "dots_models": 62
+   }
+  ]
+ },
+ {
+  "figure": "Figure 7",
+  "page": 15,
+  "section": "§7 Language Change with Model Evolution",
+  "caption": "Model–human distances under different model configurations. Paired distances under (a) thinking on Creative Writing, (b) agent harnesses and (c) post-training across ten domains.",
+  "claim": "Thinking increases model–human distances in final responses (all seven thinking configurations, all three levels; e.g. Qwen 3.5 2B/4B sentence +93.8%/+77.8% vs lexical +13.0%/+22.6%); agent harnesses generally reduce distances (sentence and paragraph reductions of 11.1–52.1%); post-training increases distances, especially at the paragraph level (all nine post-trained models, all three levels).",
+  "kind": "paired dot (dumbbell)",
+  "style": {
+   "(a)": "#73559f purple",
+   "(b)": "#148477 teal",
+   "(c)": "#b56c32 brown"
+  },
+  "panels": [
+   {
+    "name": "(a) Thinking (Creative Writing)",
+    "x_label": "AMW (×10^-3)",
+    "open_marker": "non_thinking (open)",
+    "filled_marker": "thinking (filled)",
+    "x_ticks": {
+     "lexical": [
+      0.15,
+      0.2,
+      0.25
+     ],
+     "sentence": [
+      0.3,
+      0.5,
+      0.7
+     ],
+     "paragraph": [
+      0.6,
+      1.2,
+      1.8
+     ]
+    },
+    "rows": [
+     {
+      "pair": "Qwen 3.5 2B",
+      "lexical": {
+       "non_thinking": 0.1639,
+       "thinking": 0.1852,
+       "change_pct": 13.0
+      },
+      "sentence": {
+       "non_thinking": 0.3399,
+       "thinking": 0.6588,
+       "change_pct": 93.8
+      },
+      "paragraph": {
+       "non_thinking": 0.8679,
+       "thinking": 1.6045,
+       "change_pct": 84.9
+      }
+     },
+     {
+      "pair": "Qwen 3.5 4B",
+      "lexical": {
+       "non_thinking": 0.153,
+       "thinking": 0.1877,
+       "change_pct": 22.6
+      },
+      "sentence": {
+       "non_thinking": 0.3237,
+       "thinking": 0.5757,
+       "change_pct": 77.8
+      },
+      "paragraph": {
+       "non_thinking": 0.6861,
+       "thinking": 1.1656,
+       "change_pct": 69.9
+      }
+     },
+     {
+      "pair": "Qwen 3.5 9B",
+      "lexical": {
+       "non_thinking": 0.1958,
+       "thinking": 0.2183,
+       "change_pct": 11.5
+      },
+      "sentence": {
+       "non_thinking": 0.4116,
+       "thinking": 0.6561,
+       "change_pct": 59.4
+      },
+      "paragraph": {
+       "non_thinking": 0.9918,
+       "thinking": 1.609,
+       "change_pct": 62.2
+      }
+     },
+     {
+      "pair": "Qwen 3.5 27B",
+      "lexical": {
+       "non_thinking": 0.2123,
+       "thinking": 0.2187,
+       "change_pct": 3.0
+      },
+      "sentence": {
+       "non_thinking": 0.5254,
+       "thinking": 0.5875,
+       "change_pct": 11.8
+      },
+      "paragraph": {
+       "non_thinking": 1.1794,
+       "thinking": 2.0366,
+       "change_pct": 72.7
+      }
+     },
+     {
+      "pair": "Gemma 4 12B",
+      "lexical": {
+       "non_thinking": 0.1808,
+       "thinking": 0.2036,
+       "change_pct": 12.6
+      },
+      "sentence": {
+       "non_thinking": 0.4982,
+       "thinking": 0.5431,
+       "change_pct": 9.0
+      },
+      "paragraph": {
+       "non_thinking": 0.7129,
+       "thinking": 0.7512,
+       "change_pct": 5.4
+      }
+     },
+     {
+      "pair": "Gemma 4 26B A4B",
+      "lexical": {
+       "non_thinking": 0.2008,
+       "thinking": 0.225,
+       "change_pct": 12.0
+      },
+      "sentence": {
+       "non_thinking": 0.4778,
+       "thinking": 0.5419,
+       "change_pct": 13.4
+      },
+      "paragraph": {
+       "non_thinking": 0.8375,
+       "thinking": 0.8693,
+       "change_pct": 3.8
+      }
+     },
+     {
+      "pair": "Gemma 4 31B",
+      "lexical": {
+       "non_thinking": 0.1588,
+       "thinking": 0.186,
+       "change_pct": 17.1
+      },
+      "sentence": {
+       "non_thinking": 0.2811,
+       "thinking": 0.3342,
+       "change_pct": 18.9
+      },
+      "paragraph": {
+       "non_thinking": 0.6337,
+       "thinking": 0.7364,
+       "change_pct": 16.2
+      }
+     }
+    ],
+    "values_exact": false,
+    "source": "decoded from vector marker positions on p.15 (precision ~0.1% of the axis span); no appendix table for these Creative Writing / harness / post-training values. Every percentage quoted in the §8 text is reproduced to ±0.1 pt."
+   },
+   {
+    "name": "(b) Harness (10 Domains)",
+    "x_label": "AMW (×10^-3)",
+    "open_marker": "direct (open)",
+    "filled_marker": "harness (filled)",
+    "x_ticks": {
+     "lexical": [
+      0.2,
+      0.24,
+      0.28
+     ],
+     "sentence": [
+      0.4,
+      0.6,
+      0.8
+     ],
+     "paragraph": [
+      6,
+      9,
+      12
+     ]
+    },
+    "rows": [
+     {
+      "pair": "Claude Sonnet 5.5",
+      "lexical": {
+       "direct": 0.2585,
+       "harness": 0.2407,
+       "change_pct": -6.9
+      },
+      "sentence": {
+       "direct": 0.7533,
+       "harness": 0.6699,
+       "change_pct": -11.1
+      },
+      "paragraph": {
+       "direct": 11.7201,
+       "harness": 10.2259,
+       "change_pct": -12.7
+      }
+     },
+     {
+      "pair": "GPT-6.1 Sol",
+      "lexical": {
+       "direct": 0.2502,
+       "harness": 0.2068,
+       "change_pct": -17.4
+      },
+      "sentence": {
+       "direct": 0.5499,
+       "harness": 0.427,
+       "change_pct": -22.3
+      },
+      "paragraph": {
+       "direct": 12.8819,
+       "harness": 6.1679,
+       "change_pct": -52.1
+      }
+     },
+     {
+      "pair": "GLM-5.3",
+      "lexical": {
+       "direct": 0.268,
+       "harness": 0.2686,
+       "change_pct": 0.2
+      },
+      "sentence": {
+       "direct": 0.49,
+       "harness": 0.4007,
+       "change_pct": -18.2
+      },
+      "paragraph": {
+       "direct": 10.6169,
+       "harness": 8.4595,
+       "change_pct": -20.3
+      }
+     }
+    ],
+    "values_exact": false,
+    "source": "decoded from vector marker positions on p.15 (precision ~0.1% of the axis span); no appendix table for these Creative Writing / harness / post-training values. Every percentage quoted in the §8 text is reproduced to ±0.1 pt."
+   },
+   {
+    "name": "(c) Post-Training (10 Domains)",
+    "x_label": "AMW (×10^-3)",
+    "open_marker": "base (open)",
+    "filled_marker": "post_training (filled)",
+    "x_ticks": {
+     "lexical": [
+      0.1,
+      0.5,
+      0.9
+     ],
+     "sentence": [
+      0.4,
+      1.2,
+      2
+     ],
+     "paragraph": [
+      0,
+      7,
+      14
+     ]
+    },
+    "rows": [
+     {
+      "pair": "OLMo 3 7B Instruct",
+      "lexical": {
+       "base": 0.0865,
+       "post_training": 0.4985,
+       "change_pct": 476.2
+      },
+      "sentence": {
+       "base": 0.3316,
+       "post_training": 1.2796,
+       "change_pct": 285.9
+      },
+      "paragraph": {
+       "base": 1.2497,
+       "post_training": 14.573,
+       "change_pct": 1066.2
+      }
+     },
+     {
+      "pair": "OLMo 3 7B Think",
+      "lexical": {
+       "base": 0.0865,
+       "post_training": 0.5089,
+       "change_pct": 488.2
+      },
+      "sentence": {
+       "base": 0.3316,
+       "post_training": 1.2826,
+       "change_pct": 286.7
+      },
+      "paragraph": {
+       "base": 1.2497,
+       "post_training": 11.7941,
+       "change_pct": 843.8
+      }
+     },
+     {
+      "pair": "OLMo 3 32B Think",
+      "lexical": {
+       "base": 0.1209,
+       "post_training": 0.5206,
+       "change_pct": 330.6
+      },
+      "sentence": {
+       "base": 0.4743,
+       "post_training": 1.4528,
+       "change_pct": 206.3
+      },
+      "paragraph": {
+       "base": 2.1745,
+       "post_training": 12.1017,
+       "change_pct": 456.5
+      }
+     },
+     {
+      "pair": "Qwen 2.5 7B Instruct",
+      "lexical": {
+       "base": 0.2383,
+       "post_training": 0.5044,
+       "change_pct": 111.6
+      },
+      "sentence": {
+       "base": 0.7715,
+       "post_training": 1.4985,
+       "change_pct": 94.2
+      },
+      "paragraph": {
+       "base": 2.8062,
+       "post_training": 7.0078,
+       "change_pct": 149.7
+      }
+     },
+     {
+      "pair": "Qwen 2.5 Coder 7B Instruct",
+      "lexical": {
+       "base": 0.2383,
+       "post_training": 0.3044,
+       "change_pct": 27.7
+      },
+      "sentence": {
+       "base": 0.7715,
+       "post_training": 0.9818,
+       "change_pct": 27.3
+      },
+      "paragraph": {
+       "base": 2.8062,
+       "post_training": 3.1361,
+       "change_pct": 11.8
+      }
+     },
+     {
+      "pair": "Qwen 2.5 VL 7B Instruct",
+      "lexical": {
+       "base": 0.2383,
+       "post_training": 0.4457,
+       "change_pct": 87.0
+      },
+      "sentence": {
+       "base": 0.7715,
+       "post_training": 1.3361,
+       "change_pct": 73.2
+      },
+      "paragraph": {
+       "base": 2.8062,
+       "post_training": 5.2692,
+       "change_pct": 87.8
+      }
+     },
+     {
+      "pair": "Qwen 2.5 32B Instruct",
+      "lexical": {
+       "base": 0.2393,
+       "post_training": 0.4609,
+       "change_pct": 92.6
+      },
+      "sentence": {
+       "base": 0.7998,
+       "post_training": 1.2243,
+       "change_pct": 53.1
+      },
+      "paragraph": {
+       "base": 1.1711,
+       "post_training": 6.1432,
+       "change_pct": 424.5
+      }
+     },
+     {
+      "pair": "Qwen 2.5 Coder 32B Instruct",
+      "lexical": {
+       "base": 0.2393,
+       "post_training": 0.5485,
+       "change_pct": 129.2
+      },
+      "sentence": {
+       "base": 0.7998,
+       "post_training": 1.4907,
+       "change_pct": 86.4
+      },
+      "paragraph": {
+       "base": 1.1711,
+       "post_training": 6.1307,
+       "change_pct": 423.5
+      }
+     },
+     {
+      "pair": "Qwen 2.5 VL 32B Instruct",
+      "lexical": {
+       "base": 0.2393,
+       "post_training": 0.8396,
+       "change_pct": 250.8
+      },
+      "sentence": {
+       "base": 0.7998,
+       "post_training": 2.1376,
+       "change_pct": 167.3
+      },
+      "paragraph": {
+       "base": 1.1711,
+       "post_training": 13.6041,
+       "change_pct": 1061.6
+      }
+     }
+    ],
+    "values_exact": false,
+    "source": "decoded from vector marker positions on p.15 (precision ~0.1% of the axis span); no appendix table for these Creative Writing / harness / post-training values. Every percentage quoted in the §8 text is reproduced to ±0.1 pt."
+   }
+  ],
+  "notes": "Each panel has three sub-axes (Lexical, Sentence, Paragraph) with separate linear x ranges (ticks listed). Base values are shared where the base model is shared (OLMo 3 7B Instruct/Think; the three Qwen2.5-7B variants; the three Qwen2.5-32B variants). Gemma 4 31B sentence non-thinking (0.281) lies left of the first gridline (0.3) and is partly clipped in the figure. Appendix Tables 205–211 report the thinking pairs in All Domain scope over ten domains (e.g. Qwen 3.5 2B sentence 0.510 → 1.037), not the Creative Writing values plotted here, so they cannot be used to check panel (a). Body-text response lengths (724→703, 593→469, 784→815 words) are not in the figure.",
+  "key": "evolution",
+  "source": "Paper v5 Figure 7; values unchanged from the v3 extraction (v3 Figure 14). v5 text repeats 93.8%, 11.1–52.1%, 11.66×, 5.57×."
+ },
+ {
+  "figure": "Figure 8 (top)",
+  "page": 13,
+  "section": "§8 Effectiveness of Deslopping",
+  "caption": "Effects of deslopping on pattern distances: arrows show changes in AMW and MMD to Human.",
+  "claim": "Deslopping reduces model–human distances most consistently at the paragraph level: across the six model–instruction combinations, both distance metrics decrease in 2 lexical, 5 sentence, and all 6 paragraph comparisons.",
+  "kind": "scatter with arrows",
+  "style": {
+   "Original": "#455463",
+   "ODP": "#d96543",
+   "Humanizer": "#8156b2",
+   "StopSlop": "#14988d"
+  },
+  "panels": [
+   {
+    "name": "(a) Lexical",
+    "x_label": "AMW to Human (×10^-3)",
+    "y_label": "MMD to Human",
+    "x_ticks": [
+     4.5,
+     6.0,
+     7.5
+    ],
+    "y_ticks": [
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55
+    ],
+    "series": [
+     {
+      "name": "GPT-5.6 Sol",
+      "marker": "square",
+      "points": {
+       "Original": [
+        5.157,
+        0.4472
+       ],
+       "ODP": [
+        5.321,
+        0.4545
+       ],
+       "Humanizer": [
+        6.682,
+        0.5276
+       ],
+       "StopSlop": [
+        6.347,
+        0.5122
+       ]
+      },
+      "arrows": [
+       [
+        "Original",
+        "ODP"
+       ],
+       [
+        "Original",
+        "Humanizer"
+       ],
+       [
+        "Original",
+        "StopSlop"
+       ]
+      ]
+     },
+     {
+      "name": "Claude Opus 5",
+      "marker": "diamond",
+      "points": {
+       "Original": [
+        4.583,
+        0.4202
+       ],
+       "ODP": [
+        4.608,
+        0.4205
+       ],
+       "Humanizer": [
+        3.866,
+        0.3704
+       ],
+       "StopSlop": [
+        3.96,
+        0.3765
+       ]
+      },
+      "arrows": [
+       [
+        "Original",
+        "ODP"
+       ],
+       [
+        "Original",
+        "Humanizer"
+       ],
+       [
+        "Original",
+        "StopSlop"
+       ]
+      ]
+     }
+    ],
+    "values_exact": true,
+    "source": "Table 180 (Appendix F.2); marker positions decoded from the vector plot match (e.g. GPT original lexical decodes to 5.157, 0.4472)"
+   },
+   {
+    "name": "(b) Sentence",
+    "x_label": "AMW to Human (×10^-3)",
+    "y_label": "MMD to Human",
+    "x_ticks": [
+     5,
+     10,
+     15
+    ],
+    "y_ticks": [
+     0.15,
+     0.3,
+     0.45,
+     0.6
+    ],
+    "series": [
+     {
+      "name": "GPT-5.6 Sol",
+      "marker": "square",
+      "points": {
+       "Original": [
+        13.527,
+        0.5461
+       ],
+       "ODP": [
+        11.655,
+        0.4963
+       ],
+       "Humanizer": [
+        15.226,
+        0.5856
+       ],
+       "StopSlop": [
+        10.021,
+        0.4553
+       ]
+      },
+      "arrows": [
+       [
+        "Original",
+        "ODP"
+       ],
+       [
+        "Original",
+        "Humanizer"
+       ],
+       [
+        "Original",
+        "StopSlop"
+       ]
+      ]
+     },
+     {
+      "name": "Claude Opus 5",
+      "marker": "diamond",
+      "points": {
+       "Original": [
+        5.792,
+        0.3099
+       ],
+       "ODP": [
+        5.206,
+        0.2819
+       ],
+       "Humanizer": [
+        3.578,
+        0.1972
+       ],
+       "StopSlop": [
+        3.241,
+        0.1779
+       ]
+      },
+      "arrows": [
+       [
+        "Original",
+        "ODP"
+       ],
+       [
+        "Original",
+        "Humanizer"
+       ],
+       [
+        "Original",
+        "StopSlop"
+       ]
+      ]
+     }
+    ],
+    "values_exact": true,
+    "source": "Table 180 (Appendix F.2); marker positions decoded from the vector plot match (e.g. GPT original lexical decodes to 5.157, 0.4472)"
+   },
+   {
+    "name": "(c) Paragraph",
+    "x_label": "AMW to Human (×10^-3)",
+    "y_label": "MMD to Human",
+    "x_ticks": [
+     0,
+     10,
+     20,
+     30
+    ],
+    "y_ticks": [
+     0.0,
+     0.15,
+     0.3,
+     0.45,
+     0.6
+    ],
+    "series": [
+     {
+      "name": "GPT-5.6 Sol",
+      "marker": "square",
+      "points": {
+       "Original": [
+        21.251,
+        0.5601
+       ],
+       "ODP": [
+        12.787,
+        0.4864
+       ],
+       "Humanizer": [
+        6.799,
+        0.3291
+       ],
+       "StopSlop": [
+        4.73,
+        0.2769
+       ]
+      },
+      "arrows": [
+       [
+        "Original",
+        "ODP"
+       ],
+       [
+        "Original",
+        "Humanizer"
+       ],
+       [
+        "Original",
+        "StopSlop"
+       ]
+      ]
+     },
+     {
+      "name": "Claude Opus 5",
+      "marker": "diamond",
+      "points": {
+       "Original": [
+        32.682,
+        0.6101
+       ],
+       "ODP": [
+        14.846,
+        0.3188
+       ],
+       "Humanizer": [
+        2.431,
+        0.0804
+       ],
+       "StopSlop": [
+        1.856,
+        0.0538
+       ]
+      },
+      "arrows": [
+       [
+        "Original",
+        "ODP"
+       ],
+       [
+        "Original",
+        "Humanizer"
+       ],
+       [
+        "Original",
+        "StopSlop"
+       ]
+      ]
+     }
+    ],
+    "values_exact": true,
+    "source": "Table 180 (Appendix F.2); marker positions decoded from the vector plot match (e.g. GPT original lexical decodes to 5.157, 0.4472)"
+   }
+  ],
+  "notes": "Point labels in the figure: “GPT”/“Claude” at originals and the instruction name at each deslopped point. Verified the 2/5/6 counts against Table 180. Percent changes are in Figure 181 (appendix).",
+  "key": "deslop_distance",
+  "source": "Paper v5 Figure 8 (top); values unchanged from the v3 extraction (v3 Figure 12). v5 text: both metrics decrease in 2 lexical, 5 sentence and 6 paragraph comparisons."
+ },
+ {
+  "figure": "Figure 8 (bottom)",
+  "page": 14,
+  "section": "§8 Effectiveness of Deslopping",
+  "caption": "Removed (left) and Added (right) count patterns selected only before and only after deslopping.",
+  "claim": "Deslopping reduces paragraph Slop pattern counts while increasing lexical Slop pattern counts: all six model–instruction combinations increase lexical counts and reduce paragraph counts (e.g. GPT-5.6 Sol + StopSlop: lexical 3,326 → 8,504, +155.7%; sentence 183 → 255, +39.3%; paragraph 32 → 2, −93.8%).",
+  "kind": "diverging bar",
+  "style": {
+   "no_longer_selected": "#2a9690 (teal, left)",
+   "newly_selected": "#d4766a (salmon, right)"
+  },
+  "panels": [
+   {
+    "name": "(a) Lexical",
+    "x_label": "Number of patterns",
+    "axis": "x: 0, 4,000, 8,000 (left side unlabelled)",
+    "rows": [
+     {
+      "row": "GPT · ODP",
+      "no_longer_selected": 906,
+      "newly_selected": 2576,
+      "before": 3326,
+      "after": 4996,
+      "net_change_pct": 50.2
+     },
+     {
+      "row": "GPT · Humanizer",
+      "no_longer_selected": 983,
+      "newly_selected": 2895,
+      "before": 3326,
+      "after": 5238,
+      "net_change_pct": 57.5
+     },
+     {
+      "row": "GPT · StopSlop",
+      "no_longer_selected": 1780,
+      "newly_selected": 6958,
+      "before": 3326,
+      "after": 8504,
+      "net_change_pct": 155.7
+     },
+     {
+      "row": "Claude · ODP",
+      "no_longer_selected": 663,
+      "newly_selected": 748,
+      "before": 3497,
+      "after": 3582,
+      "net_change_pct": 2.4
+     },
+     {
+      "row": "Claude · Humanizer",
+      "no_longer_selected": 1312,
+      "newly_selected": 1343,
+      "before": 3497,
+      "after": 3528,
+      "net_change_pct": 0.9
+     },
+     {
+      "row": "Claude · StopSlop",
+      "no_longer_selected": 1536,
+      "newly_selected": 1859,
+      "before": 3497,
+      "after": 3820,
+      "net_change_pct": 9.2
+     }
+    ],
+    "values_exact": true,
+    "source": "bar labels printed in figure p.14; identical to Table 183 (which adds before/after totals and % change)"
+   },
+   {
+    "name": "(b) Sentence",
+    "x_label": "Number of patterns",
+    "axis": "x: 150, 0, 150, 300 (magnitudes both sides)",
+    "rows": [
+     {
+      "row": "GPT · ODP",
+      "no_longer_selected": 157,
+      "newly_selected": 160,
+      "before": 183,
+      "after": 186,
+      "net_change_pct": 1.6
+     },
+     {
+      "row": "GPT · Humanizer",
+      "no_longer_selected": 146,
+      "newly_selected": 227,
+      "before": 183,
+      "after": 264,
+      "net_change_pct": 44.3
+     },
+     {
+      "row": "GPT · StopSlop",
+      "no_longer_selected": 172,
+      "newly_selected": 244,
+      "before": 183,
+      "after": 255,
+      "net_change_pct": 39.3
+     },
+     {
+      "row": "Claude · ODP",
+      "no_longer_selected": 45,
+      "newly_selected": 37,
+      "before": 66,
+      "after": 58,
+      "net_change_pct": -12.1
+     },
+     {
+      "row": "Claude · Humanizer",
+      "no_longer_selected": 55,
+      "newly_selected": 28,
+      "before": 66,
+      "after": 39,
+      "net_change_pct": -40.9
+     },
+     {
+      "row": "Claude · StopSlop",
+      "no_longer_selected": 58,
+      "newly_selected": 8,
+      "before": 66,
+      "after": 16,
+      "net_change_pct": -75.8
+     }
+    ],
+    "values_exact": true,
+    "source": "bar labels printed in figure p.14; identical to Table 183 (which adds before/after totals and % change)"
+   },
+   {
+    "name": "(c) Paragraph",
+    "x_label": "Number of patterns",
+    "axis": "x reversed: 80, 40, 0 (left bars), right side unlabelled",
+    "rows": [
+     {
+      "row": "GPT · ODP",
+      "no_longer_selected": 25,
+      "newly_selected": 8,
+      "before": 32,
+      "after": 15,
+      "net_change_pct": -53.1
+     },
+     {
+      "row": "GPT · Humanizer",
+      "no_longer_selected": 32,
+      "newly_selected": 3,
+      "before": 32,
+      "after": 3,
+      "net_change_pct": -90.6
+     },
+     {
+      "row": "GPT · StopSlop",
+      "no_longer_selected": 32,
+      "newly_selected": 2,
+      "before": 32,
+      "after": 2,
+      "net_change_pct": -93.8
+     },
+     {
+      "row": "Claude · ODP",
+      "no_longer_selected": 33,
+      "newly_selected": 23,
+      "before": 67,
+      "after": 57,
+      "net_change_pct": -14.9
+     },
+     {
+      "row": "Claude · Humanizer",
+      "no_longer_selected": 67,
+      "newly_selected": 15,
+      "before": 67,
+      "after": 15,
+      "net_change_pct": -77.6
+     },
+     {
+      "row": "Claude · StopSlop",
+      "no_longer_selected": 67,
+      "newly_selected": 0,
+      "before": 67,
+      "after": 0,
+      "net_change_pct": -100.0
+     }
+    ],
+    "values_exact": true,
+    "source": "bar labels printed in figure p.14; identical to Table 183 (which adds before/after totals and % change)"
+   }
+  ],
+  "notes": "Rows: GPT·ODP, GPT·Humanizer, GPT·StopSlop, then a separator, Claude·ODP, Claude·Humanizer, Claude·StopSlop. Each panel has its own x scale.",
+  "key": "deslop_patterns",
+  "source": "Paper v5 Figure 8 (bottom); values unchanged from the v3 extraction (v3 Figure 13). v5 text: GPT-5.6 Sol + StopSlop lexical +155.7%, paragraph -93.8%."
+ }
+]

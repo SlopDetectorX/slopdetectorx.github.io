@@ -1,5 +1,5 @@
 {
-  "_source": "Numbers from the paper: Figure 1 of paper v3 (example patterns, Creative Writing, 10,000 responses each; ratio = model/human frequency), Figure 8 (ranks within 20 selected models, 1 = closest to Human), Figure 15 (Spearman rho between reduced-budget and full-data rankings for 20 models); Figure 16 (SlopBank: a GPT-6 Astra peer review matched against the Peer Review bank; the lexical numbers are as printed in the figure).",
+  "_source": "Numbers from the paper (v5): Figure 1 (example patterns, Creative Writing, 10,000 responses each; ratio = model/human frequency), Figure 4 (ranks within 20 selected models, 1 = closest to Human), Appendix H Table 215 (Spearman rho between reduced-budget and full-data AMW rankings for 20 models). The SlopBank example (a GPT-6 Astra peer review matched against the Peer Review bank) is from the v3 draft's SlopBank case study, which v5 no longer includes; its lexical numbers are as printed there.",
   "patterns": [
     {
       "level": "lexical",
