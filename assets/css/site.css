@@ -251,7 +251,7 @@ mark {
   .ready .process li.active { border-color: var(--rose); background: linear-gradient(to right,#f7ecee99,transparent) }
   .process li:is(.active,:hover) :is(h3,button), .process li:is(.active,:hover)::before { color: var(--rose) }
   .process h3 button:focus-visible { outline: none }
-  .process li:focus-within { outline: 2px solid #226797; outline-offset: 3px }
+  .process li:has(button:focus-visible) { outline: 2px solid var(--rose); outline-offset: 3px }
 }
 @media (max-width: 860px) {
   .walkthrough { margin: 26px auto 30px }
