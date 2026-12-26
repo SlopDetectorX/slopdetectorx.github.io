@@ -29,30 +29,71 @@
                   [.37, 1.07, "×10⁻²"], [1.12, 5.30, "×10⁻¹"]];
   const trees = [...levels, "Overall"];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // The vector overviews preserve simultaneous comparisons and the original labels.
   const viewer = document.createElement("dialog");
-  viewer.setAttribute("aria-label", "Model family tree");
-  viewer.innerHTML = `<div class="tools"><b></b><button aria-label="Zoom out">−</button>
-    <button aria-label="Zoom in">+</button><button aria-label="Close" autofocus>×</button></div>
-    <div class="pan"><img alt=""></div>`;
+  viewer.setAttribute("aria-labelledby", "viewer-title");
+  viewer.innerHTML = `<div class="tools"><b id="viewer-title"></b>
+    <button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button>
+    <button aria-label="Close" autofocus>×</button></div>
+    <div class="pan" tabindex="0" aria-label="Scrollable graphic"><img alt=""></div>`;
   document.body.append(viewer);
   const [minus, plus, close] = viewer.querySelectorAll("button");
   const enlarged = viewer.querySelector("img");
   const pan = viewer.querySelector(".pan");
-  let zoom;
+  let zoom, fit;
   function resize(scale) {
-    const center = [(pan.scrollLeft + pan.clientWidth / 2) / pan.scrollWidth,
-                    (pan.scrollTop + pan.clientHeight / 2) / pan.scrollHeight];
-    zoom = Math.min(5, Math.max(1, scale));
+    const cx = (pan.scrollLeft + pan.clientWidth / 2) / pan.scrollWidth;
+    const cy = (pan.scrollTop + pan.clientHeight / 2) / pan.scrollHeight;
+    zoom = Math.min(6, Math.max(fit, scale));
     enlarged.style.width = percent(zoom);
-    minus.disabled = zoom === 1;
-    plus.disabled = zoom === 5;
-    pan.scrollLeft = center[0] * pan.scrollWidth - pan.clientWidth / 2;
-    pan.scrollTop = center[1] * pan.scrollHeight - pan.clientHeight / 2;
+    minus.disabled = zoom === fit;
+    plus.disabled = zoom === 6;
+    pan.scrollLeft = cx * pan.scrollWidth - pan.clientWidth / 2;
+    pan.scrollTop = cy * pan.scrollHeight - pan.clientHeight / 2;
   }
   minus.onclick = () => resize(zoom - .5);
   plus.onclick = () => resize(zoom + .5);
   close.onclick = () => viewer.close();
   viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+
+  function fitGraphic(width = 0) {
+    fit = Math.min(1, (pan.clientHeight - 2) / pan.clientWidth * enlarged.naturalWidth / enlarged.naturalHeight);
+    resize(width / pan.clientWidth);
+    pan.scrollTop = 0;
+    pan.scrollLeft = 0;
+  }
+  window.addEventListener("resize", () => {
+    if (viewer.open && enlarged.naturalWidth) fitGraphic();
+  });
+  function openGraphic(src, title, alt, width = 0) {
+    if (!viewer.showModal) {
+      window.location.href = src;
+      return;
+    }
+    id("viewer-title").textContent = title;
+    enlarged.alt = alt;
+    enlarged.style.visibility = "hidden";
+    viewer.classList.toggle("small", src.includes("/method/"));
+    viewer.showModal();
+    enlarged.onload = () => {
+      fitGraphic(width);
+      enlarged.style.visibility = "";
+    };
+    enlarged.onerror = () => {
+      enlarged.style.visibility = "";
+      id("viewer-title").textContent = "Graphic unavailable";
+    };
+    enlarged.src = src;
+  }
+  for (const link of document.querySelectorAll(".overview, .process a")) {
+    link.onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const step = link.closest("li");
+      const title = step ? step.querySelector("h3").textContent : link.textContent;
+      openGraphic(link.href, title, step ? link.querySelector("img").alt : link.dataset.description);
+    };
+  }
 
   let treeObserver;
   let currentTree;
@@ -65,7 +106,6 @@
     if (event.matches) showStaticTree();
   });
   panel(id("families"), "Model family trees", trees, (display, i) => {
-    const [within, outside, units] = scales[i];
     const source = `assets/trees/${trees[i].toLowerCase()}.svg`;
     display.innerHTML = `<div class="tree">
       <button class="enlarge" aria-label="Enlarge ${trees[i]} tree">
@@ -73,12 +113,18 @@
         <span>Enlarge ↗</span>
       </button>
       <div class="distances">
-        <h3>Mean tree distance</h3><small>${units}</small>
-        <div class="within">Within family <b>${within.toFixed(2)}</b>${bar(within / outside)}</div>
-        <div>Outside family <b>${outside.toFixed(2)}</b>${bar(1)}</div>
-        <p class="note">The tree includes 62 models and Human. The means give equal weight to each of 51 models across 14 families.</p>
-        ${i === 3 ? '<p class="note">Overall averages the percentile ranks of pairwise distances across the three levels.</p>' : ""}
-      </div></div>`;
+        <h3>Mean tree distance</h3>
+        <div class="legend"><span class="within">Within family</span><span class="higher">Outside family</span></div>
+        <div class="mean-list">${scales.map(([within,outside,units],j) => {
+          const limit = [6, 1.2, 1.2, 6][j];
+          return `<div class="mean-row ${i === j ? 'current' : ''}">
+            <h4>${trees[j]} <small>${units}</small></h4>
+            <div class="within">${bar(within/limit)}<b>${within.toFixed(2)}</b></div>
+            <div class="higher">${bar(outside/limit)}<b>${outside.toFixed(2)}</b></div>
+          </div>`;
+        }).join("")}</div>
+      </div></div>
+      <p class="note">The tree includes 62 models and Human. Color identifies the model family. Each mean gives equal weight to 51 models in 14 families. Overall averages pairwise distance percentile ranks across the three levels.</p>`;
     const image = display.querySelector("img");
     currentTree = source;
     treeObserver?.disconnect();
@@ -93,16 +139,7 @@
     } else {
       image.src = source;
     }
-    display.querySelector("button").onclick = () => {
-      viewer.querySelector("b").textContent = trees[i] + " tree";
-      enlarged.alt = image.alt;
-      enlarged.onload = () => {
-        resize(1);
-        resize(Math.max(1, Math.round(2200 / pan.clientWidth) / 2));
-      };
-      enlarged.src = source;
-      viewer.showModal();
-    };
+    display.querySelector("button").onclick = () => openGraphic(source, trees[i] + " tree", image.alt, 1150);
   });
 
   // Retain the original outlines, even when two displayed scores round to a tie.
@@ -115,7 +152,7 @@
     </div><div class="legend"><span class="within">Same family</span><span class="other">Other families</span>
     <span class="higher">Closer than any family member shown</span></div>
     <div class="scores" aria-live="polite"></div>
-    <p class="note">Higher scores mean more similar patterns. Comparisons in red use the original scores before rounding. The chart shows 18 of the 72 other models used for the rankings.</p>`;
+    <p class="note">Overall similarity equals 1 minus Overall distance. Red marks use the unrounded scores. This view compares 18 models with the reference. The rankings above include all 72 other models.</p>`;
   const reference = similarity.querySelector("select");
   function compare() {
     const i = reference.selectedIndex;
@@ -167,22 +204,32 @@
     `<span class="gridline" style="left:${percent(position)}"><span>${value}</span></span>`
   ).join("");
 
-  // In a paired plot the endpoints are the exported x positions, normalized
-  // inside each panel. Only the domain plot has printed values for each row.
-  function paired(display, labels, pairs, ticks, before, after, means, unit = "×10⁻³") {
-    display.innerHTML = `<div class="legend">
-      <span class="open-dot">${before}</span><span class="filled-dot">${after}</span>
-      <span class="unit">AMW ${unit}</span></div>
-      <div class="pair-plot ${means ? 'by-domain' : ''}">
-        <div class="scale">${tickGrid(ticks)}</div>
-        ${pairs.map(([a,b],i) => `<div class="pair-row">
-          <span>${labels[i]}</span>
-          <div role="img" aria-label="${after} ${b > a ? 'above' : 'below'} ${before}"
-            class="measure ${b > a ? 'higher' : 'lower'}" style="--a:${percent(a)};--b:${percent(b)};${delay(i)}">
-            <span class="segment"></span><i></i><i class="endpoint"></i>
-          </div>${means ? `<b>${means[i].toFixed(3)}</b>` : ""}
+  // Compare all three levels with aligned rows, or give one level the full width.
+  // Keep each panel's own printed axes. Only the domain means have numeric labels.
+  function comparison(element, name, labels, before, after, pairs, ticks, means, initial = 0) {
+    const multiple = [...levels, "All levels"];
+    const defaultLevel = window.matchMedia("(min-width: 961px)").matches ? 3 : initial;
+    panel(element, name, multiple, (display, selected) => {
+      const indices = selected === 3 ? [0, 1, 2] : [selected];
+      display.innerHTML = `<div class="legend">
+        <span class="open-dot">${before}</span><span class="filled-dot">${after}</span>
+        ${means ? "" : '<span class="higher">Increase</span><span class="lower">Decrease</span>'}
+        </div><div class="panels ${selected === 3 ? 'combined' : ''} ${means ? 'domain-panels' : ''}">
+        ${indices.map(j => `<div class="pair-column">
+          <div class="axis-title">${selected === 3 ? levels[j] + " · " : ""}AMW (×10⁻${means && j === 2 ? '²' : '³'})</div>
+          <div class="pair-plot ${means ? 'by-domain' : ''}">
+            <div class="scale">${tickGrid(ticks[j])}</div>
+            ${pairs[j].map(([a,b],i) => `<div class="pair-row">
+              <span>${labels[i]}</span>
+              <div role="img" aria-label="${levels[j]}, ${labels[i].replace(/<[^>]+>/g, "")}, ${after} ${b > a ? 'above' : 'below'} ${before}"
+                class="measure ${b > a ? 'higher' : 'lower'}" style="--a:${percent(a)};--b:${percent(b)};${delay(i)}">
+                <span class="segment"></span><i></i><i class="endpoint"></i>
+              </div>${means ? `<b>${means[j][i].toFixed(3)}</b>` : ""}
+            </div>`).join("")}
+          </div>
         </div>`).join("")}
       </div>`;
+    }, defaultLevel);
   }
 
   const domains = id("domains");
@@ -190,7 +237,9 @@
   const ratios = [9.8, 13.9, 9.5];
   const log = v => Math.log(v) / Math.log(30);
   domains.innerHTML = `<h3>Cross-domain distance relative to humans</h3>
-    <div class="swarm">
+    <div class="legend swarm-key">
+      <span class="human-line">Human (1×)</span><span class="model-dot">Single model</span><span class="model-mean">Model mean</span>
+    </div><div class="swarm">
       <div class="scale">${tickGrid([1,3,10,30].map(v => [log(v),v+"×"]))}</div>
       ${plots.domains.swarm.map((row,i) => `<div class="swarm-row ${levels[i].toLowerCase()}">
         <span>${levels[i]}<b>${ratios[i]}×</b></span>
@@ -200,13 +249,12 @@
         </div></div>`).join("")}
     </div>
     <p class="note">Each dot shows one model’s mean AMW across the 45 domain pairs divided by the human mean. Diamonds mark the averages across models. The scale is logarithmic.</p>
-    <details><summary>Compare each domain with the other nine</summary><div class="per-domain"></div></details>`;
+    <details open><summary>Compare each domain with the other nine</summary><div class="per-domain"></div></details>`;
   const domainTicks = [
     [[0,0],[1/3,0.5],[2/3,1],[1,1.5]], [[0,0],[.4,2],[.8,4]], [[0,0],[.5,1],[1,2]]
   ];
-  panel(domains.querySelector(".per-domain"), "Mean distance by domain", levels, (display,i) => {
-    paired(display, domainNames, plots.domains.pairs[i], domainTicks[i], "Human", "Model mean", plots.domains.means[i], i === 2 ? "×10⁻²" : "×10⁻³");
-  });
+  comparison(domains.querySelector(".per-domain"), "Mean distance by domain", domainNames,
+    "Human", "Model mean", plots.domains.pairs, domainTicks, plots.domains.means);
 
   const groups = [
     {
@@ -229,10 +277,8 @@
   ];
   document.querySelectorAll(".pairs .chart").forEach((chart, i) => {
     const {name, before, after, models, initial} = groups[i];
-    panel(chart, name, levels, (display, j) => {
-      paired(display, models, plots.evolution.pairs[i].map(row => row[j]),
-             plots.evolution.ticks[i][j], before, after);
-    }, initial);
+    const pairs = levels.map((_, j) => plots.evolution.pairs[i].map(row => row[j]));
+    comparison(chart, name, models, before, after, pairs, plots.evolution.ticks[i], null, initial);
   });
 
   // Appendix tables 24 and 21. Rows within each level are GPT then Claude.

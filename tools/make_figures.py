@@ -1,4 +1,4 @@
-"""Extract independent tree artwork and chart inputs from the 12/26 paper SVG export."""
+"""Extract method steps, family trees and chart inputs from the 12/26 paper SVG export."""
 
 import argparse
 import json
@@ -31,6 +31,53 @@ def numbers(path):
     return list(map(float, re.findall(r"-?[\d.]+", path.get("d"))))
 
 
+def copy_defs(svg, panel):
+    refs = set(re.findall(r"#([\w-]+)", ET.tostring(panel, encoding="unicode")))
+    defs = ET.Element(f"{{{NS}}}defs")
+    for item in svg[0]:
+        if item.get("id") in refs:
+            defs.append(deepcopy(item))
+    panel.insert(0, defs)
+
+
+def method(svg):
+    """Keep the original graphics, vector cells, formula and every label inside each box."""
+    folder = ASSETS / "method"
+    folder.mkdir(exist_ok=True)
+    # Frame boundaries and interior clip layers of the five steps.
+    steps = [
+        ("prompts", 33.84, 186.48, [*range(15, 22), *range(64, 74)]),
+        ("levels", 211.68, 326.88, range(74, 81)),
+        ("extraction", 352.08, 491.76, [*range(22, 29), *range(81, 84)]),
+        ("vectors", 516.96, 688.32, range(29, 53)),
+        ("distance", 713.52, 892.8, [84]),
+    ]
+    glyphs = [g for g in svg.findall("{*}use") if xy(g)[1] >= 295]
+    assigned = 0
+    for i, (name, start, end, layers) in enumerate(steps):
+        width = end - start + 4
+        view = f"{start - 2:.2f} 293.2 {width:.2f} 122.8"
+        step = ET.Element(f"{{{NS}}}svg", {"viewBox": view})
+        ET.SubElement(step, f"{{{NS}}}style", {"id": "play"}).text = """
+@media screen and (prefers-reduced-motion: no-preference) {
+  #play:target ~ .part { animation: appear .46s ease-out backwards }
+  @keyframes appear { from { opacity: .16 } to { opacity: 1 } }
+}"""
+        step.append(deepcopy(group(svg, 10 + i)))
+        for n, layer in enumerate(layers):
+            part = deepcopy(group(svg, layer))
+            part.set("class", "part")
+            part.set("style", f"animation-delay:{i * 210 + n * 26}ms")
+            step.append(part)
+        for glyph in glyphs:
+            if start <= xy(glyph)[0] <= end:
+                step.append(deepcopy(glyph))
+                assigned += 1
+        copy_defs(svg, step)
+        ET.ElementTree(step).write(folder / f"{name}.svg", encoding="utf-8")
+    assert assigned == len(glyphs) == 170
+
+
 def trees(svg):
     (ASSETS / "trees").mkdir(exist_ok=True)
     # Preserve branch geometry and every glyph. Each panel has its own coordinate system.
@@ -49,11 +96,6 @@ def trees(svg):
                 "height": str(round(1320 * height / width)),
             },
         )
-        defs = ET.SubElement(tree, f"{{{NS}}}defs")
-        refs = set(re.findall(r"#([\w-]+)", ET.tostring(panel, encoding="unicode")))
-        for item in svg[0]:
-            if item.get("id") in refs:
-                defs.append(deepcopy(item))
         # Stagger the branch strokes by their starting radius. Only the dark
         # branches are animated. The guides, labels and scale stay stationary.
         branches = panel.findall('.//{*}path[@stroke="#3e4c59"]')
@@ -71,6 +113,7 @@ def trees(svg):
   }
 }"""
         tree.append(deepcopy(panel))
+        copy_defs(svg, tree)
         ET.ElementTree(tree).write(ASSETS / "trees" / f"{name}.svg", encoding="utf-8")
 
 
@@ -199,9 +242,29 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     args = parser.parse_args()
-    loaders = {4: trees, 5: similarities, 6: benchmarks, 7: domains, 8: evolution}
+    loaders = {
+        2: method,
+        4: trees,
+        5: similarities,
+        6: benchmarks,
+        7: domains,
+        8: evolution,
+    }
+    overviews = {
+        4: "families",
+        5: "similarity",
+        6: "benchmarks",
+        7: "domains",
+        8: "evolution",
+        9: "deslopping",
+    }
+    folder = ASSETS / "comparisons"
+    folder.mkdir(exist_ok=True)
     plots = {}
     with ZipFile(args.archive) as archive:
+        for n, title in overviews.items():
+            (name,) = [f for f in archive.namelist() if f.startswith(f"Figure_{n:02}_")]
+            (folder / f"{title}.svg").write_bytes(archive.read(name))
         for n, load in loaders.items():
             (name,) = [f for f in archive.namelist() if f.startswith(f"Figure_{n:02}_")]
             data = load(ET.fromstring(archive.read(name)))

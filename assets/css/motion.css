@@ -14,33 +14,21 @@
   from { stroke-dasharray: 1; stroke-dashoffset: 1 }
   to { stroke-dasharray: 1; stroke-dashoffset: 0 }
 }
-@media screen and (prefers-reduced-motion: no-preference) {
-  :root { scroll-behavior: smooth }
-  button, a { transition: background-color .18s, color .18s, border-color .18s, box-shadow .18s }
-  .seen mark { animation: highlight .6s var(--ease) var(--delay, .08s) backwards }
-  .seen .track i, .seen .segment, .seen .delta {
-    animation: grow .78s var(--ease) var(--delay, 0s) backwards;
-  }
-  .seen .passages blockquote, .seen .appear, .seen li svg, .step-copy p {
-    animation: enter .56s var(--ease) var(--delay, 0s) backwards;
-  }
-  .seen .draw { animation: trace .84s var(--ease) var(--delay, 0s) backwards }
-  .seen [aria-pressed=true] svg .draw { animation-duration: .65s; animation-delay: .05s }
-}
 @keyframes move-point {
   from { left: var(--a) }
   to { left: var(--b) }
 }
-@keyframes tile {
-  from { transform: scale(.35) }
-  to { transform: scale(1) }
+@keyframes arrive {
+  from { opacity: 0 }
+  to { opacity: 1 }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth }
+  button, a { transition: background-color .18s, color .18s, border-color .18s, box-shadow .18s }
+  .seen mark { animation: highlight .6s var(--ease) var(--delay, .08s) backwards }
+  .seen .track i, .seen .segment, .seen .delta { animation: grow .78s var(--ease) var(--delay, 0s) backwards }
+  .seen .passages blockquote, .seen .appear { animation: enter .56s var(--ease) var(--delay, 0s) backwards }
+  .seen .draw { animation: trace .84s var(--ease) var(--delay, 0s) backwards }
   .seen .endpoint { animation: move-point .78s var(--ease) var(--delay, 0s) backwards }
-  .seen .tile { transform-box: fill-box; transform-origin: center; animation: tile .43s var(--ease) calc(var(--delay) + var(--offset)) backwards }
-  .seen [aria-pressed=true] svg { --delay: 0ms }
-}
-@media screen and (prefers-reduced-motion: no-preference) {
   .seen .finish { animation: arrive .4s var(--ease) .44s backwards }
 }
-@keyframes arrive { from { opacity: 0 } to { opacity: 1 } }
