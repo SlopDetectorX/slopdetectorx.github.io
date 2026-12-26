@@ -1,0 +1,178 @@
+/* Charts share a text column, with extra space for labels and axes. */
+.chart {
+  max-width: 934px;
+  margin: 25px auto 68px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 13px;
+  padding: clamp(22px, 3.2vw, 38px);
+  font: 420 14px/1.55 var(--sans);
+  letter-spacing: -.012em;
+  font-variant-numeric: tabular-nums;
+}
+#families { max-width: 100% }
+#benchmarks { max-width: 958px }
+#counts, #distances { margin-bottom: 32px }
+.toolbar { flex-wrap: wrap; gap: 16px }
+.toolbar h3, .chart h3 { font-size: 18px }
+.chart small { display: block; font-size: 13px; color: var(--gray) }
+.chart details { margin: 22px 0 -16px; border-bottom: none }
+.chart details[open] { padding-bottom: 16px }
+.chart summary { font-size: 14px; padding-block: 14px 0 }
+.chart details[open] summary { margin-bottom: 22px }
+.within { --accent: var(--teal) }
+.other { --accent: #899595 }
+.higher { --accent: var(--rose) }
+.lower { --accent: #216299 }
+.legend { display: flex; align-items: center; flex-wrap: wrap; justify-content: start; margin: 22px 0; color: var(--gray); gap: 7px 22px; font-size: 13px }
+.legend span { display: inline-flex; align-items: center; gap: 8px }
+.legend span:not(.unit)::before { content: ""; display: inline-block; width: 11px; height: 11px; background: var(--accent); border-radius: 3px }
+.legend .unit { margin-left: auto }
+.legend .open-dot::before, .legend .filled-dot::before { background: var(--ink) !important; border-radius: 50% !important }
+.legend .open-dot::before { background: white !important; border: 2px solid var(--gray); box-sizing: border-box }
+
+/* Family trees, with a separate full-size viewer */
+.tree { display: grid; grid-template-columns: minmax(0,1fr) 235px; align-items: center; gap: 4%; margin-top: 30px }
+.enlarge { position: relative; cursor: zoom-in; width: 100% }
+.enlarge img { display: block; width: 100%; height: auto; aspect-ratio: 1.57; object-fit: contain }
+.enlarge img:not([src]) { visibility: hidden }
+.enlarge span { position: absolute; right: 0; bottom: 0; background: #fff; color: var(--gray); font-size: 13px }
+.enlarge:hover span { color: var(--rose) }
+.distances > div { margin-top: 19px }
+.distances b { float: right; font-weight: 625 }
+.distances .track { margin-top: 5px; height: 10px }
+.distances .note { margin-top: 22px }
+dialog { padding: 0; height: min(92dvh, 1050px); width: min(96vw, 1600px); max-width: 100%; border: 0; border-radius: 10px; color: var(--ink) }
+dialog::backdrop { background: #13191bc2 }
+body:has(dialog[open]) { overflow: hidden }
+.tools { display: flex; align-items: center; height: 62px; border-bottom: 1px solid var(--line); gap: 10px; padding: 0 15px }
+.tools b { flex: 1; font-size: 14px }
+.tools button { font-size: 20px }
+.tools button:disabled { opacity: .36; cursor: default }
+.pan { height: calc(100% - 62px); overflow: auto; overscroll-behavior: contain; display: flex }
+.pan img { height: auto; margin: auto; flex: none }
+
+/* Similarity comparisons */
+select { border: 1px solid #cfd1ce; border-radius: 6px; padding: 9px; margin-left: 6px; background: #fff }
+.scores { display: grid; grid-auto-flow: column; grid-template-rows: repeat(9, auto); grid-template-columns: 1fr 1fr; column-gap: 6% }
+.scores > div { display: grid; grid-template-columns: 131px 1fr 35px; gap: 9px; align-items: center; padding-block: 5px }
+.scores b { text-align: right; font-weight: 550 }
+.scores .track { height: 9px }
+.scores .higher { color: var(--accent); font-weight: 615 }
+
+/* Ranks */
+.scatter { display: grid; grid-template-columns: minmax(275px, 36%) 1fr; align-items: center; gap: 5%; margin-top: 25px }
+.scatter button { text-align: left; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 3px 10px; border-radius: 6px; padding: 11px 14px; width: 100%; font-weight: 570 }
+.scatter small { grid-column: 1; font-weight: 430 }
+.scatter button:hover { background: var(--paper) }
+.scatter button[aria-pressed=true] { background: #f2f1ec }
+.scatter b { font-weight: 615; text-align: right; color: var(--accent); grid-column: 2; grid-row: 1 / 3 }
+.points svg { width: 100%; display: block }
+.points text { font: 13px var(--sans); text-anchor: middle; fill: var(--gray) }
+.points circle { fill: #263d41; stroke: white; stroke-width: 1.4 }
+
+/* Domain and configuration comparisons */
+.pair-plot, .swarm { --label: 216px; --end: 18px; position: relative; padding-bottom: 32px }
+.by-domain { --label: 142px; --end: 74px }
+.scale { position: absolute; inset: 0 var(--end) 32px var(--label); pointer-events: none; border-bottom: 1px solid var(--line) }
+.gridline { position: absolute; height: 100%; border-left: 1px solid #e4e6e5 }
+.gridline > span { position: absolute; top: calc(100% + 7px); transform: translateX(-50%); font-size: 13px; color: var(--gray); white-space: nowrap }
+.pair-row, .swarm-row { display: grid; grid-template-columns: var(--label) 1fr var(--end); min-height: 38px; align-items: center; padding-block: 7px }
+.pair-row > span { padding-right: 16px; line-height: 1.35 }
+.pair-row b { text-align: right; font-weight: 550 }
+.measure { position: relative; height: 16px }
+.segment { position: absolute; top: 6px; height: 4px; left: min(var(--a),var(--b)); right: calc(100% - max(var(--a),var(--b))); background: var(--accent); opacity: .68; transform-origin: left }
+.lower .segment { transform-origin: right }
+.measure i { position: absolute; left: var(--a); top: 50%; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--gray); background: white; transform: translate(-50%,-50%) }
+.measure .endpoint { left: var(--b); border: 0; width: 11px; height: 11px; background: var(--accent) }
+.swarm { margin-block: 25px; --label: 142px }
+.swarm-row { padding: 0 }
+.swarm-row b { color: var(--accent); display: block; font: 565 30px/1.1 var(--serif); letter-spacing: -.04em }
+.swarm-row > div { position: relative; height: 100px }
+.swarm-row i { position: absolute; width: 7px; height: 7px; background: #849593a6; transform: translate(-50%, -50%); border-radius: 50% }
+.swarm-row .diamond { top: 50%; width: 17px; height: 17px; transform: translate(-50%, -50%) rotate(45deg); border-radius: 1px; background: var(--accent); border: 2px solid white }
+.swarm .gridline:first-child { border-color: var(--gray); border-left-style: dashed }
+
+/* Change in the selected set, and comparison of distances */
+.count-group, .count-row { display: grid; grid-template-columns: 105px 62px 1fr 65px 129px; align-items: center; gap: 9px; margin-top: 13px }
+.count-group + .count-group { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 24px }
+.count-group h4 { margin: 0; grid-column: 1/4; font-weight: 650; font-size: 15px }
+.count-group > span { color: var(--gray); font-size: 13px; grid-column: 4/6; text-align: right }
+.count-row { grid-column: 1/-1; margin: 0; min-height: 28px }
+.count-row > :is(.lower,.higher) { color: var(--accent); font-weight: 565 }
+.count-row .lower, .count-row > span:last-child { text-align: right }
+.diverge { width: 100%; height: 12px; display: flex; position: relative }
+.diverge::before { content: ""; position: absolute; left: 50%; height: 24px; top: -6px; width: 1px; background: var(--line) }
+.delta { background: var(--accent); position: absolute; left: 50%; height: 100%; transform-origin: left; border-radius: 0 3px 3px 0 }
+.delta.lower { left: auto; right: 50%; transform-origin: right; border-radius: 3px 0 0 3px }
+table { border-collapse: collapse }
+caption { text-align: left; font-weight: 630; margin-bottom: 8px }
+th, td { text-align: right; padding: 6px 0; border-bottom: 1px solid var(--line) }
+th { color: var(--gray); font-weight: 485 }
+th:first-child { text-align: left }
+
+@media (max-width: 960px) {
+  .tree { grid-template-columns: 1fr; gap: 22px }
+  .distances { max-width: 480px; width: 100%; margin: auto }
+  .enlarge span { display: block; text-align: right; position: static }
+  .scores { column-gap: 4% }
+  .scores > div { grid-template-columns: 116px 1fr 35px; font-size: 13px }
+}
+@media (max-width: 760px) {
+  .chart { padding: 19px; margin: 21px auto 46px }
+  .chart h3 { font-size: 17px }
+  .chart .note { font-size: 12px }
+  .chart, .chart small, .legend, .scores > div { font-size: 12px }
+  .chart .switch { width: 100% }
+  .chart .switch button { flex: 1; padding: 9px 4px }
+  #families .switch button { padding-inline: 2px; font-size: clamp(10px, 2.98vw, 12px) }
+  .tree { margin-top: 15px }
+  .legend { gap: 6px 12px; margin: 18px 0 }
+  .legend span { gap: 5px }
+  .scores, .scatter { grid-template-columns: 1fr; grid-auto-flow: row; gap: 0 }
+  .scores > div { grid-template-columns: 110px 1fr 29px; gap: 6px }
+  .scatter { margin-top: 14px; gap: 16px }
+  .scatter button { padding: 7px; font-size: 13px; gap: 0 5px }
+  .pair-plot { --label: min(31vw, 144px); --end: 12px }
+  .swarm { --label: 78px; --end: 10px }
+  .swarm-row > div { height: 75px }
+  .swarm-row i { width: 5px; height: 5px }
+  .swarm-row b { font-size: 23px }
+  .swarm-row .diamond { width: 14px; height: 14px }
+  .by-domain { --label: 84px; --end: 47px }
+  .gridline > span { font-size: 11px }
+  .pair-row > span { padding-right: 11px }
+  .legend .unit { margin: 0 }
+  .count-group, .count-row { grid-template-columns: 44px 1fr 44px; gap: 5px }
+  .count-group h4 { grid-column: 1/3; font-size: 14px }
+  .count-group > span { display: none }
+  .count-row { margin-block: 4px; padding-bottom: 2px }
+  .count-row > span:first-child { font-weight: 565; grid-column: 1/4; grid-row: 1 }
+  .count-row > span:last-child { grid-column: 1/4; grid-row: 1; color: var(--gray) }
+  .diverge { height: 9px }
+  .diverge::before { height: 17px; top: -4px }
+  .chart details summary { font-size: 13px }
+  .toolbar label { font-size: 13px }
+}
+@media (max-width: 380px) {
+  .chart { margin-inline: -7px; padding: 14px 11px 20px }
+  .chart details { margin-bottom: -6px }
+  .toolbar select { margin-left: 0; padding: 8px 4px }
+}
+.phase { display: grid; grid-template-columns: 1.35fr 1fr; gap: 6%; margin: 26px 0; align-items: center }
+.phase .switch, .phase table { width: 100% }
+.phase .switch button { flex: 1; padding-inline: 8px }
+.phase table { margin-top: 18px; font-size: 13px }
+.phase th, .phase td { padding: 4px 0 }
+.phase caption { color: var(--accent); margin-bottom: 4px; font-size: 14px }
+.phase caption::before { content: ""; width: 10px; height: 10px; display: inline-block; background: var(--accent); margin-right: 8px }
+.phase caption.within::before { transform: rotate(45deg) }
+@media (max-width: 760px) {
+  .phase { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 }
+  .phase > div { display: contents }
+  .phase .switch { order: -2 }
+  .phase .points { display: block; width: 100%; order: -1 }
+  .phase .values { display: block; width: 100% }
+  .phase table { margin-top: 10px }
+  .phase .switch button { padding-inline: 3px }
+}

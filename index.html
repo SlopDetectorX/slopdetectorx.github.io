@@ -1,203 +1,175 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SlopDetector: Catching AI Slop in 7,000,000,000 Tokens</title>
-<meta name="description" content="SlopDetector finds the words, sentence constructions and paragraph layouts that language models use far more often than humans, measured on 68 models, 100,000 examples and 7.21 billion tokens.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SlopDetector: Catching AI Slop in 7,000,000,000 Tokens</title>
+  <meta name="description" content="A study of the words, sentence constructions and paragraph structures that 68 language models repeat more often than humans answering the same prompts.">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/plots.js"></script>
+  <script defer src="assets/figures.js"></script>
+  <script defer src="assets/results.js"></script>
 </head>
-<body>
-<header class="topbar"><div class="inner">
-  <a class="brand" href="./">Slop<span>Detector</span></a>
-  <nav>
+<body id="top">
+<header class="mast">
+  <nav aria-label="Project">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>SlopDetector</a>
+    <a href="#examples">Examples</a>
     <a href="#method">Method</a>
-    <a href="#findings">Results</a>
-    <a href="#slopbench">SlopBench</a>
-    <a href="#slopbank">SlopBank</a>
-    <a href="blog.html">Blog</a>
+    <a href="#findings">Findings</a>
+    <a href="blog.html">Case studies</a>
+    <a href="#cite">Cite</a>
   </nav>
-</div></header>
-
+</header>
 <main>
-  <div class="hero col">
-    <h1><span class="slop">Slop</span>Detector</h1>
-    <div class="subtitle">Catching AI Slop in 7,000,000,000 Tokens</div>
-    <div class="authors">Anonymous authors · under review</div>
-    <div class="buttons">
-      <span class="btn off" title="Available after review">Paper (soon)</span>
-      <span class="btn off" title="Released soon">Code (soon)</span>
-      <span class="btn off" title="Released soon">🤗 Data (soon)</span>
-      <a class="btn" href="#slopbench">SlopBench</a>
-      <a class="btn" href="#slopbank">SlopBank</a>
-      <a class="btn" href="blog.html">Blog</a>
+  <div class="title">
+    <h1><em>Slop</em>Detector</h1>
+    <p>Catching AI Slop in 7,000,000,000 Tokens</p>
+    <small>Anonymous authors <span>·</span> Under review</small>
+  </div>
+
+  <section id="examples">
+    <div class="intro">
+      <h2>Patterns in creative writing</h2>
+      <p>How often does each pattern appear in 10,000 stories written for the same prompts?</p>
     </div>
-  </div>
-
-  <div class="stats">
-    <div><b>68</b><span>models</span></div>
-    <div><b>100,000</b><span>examples</span></div>
-    <div><b>10</b><span>domains</span></div>
-    <div><b>7.21B</b><span>tokens</span></div>
-  </div>
-
-  <figure>
-    <img src="assets/figures/patterns.svg" alt="Four patterns from Creative Writing, out of 10,000 stories per source: the em dash in 99.23% of Kimi K3 stories vs 2.31% of human ones (42.96 times); a divider, a short paragraph and two longer paragraphs in 34.17% of Claude Opus 5 stories vs 0.24% (142.38 times); 'When he finished, she was quiet for a long time' in 1,128 Claude Opus 5.5 stories vs one human story (1,128 times); 'For a moment, neither of us spoke' in 1,178 GPT-6 Astra stories vs 2 (589 times).">
-    <figcaption><b>Slop at three levels.</b> Patterns that models repeat far more often than humans answering the same
-      Creative Writing prompts, out of 10,000 stories per source.</figcaption>
-  </figure>
-
-  <section class="col" id="abstract">
-    <h2>Abstract</h2>
-    <p>We study one measurable aspect of AI Slop: the repetition of response patterns across model responses at
-      higher frequencies than in human responses to the same prompts. We introduce SlopDetector to identify
-      lexical patterns (words, phrases, and punctuation), sentence constructions, and paragraph structures, such
-      as sequences of headings, lists, and prose. We evaluate 68 language models on 100,000 examples across ten
-      domains, with the evaluation corpus totaling approximately 7.21 billion tokens. The model closest to the
-      human reference changes across linguistic levels. Mean cross-domain distances for models are 9.5 to 13.9
-      times those for the human reference, depending on the linguistic level. We also evaluate three sets of
-      style instructions, including adaptations of Humanizer and StopSlop, for generating stories with two
-      models. All six model–instruction combinations reduce the number of repeated paragraph patterns and
-      increase the number of repeated lexical patterns. By including patterns selected after adding the style
-      instructions, SlopDetector tracks both newly selected patterns and patterns no longer selected. These
-      findings motivate evaluating style instructions across linguistic levels.</p>
+    <div class="examples">
+      <article class="example sentence">
+        <header><h3>Sentence</h3><span>Claude Opus 5.5</span></header>
+        <div class="ratio">1,128×</div>
+        <div class="counts">
+          <div>Model <meter min="0" max="10000" value="1128"></meter><b>1,128</b></div>
+          <div>Human <meter min="0" max="10000" value="1"></meter><b>1</b></div>
+        </div>
+        <div class="excerpts">
+          <blockquote>…which was a thing Priya could do that Owen had never been able to. <mark>When he finished, she was quiet for a long time.</mark> “Is he here now?” she asked.</blockquote>
+          <blockquote>…because she’d been the one to write the reminder. <mark>When she finished, he was quiet for a long time.</mark> “Why?” he finally asked.</blockquote>
+          <blockquote>…which I’ve since learned is the way she listens to everything. <mark>When I finished, she was quiet for a long time.</mark> “I wondered,” she said finally.</blockquote>
+        </div>
+      </article>
+      <article class="example lexical">
+        <header><h3>Lexical</h3><span>Kimi K3</span></header>
+        <div class="ratio">42.96×</div>
+        <div class="counts">
+          <div>Model <meter min="0" max="10000" value="9923"></meter><b>9,923</b></div>
+          <div>Human <meter min="0" max="10000" value="231"></meter><b>231</b></div>
+        </div>
+        <div class="excerpts">
+          <blockquote>Miss Delia noticed <mark>—</mark> noticing was her job <mark>—</mark> but she did not call attention to it.</blockquote>
+          <blockquote>She could fly, of course<mark>—</mark>that was the first thing anyone learned in dreams, the way infants learn to crawl.</blockquote>
+          <blockquote>It hummed faintly when I bumped it<mark>—</mark>a low, sympathetic resonance from somewhere in its wooden depths.</blockquote>
+        </div>
+      </article>
+      <article class="example paragraph">
+        <header><h3>Paragraph</h3><span>Claude Opus 5</span></header>
+        <div class="ratio">142.38×</div>
+        <div class="counts">
+          <div>Model <meter min="0" max="10000" value="3417"></meter><b>3,417</b></div>
+          <div>Human <meter min="0" max="10000" value="24"></meter><b>24</b></div>
+        </div>
+        <div class="excerpts">
+          <blockquote><mark>---</mark><mark>So.</mark><mark>The thing you have to understand…</mark><mark>The problem was that I had decided…</mark></blockquote>
+          <blockquote><mark>---</mark><mark>Nothing happens for eleven seconds.</mark><mark>Then the phone rings,…</mark><mark>Then there’s a knock,…</mark></blockquote>
+        </div>
+      </article>
+    </div>
+    <p class="note">Counts are stories containing the pattern. Each ratio compares the model’s count with the human count on WritingPrompts.</p>
   </section>
 
-  <section class="col" id="method">
+  <section id="abstract" class="context block">
+    <div>
+      <h2>AI Slop is a contextualized social judgement</h2>
+      <p>A sentence can sound natural in a single story. Read it again and again across different plots and characters, and the repetition starts to stand out.</p>
+      <p>We use human responses to the same prompts as a reference for how often a pattern would ordinarily occur. SlopDetector measures this frequency gap across responses. A single match cannot establish who wrote a passage.</p>
+    </div>
+    <div class="reader">
+      <div class="switch" role="group" aria-label="Reading context">
+        <button aria-pressed="false">One story</button><button aria-pressed="true">Across stories</button>
+      </div>
+      <div class="passages">
+        <blockquote><mark>When he finished, she was quiet for a long time.</mark> “Is he here now?” she asked.</blockquote>
+        <blockquote><mark>When she finished, he was silent for a long time.</mark> “It’s incomplete,” he said.</blockquote>
+        <blockquote><mark>When I finished, she was quiet for a long time.</mark> “I wondered,” she said finally.</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="block">
     <h2>How SlopDetector works</h2>
-    <p>SlopDetector compares the answers of language models with human answers to the same prompts. A
-      <em>Slop pattern</em> is a pattern that some model uses far more often than humans: the lower 95% confidence
-      bound of its model/human frequency ratio is at least 10, it survives a Benjamini–Hochberg correction, and it
-      appears in enough responses. Patterns are found at three levels.</p>
-    <div class="levels">
-      <div class="level lexical"><div class="tag">Lexical</div>
-        <p>Words, phrases, gapped phrases and punctuation. <span class="ex">delve into</span>, the em dash.</p></div>
-      <div class="level sentence"><div class="tag">Sentence</div>
-        <p>Sentence constructions: clusters of sentence embeddings, merged across models by an LLM.
-          <span class="ex">For a moment, neither of us spoke.</span></p></div>
-      <div class="level paragraph"><div class="tag">Paragraph</div>
-        <p>Layout: headings, lists, dividers and prose blocks, and their sequences.
-          <span class="ex">divider → short paragraph → two longer paragraphs</span></p></div>
-    </div>
-    <figure>
-      <img src="assets/figures/overview.svg" alt="How SlopDetector works: the same prompts are answered by models and humans; responses are split into lexical, sentence and paragraph units; patterns that models overuse relative to humans are kept; each source becomes a vector of pattern frequencies; and the vectors are compared with the human one.">
-      <figcaption><b>From answers to distances.</b> Every source becomes a vector: the share of its responses that
-        contain each pattern, with every question weighted equally. Sources are compared with the mean absolute
-        difference of their vectors (AMW) and with MMD.</figcaption>
-    </figure>
-  </section>
-
-  <section class="col" id="findings">
-    <h2>Results</h2>
-    <div class="finding">
-      <div class="kicker">Introduction</div>
-      <h3>Every model has thousands of Slop patterns</h3>
-      <p>Even at a strict threshold, where a model uses a pattern at least 100 times as often as humans do, five frontier models average 13,947.8 lexical patterns, 390.8 sentence constructions and 58.0 paragraph patterns across the ten domains.</p>
-      <figure><img src="assets/figures/threshold.svg" alt="Number of Slop patterns with a model/human frequency ratio of at least x for five models across ten domains. At x = 100 the models average 13,947.8 lexical, 390.8 sentence and 58.0 paragraph patterns."></figure>
-    </div>
-    <div class="finding">
-      <div class="kicker">Model–human distances</div>
-      <h3>Slop patterns carry a family signature</h3>
-      <p>Trees built from the pattern distances of 62 models and Human group models by family. With all levels combined, the six Gemma 4 models form their own group, as do Qwen 3 4B, 8B, 14B and 32B; in the lexical tree, Gemma 4, Qwen 3.5 and Qwen 2.5 models each form a separate group. Human's nearest group changes with the level; with all levels combined it sits with older open models (Llama, OLMo 2, Qwen 2.5).</p>
-      <figure><img src="assets/figures/trees.svg" alt="Radial neighbor-joining tree of 62 models and Human from Overall distances. Gemma 4 and Qwen 3 models form their own groups; Human groups with Llama, OLMo 2 and Qwen 2.5 models."></figure>
-    </div>
-    <div class="finding">
-      <div class="kicker">Model–human distances</div>
-      <h3>The model closest to human writing depends on the level</h3>
-      <p>Among 20 selected models, Kimi K3 is closest to Human in word choice, Grok 4.6 in sentence constructions and OLMo 2 32B Instruct in paragraph layout. Grok 4.6 ranks 4, 1 and 2 and has the smallest Overall score of all 62 models. Frontier models are not the most human-like: GPT-5.6 Sol, GPT-6 Astra, Claude Opus 5 and Claude Opus 5.5 rank 6, 7, 8 and 12 of 20 in Overall.</p>
-      <figure><img src="assets/figures/ranks.svg" alt="Ranks of 20 models by distance to Human at the lexical, sentence and paragraph levels. Kimi K3 is closest at the lexical level, Grok 4.6 at the sentence level, OLMo 2 32B Instruct at the paragraph level."></figure>
-    </div>
-    <div class="finding">
-      <div class="kicker">Comparing models with each other</div>
-      <h3>Some models write alike across families</h3>
-      <p>Using a model instead of Human as the reference shows which models share habits. Among 73 models in Creative Writing, Claude Opus 5's three closest models are Kimi K3, GLM 5.3 and GLM-5.3 Flash, all from other families; the closest Claude model is Claude Opus 4.7, in fourth place. Within families, GPT-6 Astra and GPT-5.6 Sol are close to each other and to GPT-5.3 Codex, and GPT-5.3 Codex is the closest GPT model to all five Claude references.</p>
-      <figure><img src="assets/figures/similarity.svg" alt="Ranks of 20 candidate models by Overall distance to seven reference models in Creative Writing. Claude Opus 5's closest models are Kimi K3, GLM 5.3 and GLM-5.3 Flash; GPT-6 Astra's closest are GPT-5.6 Sol and GPT-5.3 Codex."></figure>
-    </div>
-    <div class="finding">
-      <div class="kicker">Patterns across domains</div>
-      <h3>Each domain has its own patterns, for models more than for people</h3>
-      <p>We compare each source with itself across the ten domains. Averaged over 68 models and all three levels, Student Essay, Creative Writing and Peer Review differ most from the other domains; for Human, Peer Review does. In every domain, Human's cross-domain distance is a small fraction of the models'.</p>
-      <figure><img src="assets/figures/domains.svg" alt="Mean cross-domain distance of each domain, averaged over 68 models and for Human."></figure>
-    </div>
-    <div class="finding">
-      <div class="kicker">Patterns across domains</div>
-      <h3>Humans adapt to the domain; models keep their habits</h3>
-      <p>Averaged over 68 models, models' mean cross-domain distances are 9.8, 13.9 and 9.5 times Human's at the lexical, sentence and paragraph levels, and every model is above Human at every level. A model brings the same phrases, constructions and layouts from one task to the next.</p>
-      <figure><img src="assets/figures/spread.svg" alt="Mean cross-domain distance of models relative to Human, averaged over 68 models: 9.8 times at the lexical level, 13.9 times at the sentence level and 9.5 times at the paragraph level."></figure>
-    </div>
-    <div class="finding">
-      <div class="kicker">Deslopping</div>
-      <h3>Style instructions help most with layout</h3>
-      <p>We added three sets of style instructions (the OpenAI Deslopping Prompt, ODP, and adaptations of Humanizer and StopSlop) to GPT-5.6 Sol and Claude Opus 5 in Creative Writing. Both distance measures to Human fall in all six model–instruction pairs at the paragraph level, in five at the sentence level, but in only two at the lexical level.</p>
-      <figure><img src="assets/figures/deslop_distance.svg" alt="AMW distance to Human before and after three style instructions for two models. Paragraph distances fall in all six pairs, sentence distances in five, lexical in two."></figure>
-    </div>
-    <div class="finding">
-      <div class="kicker">Deslopping</div>
-      <h3>…and trade layout habits for word habits</h3>
-      <p>Because SlopDetector rediscovers patterns after the change, it sees new habits as well as the ones that disappear. All six pairs end with fewer paragraph patterns (up to 93.8% fewer) and more lexical patterns (up to 155.7% more).</p>
-      <figure><img src="assets/figures/deslop_patterns.svg" alt="Slop patterns dropped and added after style instructions for GPT-5.6 Sol and Claude Opus 5. Paragraph pattern counts fall in all six pairs, lexical counts rise in all six."></figure>
-    </div>
-    <div class="finding">
-      <div class="kicker">Model configurations</div>
-      <h3>Thinking makes final answers less human-like</h3>
-      <p>In Creative Writing, all seven thinking configurations of Qwen 3.5 and Gemma 4 are farther from Human than their non-thinking versions at all three levels; Qwen 3.5 2B's sentence distance rises by 93.8%.</p>
-      <figure><img src="assets/figures/evolution_thinking.svg" alt="AMW distance to Human for seven models without and with thinking in Creative Writing; all seven move farther from Human at all three levels."></figure>
-    </div>
-    <div class="finding">
-      <div class="kicker">Model configurations</div>
-      <h3>Agent harnesses bring answers closer to human writing</h3>
-      <p>Across ten domains, running a model inside an agent harness (Claude Code, Codex CLI, ZCode) reduces its sentence and paragraph distances to Human by 11.1–52.1%. GPT-6.1 Sol in Codex CLI is 52.1% closer in paragraph patterns.</p>
-      <figure><img src="assets/figures/evolution_harness.svg" alt="AMW distance to Human for three models called directly and inside an agent harness across ten domains."></figure>
-    </div>
-    <div class="finding">
-      <div class="kicker">Model configurations</div>
-      <h3>Post-training moves models away from human writing</h3>
-      <p>Across ten domains, all nine post-trained models are farther from Human than their base models at all three levels, most of all in paragraph layout: OLMo 3 7B Instruct's paragraph distance is 11.66 times its base model's.</p>
-      <figure><img src="assets/figures/evolution_posttraining.svg" alt="AMW distance to Human for base models and nine post-trained versions across ten domains."></figure>
+    <p>We compare how often models and humans repeat words, sentence constructions and paragraph structures. The same five steps apply at each level.</p>
+    <ol class="process">
+      <li><h3>Same prompts</h3><p>Group the responses from each model and the human reference by prompt. A prompt can have several answers.</p></li>
+      <li><h3>Three levels</h3><p>Split each answer into words and punctuation, sentences and paragraph units such as headings, lists and prose.</p></li>
+      <li><h3>Pattern extraction</h3><p>Within each domain, identify patterns each model uses disproportionately often relative to humans. Pool them across models at each level.</p></li>
+      <li><h3>Pattern vectors</h3><p>Record whether each response contains each pattern. Average within each prompt, then give each prompt equal weight.</p></li>
+      <li><h3>Distance to human</h3><p>Compare model and human vectors. AMW measures the mean absolute difference in pattern frequencies. MMD also captures which patterns occur together.</p></li>
+    </ol>
+    <details>
+      <summary>How does a pattern qualify?</summary>
+      <p>The lower 95% confidence bound on the model-to-human frequency ratio must reach 10 and the adjusted p-value must be at most 0.05. Lexical, sentence and paragraph patterns must occur in at least 100, 50 and 50 distinct model responses, respectively.</p>
+      <p>During selection, we count occurrences for lexical and paragraph patterns and responses with a match for sentence patterns. For distance calculations, each pattern counts at most once per response.</p>
+    </details>
+    <div class="scope">
+      <h3>Experiments</h3>
+      <p>We evaluated 68 models on 100,000 prompt–human-response pairs, with 10,000 pairs in each of ten domains. The human responses come from public datasets and Reddit and predate November 30, 2022.</p>
+      <p>The corpus contains about 7.21 billion tokens. We compare 62 models with humans across ten domains, 73 models with one another in Creative Writing, and 68 models across domains.</p>
     </div>
   </section>
 
-  <section class="col" id="slopbench">
-    <h2>SlopBench</h2>
-    <p>Collecting 100,000 responses per model is costly. SlopBench, a companion benchmark to the paper, ranks a
-      model from a small, fixed set of questions. It rests on the paper's reduced-budget evaluation (Appendix H):
-      rankings from 5% of the data (500 responses per domain) agree with the full-data rankings of 20 models with a
-      Spearman correlation of 0.917, 0.928 and 0.935 at the three levels.</p>
-    <figure>
-      <img src="assets/figures/slopbench.svg" alt="Spearman correlation between rankings from 1 to 50 percent of the data and the full-data rankings for 20 models. At 5 percent it is 0.917 (lexical), 0.928 (sentence) and 0.935 (paragraph).">
-      <figcaption><b>Rank agreement across data budgets.</b> Spearman ρ between reduced-budget and full-data
-        AMW rankings of 20 models (paper, Appendix H, Table 215).</figcaption>
-    </figure>
-    <p>The released benchmark uses only questions and human answers from open datasets: 500 response slots in each
-      of six domains. Answer the questions, then rank your model against the human answers in the paper's fixed
-      pattern spaces with <code>slopdetector score</code>.</p>
+  <section id="findings" class="block">
+    <h2>Slop patterns in 7 billion tokens</h2>
+    <p><strong>Slop patterns show clear model-family structure.</strong> In the lexical tree, Gemma 4, Qwen 3.5 and Qwen 2.5 each form a separate group. Among 51 models in 14 families, the mean tree distance within families is smaller than the distance across families at every linguistic level.</p>
+    <div id="families" class="chart"></div>
+    <noscript><p>In the Overall tree, the means are 0.112 within families and 0.530 across families.</p></noscript>
+
+    <p><strong>Even so, a model’s closest matches can come from other families.</strong> In Creative Writing, five of the six Claude models rank a model from another family first. For Claude Opus 5, Kimi K3 ranks first and GLM 5.3 second. The closest Claude model, Opus 4.7, ranks fourth. Overlapping training data, similar post-training objectives or model distillation could explain such matches.</p>
+    <div id="similarity" class="chart"></div>
+
+    <p><strong>In our sample, lower Slop tends to accompany stronger writing and naturalness scores but weaker vision scores.</strong> Slop ranks correlate positively with both EQ-Bench writing tasks and PersonalityBench Natural Sounding. They correlate negatively with MMMU-Pro and LMArena Vision.</p>
+    <div id="benchmarks" class="chart"></div>
+
+    <p><strong>Model patterns vary much more across domains than human patterns.</strong> For each source, we compared its own pattern vectors across all 45 pairs of domains. All 68 models varied more than humans at every level. On average, the cross-domain distances were 9.8 times the human value for lexical patterns, 13.9 times for sentence patterns and 9.5 times for paragraph patterns.</p>
+    <div id="domains" class="chart"></div>
   </section>
 
-  <section class="col" id="slopbank">
-    <h2>SlopBank</h2>
-    <p>SlopBank, a companion tool to the paper, is the dataset of Slop patterns found in the paper, organized by
-      domain, with each pattern's frequency in model and human responses. Given a document, it highlights the patterns of the matching domain
-      bank.</p>
-    <figure>
-      <img src="assets/figures/slopbank.svg" alt="SlopBank highlights overused patterns in a GPT-6 Astra peer review matched against the Peer Review bank.">
-      <figcaption><b>SlopBank on a peer review.</b> A GPT-6 Astra review matched against the Peer Review bank:
-        lexical and sentence matches with model and human frequencies.</figcaption>
-    </figure>
+  <section id="evolution" class="block">
+    <h2>Slop patterns change with model evolution</h2>
+    <div class="pairs">
+      <div>
+        <p><strong>Thinking configurations have larger model–human distances.</strong> In Creative Writing, all seven thinking configurations produced final answers farther from the human reference at all three levels. For Qwen 3.5 2B, sentence distance rose by 93.8% and lexical distance by 13.0%. We hypothesize that sentence constructions used to organize intermediate reasoning carry over into final answers.</p>
+        <div class="chart"></div>
+      </div>
+      <div>
+        <p><strong>Agent harnesses generally reduce model–human distances.</strong> On 500 examples per domain across ten domains, all three harnesses reduced sentence and paragraph distances by 11.1% to 52.1%. Lexical distance fell for two models and rose by 0.22% for GLM-5.3.</p>
+        <div class="chart"></div>
+      </div>
+      <div>
+        <p><strong>Post-training increases model–human distances.</strong> All nine post-trained variants had larger distances than their base models at all three levels. For OLMo 3 7B Instruct, paragraph distance was 11.66 times the base model’s.</p>
+        <div class="chart"></div>
+      </div>
+    </div>
   </section>
 
-  <section class="col" id="cite">
+  <section id="deslopping" class="block">
+    <h2>Effectiveness of deslopping</h2>
+    <p><strong>Deslopping can introduce new Slop patterns.</strong> We tested three sets of style instructions on GPT-5.6 Sol and Claude Opus 5 in Creative Writing. All six combinations reduced the number of paragraph Slop patterns and increased the number of lexical Slop patterns.</p>
+    <p>For GPT-5.6 Sol with StopSlop, 1,780 lexical patterns no longer met the selection criteria, but 6,958 newly qualified. The total rose from 3,326 to 8,504. Paragraph patterns fell from 32 to 2.</p>
+    <div id="counts" class="chart"></div>
+    <p>Both AMW and MMD fell in six paragraph comparisons, five sentence comparisons and two lexical comparisons. For Claude Opus 5 with StopSlop, lexical AMW and MMD fell by 13.6% and 10.4%, even as the number of lexical Slop patterns rose by 9.2%.</p>
+    <div id="distances" class="chart"></div>
+    <p>With StopSlop, the share of GPT-5.6 Sol stories containing an em dash fell from 92.75% to 0.02%. The share containing <em>gripped</em> rose from 14.93% to 65.00%. Like the sentence we started with, the word can sound natural in any one story.</p>
+    <p><a href="blog.html">Read the four case studies →</a></p>
+  </section>
+
+  <section id="cite" class="block">
     <h2>Citation</h2>
-<pre><code>@article{slopdetector2026,
+    <pre><code>@article{slopdetector2026,
   title  = {SlopDetector: Catching AI Slop in 7,000,000,000 Tokens},
   author = {Anonymous},
   year   = {2026}
 }</code></pre>
   </section>
 </main>
-
-<footer>SlopDetector · anonymous submission · figures are animated SVG and follow your light or dark setting</footer>
+<footer><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
