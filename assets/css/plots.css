@@ -32,12 +32,30 @@
 .legend .open-dot::before { background: white !important; border: 2px solid var(--gray); box-sizing: border-box }
 
 /* Family trees, with a separate full-size viewer */
-.tree { display: grid; grid-template-columns: minmax(0,1fr) 254px; align-items: center; gap: 4%; margin-top: 30px }
-.enlarge { position: relative; cursor: zoom-in; width: 100% }
-.enlarge img { display: block; width: 100%; height: auto; aspect-ratio: 1.57; object-fit: contain }
-.enlarge img:not([src]) { visibility: hidden }
-.enlarge span { position: absolute; right: 0; bottom: 0; background: #fff; color: var(--gray); font-size: 13px }
-.enlarge:hover span { color: var(--rose) }
+.tree { display: grid; grid-template-columns: minmax(0, 1fr) 264px; align-items: center; gap: 3.5%; margin-top: 26px }
+.tree > * { min-width: 0 }
+.tree-map { position: relative; cursor: zoom-in }
+.tree-map img { width: 100%; display: block }
+.tree-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.branches { fill: none; stroke: #3e4c59; stroke-width: .79; stroke-linecap: round; stroke-linejoin: round; pointer-events: none }
+.tree-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 7px }
+.tree-actions button { font-size: 13px; padding: 8px; color: var(--gray) }
+.tree-actions button:hover { color: var(--rose) }
+.tree-actions .enlarge { margin-left: auto; cursor: zoom-in }
+.model-picker { padding: 0 10px 15px; margin-bottom: 17px; border-bottom: 1px solid var(--line) }
+.model-picker label { font-weight: 600; font-size: 14px }
+.model-picker select { width: 100%; margin: 8px 0; font-size: 13px; text-overflow: ellipsis; cursor: pointer }
+.model-readout { display: flex; font-size: 12px; min-height: 39px; color: var(--gray); gap: 18px }
+.model-readout b { display: block; font-size: 13px; font-weight: 610; color: var(--ink) }
+.distances h3, .distances .legend { padding-inline: 10px }
+.leaf { outline: 0 }
+.leader, .halo, .label-hit { cursor: pointer }
+.leader { stroke: transparent; stroke-width: 1.9; fill: none; pointer-events: stroke }
+.halo, .label-hit { fill: transparent }
+.leaf:is(.picked, .inspecting, :focus-visible) .label-hit { fill: #c120510f; stroke: var(--rose); stroke-width: .45 }
+.leaf:is(.picked, .inspecting, :focus-visible) .leader { stroke-width: .85; stroke: var(--rose) }
+.leaf:is(.picked, .inspecting, :focus-visible) .halo { stroke: var(--rose); fill: white; stroke-width: 1.5 }
+.tree-layer:has(.inspecting) .leaf.picked:not(.inspecting) { opacity: .35 }
 dialog { padding: 0; height: min(92dvh, 1050px); width: min(96vw, 1600px); max-width: 100%; border: 0; border-radius: 10px; color: var(--ink) }
 dialog::backdrop { background: #13191bc2 }
 body:has(dialog[open]) { overflow: hidden }
@@ -46,7 +64,8 @@ body:has(dialog[open]) { overflow: hidden }
 .tools button { font-size: 20px }
 .tools button:disabled { opacity: .36; cursor: default }
 .pan { height: calc(100% - 62px); overflow: auto; overscroll-behavior: contain; display: flex }
-.pan img { height: auto; margin: auto; flex: none }
+.graphic { position: relative; flex: none; align-self: flex-start; margin: auto }
+.pan img { width: 100%; height: auto; display: block }
 
 /* Similarity comparisons */
 select { border: 1px solid #cfd1ce; border-radius: 6px; padding: 9px; margin-left: 6px; background: #fff }
@@ -110,7 +129,8 @@ th:first-child { text-align: left }
 @media (max-width: 960px) {
   .tree { grid-template-columns: 1fr; gap: 22px }
   .distances { max-width: 480px; width: 100%; margin: auto }
-  .enlarge span { display: block; text-align: right; position: static }
+  .model-readout { min-height: 0 }
+  .model-picker { padding-inline: 8px }
   .scores { column-gap: 4% }
   .scores > div { grid-template-columns: 116px 1fr 35px; font-size: 13px }
 }
@@ -234,3 +254,33 @@ dialog.small { width: min(94vw, 580px); height: min(90dvh, 580px) }
   .overview { display: none }
   .chart:has(+ .overview) { margin-bottom: 26px }
 }
+
+/* Point and model inspection */
+[data-tip] { cursor: pointer }
+.chart-tip {
+  position: fixed; z-index: 10; padding: 12px 15px; color: #fff; background: #202c2e;
+  border-radius: 9px; box-shadow: 0 4px 17px #10192326; pointer-events: none;
+  min-width: min(190px, 90vw); width: max-content; max-width: min(310px, 94vw);
+  font: 440 13px/1.45 var(--sans); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.chart-tip > b { font-size: 14px; font-weight: 610; line-height: 1.35; display: block }
+.chart-tip > div { display: flex; align-items: baseline; justify-content: space-between; gap: 17px; margin-top: 4px }
+.chart-tip > div:first-of-type { margin-top: 8px }
+.chart-tip span { color: #d7e0df }
+.chart-tip strong { font-weight: 610; text-align: right }
+.chart-tip small { font-size: 12px; margin-top: 7px; display: block; color: #c0cdcc }
+.chart .inspecting:not(g,circle), .chart .matched:not(g), .chart :is(.scores,.mean-list,.count-group) [data-tip]:focus-visible { background-color: #f3f4ef }
+.chart .inspecting.mean-row { box-shadow: inset 3px 0 var(--rose) }
+@media (prefers-reduced-motion: reduce) {
+  .redraw, .player-controls { display: none }
+}
+@media print {
+  .tree-actions, .chart-tip, .tree-layer, .player-controls { display: none }
+}
+.chart .scores > div, .count-row, .pair-row { border-radius: 4px }
+.pair-row.matched .measure i { box-shadow: 0 0 0 3px #c1cbc666 }
+.swarm-row i:not(.diamond)::before { content: ""; position: absolute; inset: -3px; border-radius: 50% }
+.chart .swarm-row i.inspecting { z-index: 1; box-shadow: 0 0 0 3px #c1cbc690; background-color: var(--accent) }
+.chart .points circle.inspecting { fill: var(--accent); stroke: white; stroke-width: 2; r: 7px }
+.phase .matched rect { stroke-width: 3.5 }
+.phase .matched:not(g) { background-color: #f6f6f1 }

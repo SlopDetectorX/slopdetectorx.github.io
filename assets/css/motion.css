@@ -32,3 +32,30 @@
   .seen .endpoint { animation: move-point .78s var(--ease) var(--delay, 0s) backwards }
   .seen .finish { animation: arrive .4s var(--ease) .44s backwards }
 }
+
+@keyframes place-tile {
+  0% { opacity: 0; transform: translateY(6px) scale(.68) }
+  78% { transform: translateY(-.25px) scale(1.04) }
+  100% { opacity: 1; transform: none }
+}
+@keyframes write-line {
+  from { transform: scaleX(0); opacity: 0 }
+  to { transform: none; opacity: 1 }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .building > use { animation: arrive .52s ease-out var(--t) backwards }
+  .building .tile, .building .ink { transform-box: fill-box; transform-origin: center; animation: place-tile .56s var(--ease) var(--t) backwards }
+  .building .ink { transform-origin: left; animation-name: write-line }
+  .paused .building > * { animation-play-state: paused }
+  .filmstrip button { transition: opacity .3s, border-color .3s }
+  .process li { transition: border-color .3s }
+}
+@keyframes tree-stroke {
+  0% { stroke-dasharray: 1; stroke-dashoffset: 1; stroke: var(--rose); opacity: .1 }
+  55% { stroke: var(--rose); opacity: 1 }
+  100% { stroke-dasharray: 1; stroke-dashoffset: 0; stroke: #3e4c59 }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .tracing .branches path { animation: tree-stroke 1s var(--ease) var(--delay) backwards }
+  .leaf > * { transition: fill .16s, stroke .16s }
+}

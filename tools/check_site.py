@@ -49,6 +49,123 @@ def check_viewer(page, link):
     assert not page.locator("dialog").is_visible()
 
 
+def check_tip(page, locator, *expected):
+    locator.evaluate("el => el.scrollIntoView({behavior:'instant',block:'center'})")
+    if page.viewport_size["width"] < 760:
+        locator.tap()
+    else:
+        locator.hover()
+    tip = page.locator(".chart-tip")
+    tip.wait_for(state="visible")
+    content = tip.inner_text()
+    assert all(piece in content for piece in expected), content
+    assert tip.evaluate("""el => {
+       const r = el.getBoundingClientRect();
+       return r.x >= 0 && r.y >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
+    }""")
+    page.keyboard.press("Escape")
+    assert tip.is_hidden()
+
+
+def check_methods(page):
+    assert page.locator(".process li p:visible").count() == 5
+    assert page.locator(".walkthrough img:visible").count() == 5
+    page.locator(".walkthrough img").evaluate_all(
+        "images => Promise.all(images.map(im => im.decode()))"
+    )
+    if page.locator(".player").is_visible():
+        for i, button in enumerate(page.locator(".process h3 button").all()):
+            button.click()
+            assert page.locator(".player h3").inner_text() == button.inner_text()
+            assert page.locator(".canvas svg use").count() > 15
+            assert (
+                page.locator(".filmstrip button").nth(i).get_attribute("aria-pressed")
+                == "true"
+            )
+            check_viewer(page, page.locator(".canvas"))
+    else:
+        for link in page.locator(".process a").all():
+            check_viewer(page, link)
+
+
+def check_tree(page):
+    for i, button in enumerate(page.locator("#families .switch button").all()):
+        button.click()
+        page.locator("#families img").evaluate("img => img.decode()")
+        assert page.locator(".mean-row:visible").count() == 4
+        assert page.locator("#families .leaf[data-tip]").count() == 63
+        assert page.locator("#families .branches path").count() == 183
+        assert page.locator("#model-id option").count() == 63
+        page.locator("#model-id").select_option("9")
+        assert page.locator("#families .picked").get_attribute("data-id") == "9"
+        assert "≈" in page.locator(".model-readout").inner_text()
+        if page.viewport_size["width"] >= 760:
+            check_tip(
+                page,
+                page.locator('#families .leaf[data-id="9"] .label-hit'),
+                "Claude Opus 5",
+                "AMW",
+                "MMD",
+                "≈",
+            )
+    page.locator(".enlarge").click()
+    page.wait_for_function(
+        "document.querySelector('dialog img').style.visibility !== 'hidden'"
+    )
+    assert page.locator("dialog .leaf").count() == 63
+    check_tip(
+        page,
+        page.locator('dialog .leaf[data-id="61"] .label-hit'),
+        "Claude Opus 5.5",
+        "Mean normalized ranks",
+    )
+    page.get_by_role("button", name="Close").click()
+
+
+def check_motion(page):
+    page.emulate_media(reduced_motion="no-preference")
+
+    def center(selector):
+        page.locator(selector).first.evaluate(
+            "el => el.scrollIntoView({behavior:'instant',block:'center'})"
+        )
+
+    if page.viewport_size["width"] >= 861:
+        center(".player")
+        page.locator(".restart").click()
+        page.wait_for_function(
+            "document.querySelector('.player progress').value > 0.05"
+        )
+        page.locator(".run").click()
+        value = page.locator("progress").evaluate("p => p.value")
+        page.wait_for_timeout(150)
+        assert page.locator("progress").evaluate("p => p.value") == value
+        page.locator(".run").click()
+        page.wait_for_function(
+            "v=>document.querySelector('progress').value > v", arg=value
+        )
+        page.locator(".filmstrip button").nth(3).click()
+        assert page.locator(".canvas .tile").count() == 24
+        assert page.locator(".canvas svg").evaluate(
+            "svg=>svg.getAnimations({subtree:true}).length>=24"
+        )
+    else:
+        center(".process li")
+        page.locator(".mini").first.tap()
+        assert page.locator(".process li").first.evaluate(
+            "el=>el.getAnimations({subtree:true}).length>0"
+        )
+    center("#families")
+    for _ in range(2):
+        page.locator(".redraw").click()
+        assert page.locator(".branches").evaluate(
+            "el=>el.getAnimations({subtree:true}).length>100"
+        )
+    page.emulate_media(reduced_motion="reduce")
+    page.wait_for_function("!document.querySelector('.building')")
+    assert page.locator(".replay:visible").count() == 0
+
+
 def check_components(page, base):
     page.goto(base)
     check_layout(page)
@@ -64,22 +181,14 @@ def check_components(page, base):
         page.locator(".reader button").nth(i).click()
         assert page.locator(".passages blockquote:visible").count() == count
         assert page.locator(".judgement:visible").count() == 1
-    assert page.locator(".process li p:visible").count() == 5
-    assert page.locator(".process img:visible").count() == 5
-    page.locator(".process img").evaluate_all(
-        "images => Promise.all(images.map(im => im.decode()))"
-    )
-    for link in page.locator(".process a").all():
-        check_viewer(page, link)
+    check_methods(page)
 
     assert page.locator(".chart:visible").count() == 9
     assert page.locator(".chart + .overview").count() == 9
     for link in page.locator(".chart + .overview").all():
         check_viewer(page, link)
-    for button in page.locator("#families .switch button").all():
-        button.click()
-        page.locator("#families img").evaluate("img => img.decode()")
-        assert page.locator(".mean-row:visible").count() == 4
+    check_tree(page)
+    check_tip(page, page.locator(".scores div").first, "Kimi K3", "0.79", "1 of 72")
     assert page.locator("#similarity option").count() == 12
     for i in range(12):
         page.locator("#similarity select").select_option(index=i)
@@ -89,7 +198,21 @@ def check_components(page, base):
     ):
         button.click()
         assert page.locator("#benchmarks circle").count() == count
-    assert page.locator(".swarm-row i:not(.diamond)").count() == 204
+    check_tip(
+        page,
+        page.locator("#benchmarks circle").first,
+        "Vision",
+        "Slop rank",
+        "Benchmark rank",
+    )
+    assert page.locator(".swarm-row i:not(.diamond)[data-tip]").count() == 204
+    check_tip(page, page.locator(".swarm-row i").first, "≈ 2.48×")
+    check_tip(
+        page, page.locator(".per-domain .pair-row").first, "Student Essay", "Model mean"
+    )
+    check_tip(
+        page, page.locator(".pairs .pair-row").first, "Qwen 3.5 2B", "Change", "≈"
+    )
     for chart, size in zip(
         page.locator("#domains, .pairs .chart").all(), [10, 7, 3, 9], strict=True
     ):
@@ -113,6 +236,17 @@ def check_components(page, base):
             method.click()
             assert page.locator("#distances tbody td:visible").count() == 8
             assert page.locator("#distances svg rect").count() == 4
+    check_tip(
+        page,
+        page.locator("#counts .count-row").first,
+        "GPT-5.6 Sol",
+        "ODP",
+        "Newly selected",
+    )
+    check_tip(
+        page, page.locator("#distances svg rect").first, "GPT-5.6 Sol", "AMW", "MMD"
+    )
+    check_motion(page)
     page.locator('nav a[href="blog.html"]').click()
     page.wait_for_url("**/blog.html")
     check_layout(page)
@@ -132,7 +266,9 @@ def main():
             browser = engine.launch()
             for width in (1360, 390):
                 page = browser.new_page(
-                    viewport={"width": width, "height": 850}, reduced_motion="reduce"
+                    viewport={"width": width, "height": 850},
+                    reduced_motion="reduce",
+                    has_touch=width < 760,
                 )
                 page.set_default_timeout(8000)
                 errors = []
@@ -140,14 +276,19 @@ def main():
                 check_components(page, args.url)
                 if width == 1360:
                     page.goto(args.url)
-                    for tablet_width in (511, 768, 940, 1024):
+                    for tablet_width in (511, 570, 571, 768, 860, 861, 940, 1024):
                         page.set_viewport_size({"width": tablet_width, "height": 850})
                         check_layout(page)
-                        assert page.locator(".process li").evaluate_all(
-                            """steps => steps.every(step =>
-                            step.querySelector("p").getBoundingClientRect().left >=
-                            step.querySelector("img").getBoundingClientRect().right)"""
+                        page.wait_for_function(
+                            "document.querySelector('.player').hidden === (innerWidth <= 860)"
                         )
+                        assert page.locator(".walkthrough img:visible").count() == 5
+                        if 570 < tablet_width <= 860:
+                            assert page.locator(".process li").evaluate_all(
+                                """steps => steps.every(step =>
+                                step.querySelector("p").getBoundingClientRect().left >=
+                                step.querySelector("img").getBoundingClientRect().right)"""
+                            )
                 assert not errors, errors
                 page.close()
                 print(f"{engine.name} at {width}px passed")

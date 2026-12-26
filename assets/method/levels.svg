@@ -38,33 +38,29 @@
 <path id="font_90_14" d="M.09814453 .7294922H.19677735V.08300781H.5517578V0H.09814453V.7294922Z" />
 <path id="font_90_7" d="M.34179688 .6323242 .20800781 .26953126H.47607423L.34179688 .6323242M.2861328 .7294922H.39794923L.67578127 0H.5732422L.50683596 .1875H.17822266L.111816409 0H.0078125L.2861328 .7294922Z" />
 <path id="font_90_27" d="M.45410157 .2800293C.45410157 .34521485 .44067384 .3957316 .41381837 .4315796 .3869629 .46742759 .34928385 .48535157 .30078126 .48535157 .25260417 .48535157 .21508789 .46742759 .18823242 .4315796 .16137696 .3957316 .14794922 .34521485 .14794922 .2800293 .14794922 .21516927 .16137696 .16481526 .18823242 .12896729 .21508789 .0931193 .25260417 .07519531 .30078126 .07519531 .34928385 .07519531 .3869629 .0931193 .41381837 .12896729 .44067384 .16481526 .45410157 .21516927 .45410157 .2800293M.5439453 .067871097C.5439453-.025227866 .5232747-.09448242 .4819336-.13989258 .44059245-.18530274 .37727867-.20800781 .2919922-.20800781 .26041667-.20800781 .23063152-.20568848 .20263672-.2010498 .17464192-.19641114 .14746094-.18929036 .12109375-.1796875V-.091796878C.14746094-.10611979 .17350261-.11669922 .19921875-.123535159 .22493489-.1303711 .2511393-.13378906 .27783204-.13378906 .3367513-.13378906 .38085938-.1184082 .41015626-.087646488 .43945313-.056884767 .45410157-.010416667 .45410157 .051757814V.09667969C.43554688 .06429037 .41178385 .040079755 .3828125 .024047852 .35384117 .00801595 .3191732 0 .2788086 0 .2117513 0 .15771485 .02557373 .11669922 .07672119 .075683597 .12787883 .05517578 .1956482 .05517578 .2800293 .05517578 .36473594 .075683597 .43266297 .11669922 .48381043 .15771485 .5349681 .2117513 .5605469 .2788086 .5605469 .3191732 .5605469 .35384117 .55253097 .3828125 .536499 .41178385 .5204671 .43554688 .4962565 .45410157 .4638672V.546875H.5439453V.067871097Z" />
-</defs><style id="play">
-@media screen and (prefers-reduced-motion: no-preference) {
-  #play:target ~ .part { animation: appear .46s ease-out backwards }
-  @keyframes appear { from { opacity: .16 } to { opacity: 1 } }
-}</style><g clip-path="url(#clip_11)">
+</defs><g clip-path="url(#clip_11)">
 <path transform="matrix(1,0,0,-1,0,440.64)" d="M224.64 145.44H313.92C322.56 145.44 326.88 141.12 326.88 132.48V39.6C326.88 30.96 322.56 26.64 313.92 26.64H224.64C216 26.64 211.68 30.96 211.68 39.6V132.48C211.68 141.12 216 145.44 224.64 145.44Z" fill="#f8fafb" />
 <path transform="matrix(1,0,0,-1,0,440.64)" stroke-width="1.65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#cbd2d9" d="M224.64 145.44H313.92C322.56 145.44 326.88 141.12 326.88 132.48V39.6C326.88 30.96 322.56 26.64 313.92 26.64H224.64C216 26.64 211.68 30.96 211.68 39.6V132.48C211.68 141.12 216 145.44 224.64 145.44Z" />
 </g>
-<g clip-path="url(#clip_74)" class="part" style="animation-delay:210ms">
+<g clip-path="url(#clip_74)">
 <path transform="matrix(1,0,0,-1,0,440.64)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#3e4c59" d="M223.2 90.72H240.48" />
 </g>
-<g clip-path="url(#clip_75)" class="part" style="animation-delay:236ms">
+<g clip-path="url(#clip_75)">
 <path transform="matrix(1,0,0,-1,0,440.64)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#3e4c59" d="M223.2 85.464H244.08" />
 </g>
-<g clip-path="url(#clip_76)" class="part" style="animation-delay:262ms">
+<g clip-path="url(#clip_76)">
 <path transform="matrix(1,0,0,-1,0,440.64)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#3e4c59" d="M223.2 80.208H237.6" />
 </g>
-<g clip-path="url(#clip_77)" class="part" style="animation-delay:288ms">
+<g clip-path="url(#clip_77)">
 <path transform="matrix(1,0,0,-1,0,440.64)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#3e4c59" d="M223.2 61.92H244.08" />
 </g>
-<g clip-path="url(#clip_78)" class="part" style="animation-delay:314ms">
+<g clip-path="url(#clip_78)">
 <path transform="matrix(1,0,0,-1,0,440.64)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#3e4c59" d="M223.2 56.88H239.04" />
 </g>
-<g clip-path="url(#clip_79)" class="part" style="animation-delay:340ms">
+<g clip-path="url(#clip_79)">
 <path transform="matrix(1,0,0,-1,0,440.64)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#3e4c59" d="M223.2 49.68H244.08" />
 </g>
-<g clip-path="url(#clip_80)" class="part" style="animation-delay:366ms">
+<g clip-path="url(#clip_80)">
 <path transform="matrix(1,0,0,-1,0,440.64)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#3e4c59" d="M223.2 44.64H239.04" />
 </g>
 <use data-text="A" xlink:href="#font_90_7" transform="matrix(14,0,0,-14,222.48,330.06)" fill="#3e4c59" />

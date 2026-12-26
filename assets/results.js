@@ -28,16 +28,16 @@
   const scales = [[2.42, 4.88, "×10⁻⁴"], [.57, 1.10, "×10⁻³"],
                   [.37, 1.07, "×10⁻²"], [1.12, 5.30, "×10⁻¹"]];
   const trees = [...levels, "Overall"];
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   // The vector overviews preserve simultaneous comparisons and the original labels.
   const viewer = document.createElement("dialog");
   viewer.setAttribute("aria-labelledby", "viewer-title");
   viewer.innerHTML = `<div class="tools"><b id="viewer-title"></b>
     <button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button>
     <button aria-label="Close" autofocus>×</button></div>
-    <div class="pan" tabindex="0" aria-label="Scrollable graphic"><img alt=""></div>`;
+    <div class="pan" tabindex="0" aria-label="Scrollable graphic"><div class="graphic"><img alt=""></div></div>`;
   document.body.append(viewer);
   const [minus, plus, close] = viewer.querySelectorAll("button");
+  const graphic = viewer.querySelector(".graphic");
   const enlarged = viewer.querySelector("img");
   const pan = viewer.querySelector(".pan");
   let zoom, fit;
@@ -45,7 +45,7 @@
     const cx = (pan.scrollLeft + pan.clientWidth / 2) / pan.scrollWidth;
     const cy = (pan.scrollTop + pan.clientHeight / 2) / pan.scrollHeight;
     zoom = Math.min(6, Math.max(fit, scale));
-    enlarged.style.width = percent(zoom);
+    graphic.style.width = percent(zoom);
     minus.disabled = zoom === fit;
     plus.disabled = zoom === 6;
     pan.scrollLeft = cx * pan.scrollWidth - pan.clientWidth / 2;
@@ -65,7 +65,12 @@
   window.addEventListener("resize", () => {
     if (viewer.open && enlarged.naturalWidth) fitGraphic();
   });
-  function openGraphic(src, title, alt, width = 0) {
+  viewer.addEventListener("close", () => {
+    chartDetails.hide();
+    graphic.querySelector("svg")?.remove();
+  });
+  function openGraphic(src, title, alt, width = 0, tree = null) {
+    chartDetails.hide();
     if (!viewer.showModal) {
       window.location.href = src;
       return;
@@ -75,6 +80,7 @@
     enlarged.style.visibility = "hidden";
     viewer.classList.toggle("small", src.includes("/method/"));
     viewer.showModal();
+    if (tree !== null) graphic.insertAdjacentHTML("beforeend",drawTree(tree, true));
     enlarged.onload = () => {
       fitGraphic(width);
       enlarged.style.visibility = "";
@@ -85,61 +91,136 @@
     };
     enlarged.src = src;
   }
-  for (const link of document.querySelectorAll(".overview, .process a")) {
+  for (const link of document.querySelectorAll(".overview, .process a, .canvas")) {
     link.onclick = e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       const step = link.closest("li");
-      const title = step ? step.querySelector("h3").textContent : link.textContent;
+      const title = step ? step.querySelector("h3").textContent : link.dataset.title || link.textContent;
       openGraphic(link.href, title, step ? link.querySelector("img").alt : link.dataset.description);
     };
   }
 
-  let treeObserver;
-  let currentTree;
-  function showStaticTree() {
-    treeObserver?.disconnect();
-    id("families").querySelector("img").src = currentTree;
+  const {detail, hide} = chartDetails;
+  const treeLabels = plots.trees.names;
+  let modelId = 0;
+  let treeIndex = 0;
+  const family = id("families");
+
+  // Keep the paper's exact label outlines and positions. The transparent SVG
+  // targets include both the text and the leaf, even in the enlarged viewer.
+  function drawTree(i, magnified = false) {
+    const {width, height, leaves, branches} = plots.trees.panels[i];
+    const [cx, cy] = branches[0].slice(1).split(" ").map(Number);
+    const strokes = magnified ? "" : branches.map(d => {
+      const [x,y] = d.slice(1).split(/[ HV]/).map(Number);
+      const ms = Math.round(10 * Math.hypot(cx-x,cy-y));
+      return `<path pathLength="1" style="--delay:${ms}ms" d="${d}"/>`;
+    }).join("");
+    const leftFirst = [...leaves].sort((a,b) => (a[5] > 150) - (b[5] > 150) || b[6]-a[6]);
+    const marks = leftFirst.map(([index, x, y, u, v, end, baseline], k) => {
+      const label = index ? treeLabels[index] : "Human";
+      const start = end < 150 ? 0 : end;
+      const size = end < 150 ? end : width - end;
+      const tip = detail(label, reading(i,index), index ? trees[i] + " · " + (i === 3 ? "Mean normalized ranks" : "Distance to Human") : "Human reference", k);
+      return `<g class="leaf ${index && index === modelId ? "picked" : ""}" data-id="${index}" ${tip}>
+        <path class="leader" d="M${x} ${y} L${u} ${v} ${end} ${baseline}"/>
+        <circle class="halo" cx="${x}" cy="${y}" r="3.6"/>
+        <rect class="label-hit" x="${start}" y="${baseline-4.24}" width="${size}" height="8.48" rx="1.6"/>
+      </g>`;
+    }).join("");
+    return `<svg class="tree-layer" viewBox="0 0 ${width} ${height}" role="group" data-series
+       aria-label="${trees[i]} tree. Use the arrow keys to move between models.">
+       <g transform="translate(0 ${height}) scale(1 -1)"><g class="branches">${strokes}</g>${marks}</g></svg>`;
   }
-  window.addEventListener("beforeprint", showStaticTree);
-  reducedMotion.addEventListener("change", event => {
-    if (event.matches) showStaticTree();
-  });
-  panel(id("families"), "Model family trees", trees, (display, i) => {
+
+  function reading(i, index) {
+    if (!index) return [];
+    const [a,b] = appendix.estimates[i][index-1];
+    const suffix = [" ×10⁻⁴"," ×10⁻³"," ×10⁻²",""][i];
+    return [[i===3 ? "AMW rank" : "AMW", "≈ " + a.toFixed(3) + suffix],
+            [i===3 ? "MMD rank" : "MMD", "≈ " + b.toFixed(3)]];
+  }
+  function chooseModel(value) {
+    modelId = Number(value);
+    const picker = family.querySelector(".model-readout");
+    family.querySelector("select").value = modelId;
+    family.querySelectorAll(".leaf").forEach(leaf => {
+      leaf.classList.toggle("picked", modelId !== 0 && Number(leaf.dataset.id) === modelId);
+    });
+    picker.innerHTML = modelId ? reading(treeIndex,modelId).map(([label,val]) =>
+      `<span>${label}<b>${val}</b></span>`).join("") :
+      "<span>Hover or tap a model in the tree to see its values.</span>";
+  }
+  let treeObserver;
+  function traceTree() {
+    const map = family.querySelector(".tree-map");
+    map.classList.remove("tracing");
+    void map.offsetWidth;
+    map.classList.add("tracing");
+  }
+  panel(family, "Model family trees", trees, (display, i) => {
+    hide();
+    treeIndex = i;
     const source = `assets/trees/${trees[i].toLowerCase()}.svg`;
     display.innerHTML = `<div class="tree">
-      <button class="enlarge" aria-label="Enlarge ${trees[i]} tree">
-        <img alt="${trees[i]} neighbor-joining tree of 62 models and Human, colored by family">
-        <span>Enlarge ↗</span>
-      </button>
+      <div>
+        <div class="tree-map"><img src="${source}#live" alt="${trees[i]} neighbor-joining tree of 62 models and Human, colored by family">
+          ${drawTree(i)}</div>
+        <div class="tree-actions"><button class="replay redraw">Replay tree</button>
+          <button class="enlarge" aria-label="Enlarge ${trees[i]} tree">Enlarge ↗</button></div>
+      </div>
       <div class="distances">
+        <div class="model-picker">
+          <label for="model-id">${i===3 ? "Mean normalized rank" : "Distance"} to Human</label>
+          <select id="model-id"><option value="0">Find a model…</option>
+            ${Object.entries(treeLabels).sort((a,b) => a[1].localeCompare(b[1], "en", {numeric:true})).map(([key,label]) =>
+              `<option value="${key}">${label}</option>`).join("")}
+          </select>
+          <div class="model-readout" aria-live="polite"></div>
+        </div>
         <h3>Mean tree distance</h3>
         <div class="legend"><span class="within">Within family</span><span class="higher">Outside family</span></div>
-        <div class="mean-list">${scales.map(([within,outside,units],j) => {
+        <div class="mean-list" data-series>${scales.map(([within,outside,units],j) => {
           const limit = [6, 1.2, 1.2, 6][j];
-          return `<div class="mean-row ${i === j ? 'current' : ''}">
+          const info = detail(trees[j] + " · Mean tree distance",
+            [["Within family", within.toFixed(2) + " " + units], ["Outside family", outside.toFixed(2) + " " + units]],
+            "51 models across 14 families", j);
+          return `<div class="mean-row ${i === j ? 'current' : ''}" ${info}>
             <h4>${trees[j]} <small>${units}</small></h4>
             <div class="within">${bar(within/limit)}<b>${within.toFixed(2)}</b></div>
             <div class="higher">${bar(outside/limit)}<b>${outside.toFixed(2)}</b></div>
           </div>`;
         }).join("")}</div>
       </div></div>
-      <p class="note">The tree includes 62 models and Human. Color identifies the model family. Each mean gives equal weight to 51 models in 14 families. Overall averages pairwise distance percentile ranks across the three levels.</p>`;
-    const image = display.querySelector("img");
-    currentTree = source;
+      <p class="note">The trees include 62 models and Human. Colors indicate model families. Values marked ≈ are read from the model–human plots in Appendix D. Overall averages normalized ranks across the three levels. Family means give equal weight to 51 models in 14 families.</p>`;
+    const map = display.querySelector(".tree-map");
+    const image = map.querySelector("img");
+    const select = display.querySelector("select");
+    select.onchange = () => chooseModel(select.value);
+    chooseModel(modelId);
     treeObserver?.disconnect();
-    if (!reducedMotion.matches && "IntersectionObserver" in window) {
+    function start() {
+      if (!map.isConnected) return;
       treeObserver = new IntersectionObserver(entries => {
-        if (entries[0].isIntersecting) {
-          image.src = source + "#trace";
+        if (entries[0].intersectionRatio >= .26 && map.isConnected) {
+          traceTree();
           treeObserver.disconnect();
         }
-      }, {rootMargin: "0px 0px 48px 0px"});
-      treeObserver.observe(image);
-    } else {
-      image.src = source;
+      }, {threshold: .26});
+      treeObserver.observe(map);
     }
-    display.querySelector("button").onclick = () => openGraphic(source, trees[i] + " tree", image.alt, 1150);
+    image.decode().then(start, () => {});
+    display.querySelector(".redraw").onclick = traceTree;
+    const enlarge = () => openGraphic(source, trees[i] + " tree", image.alt, 1150, i);
+    display.querySelector(".enlarge").onclick = enlarge;
+    map.onclick = e => {
+      if (!e.target.closest(".leaf")) enlarge();
+    };
+  });
+  document.addEventListener("click", event => {
+    const leaf = event.target.closest(".leaf");
+    if (leaf) chooseModel(leaf.dataset.id);
   });
 
   // Retain the original outlines, even when two displayed scores round to a tie.
@@ -151,8 +232,8 @@
     <label>Compare with <select>${gpt.concat(claude).map(name => `<option>${name}</option>`).join("")}</select></label>
     </div><div class="legend"><span class="within">Same family</span><span class="other">Other families</span>
     <span class="higher">Closer than any family member shown</span></div>
-    <div class="scores" aria-live="polite"></div>
-    <p class="note">Overall similarity equals 1 minus Overall distance. Red marks use the unrounded scores. This view compares 18 models with the reference. The rankings above include all 72 other models.</p>`;
+    <div class="scores" data-series aria-live="polite"></div>
+    <p class="note">Overall similarity equals 1 minus Overall distance. Red marks use the unrounded scores. This view compares 18 models with the reference. Hover or tap a model for its rank among all 72 other models.</p>`;
   const reference = similarity.querySelector("select");
   function compare() {
     const i = reference.selectedIndex;
@@ -160,10 +241,12 @@
     const {scores, outlined} = plots.similarities;
     const rows = scores[i].map((score, index) => {
       const better = outlined.some(([r, c]) => r === i && c === index);
-      return {name: names[index], score, type: better ? "higher" : index < 6 ? "within" : "other"};
-    }).filter(row => row.score !== null).sort((a,b) => b.score - a.score);
-    similarity.querySelector(".scores").innerHTML = rows.map(({name,score,type}, k) =>
-      `<div class="${type}" style="${delay(k)}"><span>${name}</span>${bar(score)}<b>${score.toFixed(2)}</b></div>`
+      return {name: names[index], score, rank: appendix.ranks[i][index], type: better ? "higher" : index < 6 ? "within" : "other"};
+    }).filter(row => row.score !== null).sort((a,b) => a.rank - b.rank);
+    similarity.querySelector(".scores").innerHTML = rows.map(({name,score,rank,type}, k) =>
+      `<div class="${type}" style="${delay(k)}" ${detail(name, [
+          ["Overall similarity", score.toFixed(2)], ["Rank", rank + " of 72"]
+        ],"Compared with " + reference.value,k)}><span>${name}</span>${bar(score)}<b>${score.toFixed(2)}</b></div>`
     ).join("");
   }
   reference.selectedIndex = 7;
@@ -188,14 +271,14 @@
     const center = (n + 1) / 2;
     const fit = v => y(center + (v - center) * rho);
     const ticks = n === 16 ? [1,5,10,n] : [1,5,n];
-    benchmarks.querySelector(".points").innerHTML = `<svg viewBox="0 0 422 290" role="img"
+    benchmarks.querySelector(".points").innerHTML = `<svg viewBox="0 0 422 290" role="group" data-series
       aria-label="${tasks[i][0]}, ${n} models, rank correlation ${rho}" class="${rho > 0 ? 'higher' : 'lower'}">
       ${ticks.map(tick => `<path d="M58 ${y(tick)} H398 M${x(tick)} 22 V232" stroke="#e5e6e1"/>
         <text x="${x(tick)}" y="253">${tick}</text><text x="39" y="${y(tick)+5}">${tick}</text>`).join("")}
       <text x="228" y="280">Slop rank</text><text transform="translate(14 127) rotate(-90)">Benchmark rank</text>
       <path class="draw" pathLength="1" style="--delay:.23s" d="M58 ${fit(1)} L398 ${fit(n)}" stroke="var(--accent)" stroke-width="2.4"/>
-      ${ranks.map((r,j) => `<circle class="appear" style="${delay(j)}" cx="${x(j+1)}" cy="${y(r)}" r="5.6">
-        <title>Slop rank ${j+1}, benchmark rank ${r}</title></circle>`).join("")}
+      ${ranks.map((r,j) => `<circle class="appear" style="${delay(j)}" cx="${x(j+1)}" cy="${y(r)}" r="5.6"
+        ${detail(tasks[i][0],[["Slop rank",j+1],["Benchmark rank",r]],tasks[i][1] + " · " + n + " models",j)}/>`).join("")}
     </svg>`;
   });
 
@@ -207,6 +290,26 @@
   // Compare all three levels with aligned rows, or give one level the full width.
   // Keep each panel's own printed axes. Only the domain means have numeric labels.
   function comparison(element, name, labels, before, after, pairs, ticks, means, initial = 0) {
+    // Read the paired values on their own axes. Only the model means by
+    // domain were printed as numbers. All coordinate estimates carry an ≈.
+    const value = (j, p) => {
+      const [x0, v0] = ticks[j][0], [x1, v1] = ticks[j].at(-1);
+      return v0 + (p - x0) * (v1 - v0) / (x1 - x0);
+    };
+    function comparisonTip(i, j, a, b) {
+      const units = means && j === 2 ? "×10⁻²" : "×10⁻³";
+      const start = value(j,a), end = value(j,b);
+      const rows = [
+        [before, "≈ " + start.toFixed(3)],
+        [after, means ? means[j][i].toFixed(3) : "≈ " + end.toFixed(3)]
+      ];
+      if (!means) {
+        const delta = (end / start - 1) * 100;
+        rows.push(["Change", "≈ " + (delta > 0 ? "+" : "−") + Math.abs(delta).toFixed(Math.abs(delta)<1 ? 2 : 1) + "%"]);
+      }
+      const label = labels[i].replace(" <small>"," · ").replace("</small>","");
+      return detail(label, rows, levels[j] + " · AMW " + units,i);
+    }
     const multiple = [...levels, "All levels"];
     const defaultLevel = window.matchMedia("(min-width: 961px)").matches ? 3 : initial;
     panel(element, name, multiple, (display, selected) => {
@@ -217,12 +320,11 @@
         </div><div class="panels ${selected === 3 ? 'combined' : ''} ${means ? 'domain-panels' : ''}">
         ${indices.map(j => `<div class="pair-column">
           <div class="axis-title">${selected === 3 ? levels[j] + " · " : ""}AMW (×10⁻${means && j === 2 ? '²' : '³'})</div>
-          <div class="pair-plot ${means ? 'by-domain' : ''}">
+          <div class="pair-plot ${means ? 'by-domain' : ''}" data-series>
             <div class="scale">${tickGrid(ticks[j])}</div>
-            ${pairs[j].map(([a,b],i) => `<div class="pair-row">
+            ${pairs[j].map(([a,b],i) => `<div class="pair-row" data-match="row-${i}" ${comparisonTip(i,j,a,b)}>
               <span>${labels[i]}</span>
-              <div role="img" aria-label="${levels[j]}, ${labels[i].replace(/<[^>]+>/g, "")}, ${after} ${b > a ? 'above' : 'below'} ${before}"
-                class="measure ${b > a ? 'higher' : 'lower'}" style="--a:${percent(a)};--b:${percent(b)};${delay(i)}">
+              <div class="measure ${b > a ? 'higher' : 'lower'}" style="--a:${percent(a)};--b:${percent(b)};${delay(i)}">
                 <span class="segment"></span><i></i><i class="endpoint"></i>
               </div>${means ? `<b>${means[j][i].toFixed(3)}</b>` : ""}
             </div>`).join("")}
@@ -243,9 +345,11 @@
       <div class="scale">${tickGrid([1,3,10,30].map(v => [log(v),v+"×"]))}</div>
       ${plots.domains.swarm.map((row,i) => `<div class="swarm-row ${levels[i].toLowerCase()}">
         <span>${levels[i]}<b>${ratios[i]}×</b></span>
-        <div role="img" aria-label="68 models above the human baseline, mean ${ratios[i]} times">
-          ${row.map(([x,y],j) => `<i class="appear" style="left:${percent(x)};top:${percent(.5+y)};--delay:${j*6}ms"></i>`).join("")}
-          <i class="diamond appear" style="left:${percent(log(ratios[i]))};--delay:.48s"></i>
+        <div role="group" data-series aria-label="68 models above the human baseline, mean ${ratios[i]} times">
+          ${row.map(([x,y],j) => `<i class="appear"
+            ${detail(levels[i] + " · Single model", [["Relative to Human","≈ " + (30**x).toFixed(2) + "×"]], "Mean AMW over 45 domain pairs", j)}
+            style="left:${percent(x)};top:${percent(.5+y)};--delay:${j*6}ms"></i>`).join("")}
+          <i class="diamond appear" ${detail(levels[i] + " · Model mean", [["Relative to Human",ratios[i] + "×"]], "Average across 68 models", 1)} style="left:${percent(log(ratios[i]))};--delay:.48s"></i>
         </div></div>`).join("")}
     </div>
     <p class="note">Each dot shows one model’s mean AMW across the 45 domain pairs divided by the human mean. Diamonds mark the averages across models. The scale is logarithmic.</p>
@@ -305,11 +409,17 @@
     const max = Math.max(...rows.flatMap(row => row.slice(2)));
     display.innerHTML = `<div class="legend">
       <span class="lower">No longer selected</span><span class="higher">Newly selected</span></div>
-      ${models.map((model, m) => `<div class="count-group">
-        <h4>${model}</h4><span>Before → After</span>
+      ${models.map((model, m) => `<div class="count-group" data-series>
+        <h4><span ${detail(model,methods.map((method,k) => [
+          method, rows[3*m+k].slice(0,2).map(format).join(" → ")
+        ]),levels[i] + " patterns · Before → After")}>${model}</span></h4><span>Before → After</span>
         ${methods.map((method,k) => {
           const [before,after,added,removed] = rows[3*m + k];
-          return `<div class="count-row" style="${delay(3*m+k)}">
+          return `<div class="count-row" style="${delay(3*m+k)}"
+            ${detail(model + " · " + method,[
+              ["Before",format(before)],["After",format(after)],["No longer selected",format(removed)],
+              ["Newly selected",format(added)]
+            ],levels[i] + " patterns", k+1)}>
             <span>${method}</span>
             <span class="lower">−${format(removed)}</span>
             <div class="diverge">
@@ -339,27 +449,33 @@
       <div class="points"></div>
       <div><div class="switch" role="group" aria-label="Style instructions">
         ${methods.map(name => `<button>${name}</button>`).join("")}
-      </div><div class="values"></div></div></div>
+      </div><div class="values" data-series></div></div></div>
       <p class="note">The open marker shows the original model. The filled marker shows the same model with style instructions. Moving left means lower AMW. Moving down means lower MMD.</p>`;
     choose(display.querySelectorAll("button"), instruction, k => {
       instruction = k;
       const coordinates = models.map((_, m) => [0, k + 1].map(r =>
         distances[4*m+r].slice(2*i, 2*i+2)));
-      display.querySelector(".points").innerHTML = `<svg viewBox="0 0 410 302" role="img"
+      const resultTip = m => detail(models[m] + " · " + methods[k],
+        [["AMW ×10⁻³", coordinates[m].map(p => p[0].toFixed(3)).join(" → ")],
+         ["MMD", coordinates[m].map(p => p[1].toFixed(4)).join(" → ")]],
+        levels[i] + " · Original → " + methods[k],m);
+      display.querySelector(".points").innerHTML = `<svg viewBox="0 0 410 302" role="group" data-series
         aria-label="${levels[i]} AMW and MMD before and after ${methods[k]}">
         ${xs.map(v => `<path d="M${x(v)} 13 V251" stroke="#e1e4df"/>
           <text x="${x(v)}" y="270">${v}</text>`).join("")}
         ${ys.map(v => `<path d="M64 ${y(v)} H396" stroke="#e1e4df"/>
           <text x="40" y="${y(v)+5}">${v.toFixed(2)}</text>`).join("")}
         <text x="230" y="297">AMW ×10⁻³</text><text transform="translate(12 134) rotate(-90)">MMD</text>
-        ${coordinates.map(([[a,b],[c,d]],m) => `<g class="${m ? 'within' : 'higher'}" stroke="var(--accent)" stroke-width="2.4">
+        ${coordinates.map(([[a,b],[c,d]],m) => `<g class="${m ? 'within' : 'higher'}" stroke="var(--accent)" stroke-width="2.4"
+              data-match="phase-${m}" ${resultTip(m)}>
+          <path stroke="transparent" stroke-width="16" stroke-linecap="round" d="M${x(a)} ${y(b)} L${x(c)} ${y(d)}"/>
           <path class="draw" pathLength="1" d="M${x(a)} ${y(b)} L${x(c)} ${y(d)}"/>
           <rect width="12" height="12" x="-6" y="-6" fill="white" transform="translate(${x(a)} ${y(b)}) rotate(${m*45})"/>
           <rect class="finish" width="9" height="9" x="-4.5" y="-4.5" fill="var(--accent)" transform="translate(${x(c)} ${y(d)}) rotate(${m*45})"/>
         </g>`).join("")}
       </svg>`;
-      display.querySelector(".values").innerHTML = models.map((name,m) => `<table>
-        <caption class="${m ? 'within' : 'higher'}">${name}</caption>
+      display.querySelector(".values").innerHTML = models.map((name,m) => `<table data-match="phase-${m}">
+        <caption class="${m ? 'within' : 'higher'}"><span ${resultTip(m)} data-match="phase-${m}">${name}</span></caption>
         <thead><tr><th>Instructions</th><th>AMW ×10⁻³</th><th>MMD</th></tr></thead>
         <tbody>${coordinates[m].map(([amw,mmd],r) => `<tr>
           <th scope="row">${r ? methods[k] : "Original"}</th>

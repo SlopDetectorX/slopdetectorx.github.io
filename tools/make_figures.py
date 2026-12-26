@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import math
 import re
 import xml.etree.ElementTree as ET
 from copy import deepcopy
@@ -54,37 +53,130 @@ def method(svg):
     ]
     glyphs = [g for g in svg.findall("{*}use") if xy(g)[1] >= 295]
     assigned = 0
+    scenes = []
     for i, (name, start, end, layers) in enumerate(steps):
         width = end - start + 4
         view = f"{start - 2:.2f} 293.2 {width:.2f} 122.8"
         step = ET.Element(f"{{{NS}}}svg", {"viewBox": view})
-        ET.SubElement(step, f"{{{NS}}}style", {"id": "play"}).text = """
-@media screen and (prefers-reduced-motion: no-preference) {
-  #play:target ~ .part { animation: appear .46s ease-out backwards }
-  @keyframes appear { from { opacity: .16 } to { opacity: 1 } }
-}"""
         step.append(deepcopy(group(svg, 10 + i)))
-        for n, layer in enumerate(layers):
-            part = deepcopy(group(svg, layer))
-            part.set("class", "part")
-            part.set("style", f"animation-delay:{i * 210 + n * 26}ms")
-            step.append(part)
+        for layer in layers:
+            step.append(deepcopy(group(svg, layer)))
         for glyph in glyphs:
             if start <= xy(glyph)[0] <= end:
                 step.append(deepcopy(glyph))
                 assigned += 1
         copy_defs(svg, step)
         ET.ElementTree(step).write(folder / f"{name}.svg", encoding="utf-8")
+
+        # The large animated drawing uses the same vectors without the small
+        # frame. Keep each glyph with the object it labels as the scene builds.
+        step.remove(step[1])
+        for n, part in enumerate(step.findall("{*}g")):
+            if name == "prompts":
+                t = [
+                    0,
+                    680,
+                    805,
+                    930,
+                    740,
+                    865,
+                    990,
+                    225,
+                    325,
+                    420,
+                    420,
+                    1190,
+                    1310,
+                    1430,
+                    1250,
+                    1370,
+                    1490,
+                ][n]
+            elif name == "levels":
+                t = [650, 770, 890, 1290, 1410, 1530, 1650][n]
+            elif name == "extraction":
+                t = [250, 375, 500, 625, 750, 875, 1450, 920, 1070, 1220][n]
+            elif name == "vectors":
+                t = 80 + n * 65 + (200 if n >= 18 else 0)
+            else:
+                t = 790
+            stroke = (
+                name == "levels"
+                or name == "distance"
+                or (name == "prompts" and n >= 7)
+                or (name == "extraction" and n >= 7)
+            )
+            part.set("class", "ink" if stroke else "tile")
+            part.set("style", f"--t:{t}ms")
+        for glyph in step.findall("{*}use"):
+            x, y = xy(glyph)
+            if name == "prompts":
+                t = (95 if 100 < x < 120 else 0) if y < 330 else 1080
+            elif name == "levels":
+                t = 50 if y < 340 else 620 if y < 370 else 1260
+            elif name == "extraction":
+                t = 1830 if y > 390 else 1570 if x > 432 else 0
+            elif name == "vectors":
+                t = 1850 if y > 390 else 1350 if y > 370 else 0
+            else:
+                t = 1300 if y > 370 else int(6 * (x - 750))
+            glyph.set("style", f"--t:{t}ms")
+        step.set("aria-hidden", "true")
+        # On narrow screens the five drawings share one document. Keep
+        # glyph and clip-path IDs local to their step even in that layout.
+        markup = ET.tostring(step, encoding="unicode")
+        scenes.append(re.sub(r'(id="|href="#|url\(#)', rf"\g<1>{name}-", markup))
     assert assigned == len(glyphs) == 170
+    return scenes
+
+
+def tree_panel(panel, names):
+    # The dotted leaders run from the marker to the edge of its label. Match
+    # on side and baseline instead of assuming the same order in all four trees.
+    left, bottom = xy(panel[0])
+    _, _, width, height, _ = numbers(panel[0])
+    labels = {}
+    for glyph in panel.findall("{*}use"):
+        if glyph.get("transform").startswith("matrix(6.8,"):
+            x, y = xy(glyph)
+            key = (x - left > 150, round(bottom - y, 2))
+            labels.setdefault(key, []).append(glyph.get("data-text"))
+    leaves = []
+    assert len(labels) == len(panel[1]) == 63
+    for guide in panel[1]:
+        coords = numbers(guide)
+        if "V" in guide.get("d"):
+            coords.insert(2, coords[0])
+        assert len(coords) == 6
+        side = coords[-2] > 150
+        key = min(
+            (k for k in labels if k[0] == side), key=lambda k: abs(k[1] - coords[-1])
+        )
+        assert abs((coords[-1] - key[1]) - 1.8) < 0.2
+        code, label = "".join(labels.pop(key)).split(maxsplit=1)
+        idx = 0 if code == "H" else int(code)
+        assert label == (names.setdefault(idx, label) if idx else "Human")
+        leaves.append([idx, *[round(v, 3) for v in coords]])
+    assert not labels and sorted(l[0] for l in leaves) == list(range(63))
+    paths = panel.findall('.//{*}path[@stroke="#3e4c59"]')
+    assert len(paths) == 183
+    return {
+        "width": width,
+        "height": height,
+        "leaves": leaves,
+        "branches": [p.get("d") for p in paths],
+    }
 
 
 def trees(svg):
     (ASSETS / "trees").mkdir(exist_ok=True)
-    # Preserve branch geometry and every glyph. Each panel has its own coordinate system.
+    names = {}
+    panels = []
     for name, index in zip(
         ["lexical", "sentence", "paragraph", "overall"], [5, 77, 149, 221]
     ):
         panel = group(svg, index)
+        panels.append(tree_panel(panel, names))
         x, bottom = xy(panel[0])
         _, _, width, height, _ = numbers(panel[0])
         view = f"{x} {bottom - height} {width} {height}"
@@ -96,25 +188,16 @@ def trees(svg):
                 "height": str(round(1320 * height / width)),
             },
         )
-        # Stagger the branch strokes by their starting radius. Only the dark
-        # branches are animated. The guides, labels and scale stay stationary.
-        branches = panel.findall('.//{*}path[@stroke="#3e4c59"]')
-        center = numbers(branches[0])[:2]
-        for path in branches:
-            radius = math.dist(numbers(path)[:2], center)
-            path.set("pathLength", "1")
-            path.set("style", f"animation-delay:{round(5 * radius)}ms")
-        ET.SubElement(tree, f"{{{NS}}}style", {"id": "trace"}).text = """
-@media screen and (prefers-reduced-motion: no-preference) {
-  #trace:target ~ g path[pathLength] { animation: trace .6s ease-out backwards }
-  @keyframes trace {
-    from { stroke-dasharray: 1; stroke-dashoffset: 1 }
-    to { stroke-dasharray: 1; stroke-dashoffset: 0 }
-  }
+        # Standalone images retain the whole tree. The site draws its branch
+        # strokes in the foreground, in the same coordinate system as the labels.
+        ET.SubElement(tree, f"{{{NS}}}style", {"id": "live"}).text = """
+@media screen {
+  #live:target ~ g path[stroke="#3e4c59"] { visibility: hidden }
 }"""
         tree.append(deepcopy(panel))
         copy_defs(svg, tree)
         ET.ElementTree(tree).write(ASSETS / "trees" / f"{name}.svg", encoding="utf-8")
+    return {"names": names, "panels": panels}
 
 
 def similarities(svg):
@@ -177,6 +260,9 @@ def domains(svg):
             ]
         )
     assert all(len(row) == 68 for row in swarm)
+    for row, shown in zip(swarm, (9.8, 13.9, 9.5), strict=True):
+        # The geometric axis runs from 1 to 30. Check the arithmetic means.
+        assert round(sum(30**x for x, _ in row) / len(row), 1) == shown
     pairs = []
     for layer, origin in zip((6, 31, 56), (62.244, 152.1, 241.956)):
         rows = []
@@ -241,6 +327,9 @@ def evolution(svg):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
+    parser.add_argument(
+        "--paper", type=Path, help="12/26 PDF for model–human comparisons and ranks"
+    )
     args = parser.parse_args()
     loaders = {
         2: method,
@@ -270,6 +359,23 @@ def main():
             data = load(ET.fromstring(archive.read(name)))
             if data is not None:
                 plots[load.__name__] = data
+    if args.paper:
+        from appendix import appendix
+
+        paper = appendix(
+            args.paper, plots["trees"]["names"], plots["similarities"]["scores"]
+        )
+        (ASSETS / "appendix.js").write_text(
+            "// Generated from the paper appendix. Distances are estimates from plotted points.\n"
+            + "const appendix = "
+            + json.dumps(paper)
+            + ";\n"
+        )
+    (ASSETS / "method.js").write_text(
+        "// Generated inline drawings from the paper's method diagram.\nconst scenes = "
+        + json.dumps(plots.pop("method"))
+        + ";\n"
+    )
     (ASSETS / "plots.js").write_text(
         "// Generated by tools/make_figures.py from the paper SVGs.\nconst plots = "
         + json.dumps(plots)

@@ -7,7 +7,10 @@
   <meta name="description" content="A study of the words, sentence constructions and paragraph structures that 68 language models repeat more often than humans answering the same prompts.">
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/plots.js"></script>
+  <script defer src="assets/appendix.js"></script>
+  <script defer src="assets/method.js"></script>
   <script defer src="assets/figures.js"></script>
+  <script defer src="assets/inspect.js"></script>
   <script defer src="assets/results.js"></script>
 </head>
 <body id="top">
@@ -109,33 +112,45 @@
   <section id="method" class="block">
     <h2>How SlopDetector works</h2>
     <p>We compare how often models and humans repeat words, sentence constructions and paragraph structures. The same five steps apply at each level.</p>
-    <ol class="process">
-      <li>
-        <h3>100K prompts</h3>
-        <a href="assets/method/prompts.svg"><img src="assets/method/prompts.svg" alt="Each prompt has model responses and human reference responses."></a>
-        <p>Group the responses from each model and the human reference by prompt. A prompt can have several answers.</p>
-      </li>
-      <li>
-        <h3>Three levels</h3>
-        <a href="assets/method/levels.svg"><img src="assets/method/levels.svg" alt="Lexical, sentence and paragraph units."></a>
-        <p>Split each answer into words and punctuation, sentences and paragraph units such as headings, lists and prose.</p>
-      </li>
-      <li>
-        <h3>Pattern extraction</h3>
-        <a href="assets/method/extraction.svg"><img src="assets/method/extraction.svg" alt="Repeated patterns from different models form a shared set at each level."></a>
-        <p>Within each domain, identify patterns each model uses disproportionately often relative to humans. Pool them across models at each level.</p>
-      </li>
-      <li>
-        <h3>Pattern vectors</h3>
-        <a href="assets/method/vectors.svg"><img src="assets/method/vectors.svg" alt="The rows show pattern frequencies for each model and the human reference."></a>
-        <p>Record whether each response contains each pattern. Average within each prompt, then give each prompt equal weight.</p>
-      </li>
-      <li>
-        <h3>Distance to human</h3>
-        <a href="assets/method/distance.svg"><img src="assets/method/distance.svg" alt="Distance between the vectors of a model and the human reference at a given level."></a>
-        <p>Compare model and human vectors. AMW measures the mean absolute difference in pattern frequencies. MMD also captures which patterns occur together.</p>
-      </li>
-    </ol>
+    <div class="walkthrough">
+      <ol class="process">
+        <li>
+          <h3>100K prompts</h3>
+          <a href="assets/method/prompts.svg"><img src="assets/method/prompts.svg" alt="Each prompt has model responses and human reference responses."></a>
+          <p>Group the responses from each model and the human reference by prompt. A prompt can have several answers.</p>
+        </li>
+        <li>
+          <h3>Three levels</h3>
+          <a href="assets/method/levels.svg"><img src="assets/method/levels.svg" alt="Lexical, sentence and paragraph units."></a>
+          <p>Split each answer into words and punctuation, sentences and paragraph units such as headings, lists and prose.</p>
+        </li>
+        <li>
+          <h3>Pattern extraction</h3>
+          <a href="assets/method/extraction.svg"><img src="assets/method/extraction.svg" alt="Repeated patterns from different models form a shared set at each level."></a>
+          <p>Within each domain, identify patterns each model uses disproportionately often relative to humans. Pool them across models at each level.</p>
+        </li>
+        <li>
+          <h3>Pattern vectors</h3>
+          <a href="assets/method/vectors.svg"><img src="assets/method/vectors.svg" alt="The rows show pattern frequencies for each model and the human reference."></a>
+          <p>Record whether each response contains each pattern. Average within each prompt, then give each prompt equal weight.</p>
+        </li>
+        <li>
+          <h3>Distance to human</h3>
+          <a href="assets/method/distance.svg"><img src="assets/method/distance.svg" alt="Distance between the vectors of a model and the human reference at a given level."></a>
+          <p>Compare model and human vectors. AMW measures the mean absolute difference in pattern frequencies. MMD also captures which patterns occur together.</p>
+        </li>
+      </ol>
+      <div class="player" hidden>
+        <header><span class="step-index"></span><h3></h3></header>
+        <a class="canvas"></a>
+        <div class="filmstrip" role="group" aria-label="Method diagrams"></div>
+        <div class="player-controls">
+          <button class="run"><span>Play</span></button>
+          <progress max="5" value="0" aria-label="Method animation"></progress>
+          <button class="replay restart" aria-label="Replay all five steps">Replay</button>
+        </div>
+      </div>
+    </div>
     <details>
       <summary>How does a pattern qualify?</summary>
       <p>The lower 95% confidence bound on the model-to-human frequency ratio must reach 10 and the adjusted p-value must be at most 0.05. Lexical, sentence and paragraph patterns must occur in at least 100, 50 and 50 distinct model responses, respectively.</p>
