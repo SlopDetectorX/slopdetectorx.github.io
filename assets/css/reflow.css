@@ -1,0 +1,86 @@
+/* Keep the original accessible description and source for the zoom viewer. */
+.paper-art:has(> .paper-slices) > img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.paper-slices {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 26px 18px;
+  align-items: start;
+}
+.paper-panel {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  fill: transparent;
+  stroke: none;
+  pointer-events: none;
+}
+.paper-slices .paper-panel svg { overflow: hidden }
+.paper-slices .paper-panel image { pointer-events: none }
+.paper-slices .tree-viewport {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: #8795a3 transparent;
+  scrollbar-width: thin;
+}
+.paper-slices .tree-viewport .paper-panel { min-width: 800px }
+.paper-slices .tree-heading {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  margin: 0 2px 6px;
+}
+.paper-slices .tree-heading svg { grid-column: 2; width: 150px; justify-self: center }
+.paper-slices .tree-heading button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 50%;
+  font-size: 21px;
+  line-height: 1;
+}
+.paper-slices .tree-heading button:disabled { color: #a5b1bc; cursor: default }
+.paper-slices .tree-heading button:enabled:hover { border-color: var(--rose); color: var(--rose) }
+.paper-slices .tree-means { max-width: 490px }
+[data-plot="similarity"] .paper-slices { max-width: 970px; margin: auto }
+.paper-slices .similarity-key { grid-column: 1/-1; max-width: 470px }
+[data-plot="similarity"] .paper-slices > div {
+  display: grid;
+  gap: 13px;
+  width: 100%;
+  max-width: 462px;
+  margin: auto;
+}
+[data-plot="benchmarks"] .paper-slices,
+[data-plot="deslopping"] .paper-slices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+[data-plot="benchmarks"] .paper-panel { flex: 1 1 235px; max-width: 308px; margin: 0 }
+[data-plot="domains"] .paper-panel { max-width: 358px }
+[data-plot="deslopping"] .paper-panel { flex: 1 1 354px; max-width: 424px; margin: 0 }
+@media (min-width: 695px) {
+  [data-plot="similarity"] .paper-slices,
+  [data-plot="domains"] .paper-slices {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  [data-plot="domains"] .paper-slices { max-width: 754px; margin-inline: auto }
+}
+@media (min-width: 960px) {
+  [data-plot="families"] .paper-slices { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  [data-plot="families"] .paper-slices > div { grid-column: 1/-1 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper-slices .tree-viewport { scroll-behavior: smooth }
+}
+@media print {
+  .paper-art:has(> .paper-slices) > img { position: static; opacity: 1 }
+  [data-plot] > .paper-slices { display: none }
+}

@@ -69,6 +69,11 @@ def check_viewer(page, link, marks=None):
     assert pane.locator("img").bounding_box()["width"] > width
     if marks:
         check_overlay(pane, marks)
+        page.get_by_role("button", name="Fit to window").click()
+        assert pane.evaluate(
+            "el => el.scrollWidth <= el.clientWidth+1 && el.scrollHeight <= el.clientHeight+1"
+        )
+        page.get_by_role("button", name="Zoom in").click()
     page.get_by_role("button", name="Zoom out").click()
     page.keyboard.press("Escape")
     assert not page.locator("dialog").is_visible()
@@ -264,17 +269,66 @@ def check_home_plots(page):
     for name, (count, *labels) in PLOTS.items():
         panel = page.locator(f'main .paper-art[data-plot="{name}"]')
         image = panel.locator(":scope > img")
-        center(image)
-        image.evaluate("im => im.decode()")
-        assert image.evaluate(
-            "img => new URL(img.currentSrc).pathname.endsWith('/' + img.parentElement.dataset.plot + '.svg')"
-        ), name
-        check_overlay(panel, count)
-        target = panel.locator(f'[data-tip][aria-label*="{labels[0]}"]').first
-        if name == "families":
-            target = target.locator(".label-hit")
+        assert image.get_attribute("src").endswith("/" + name + ".svg")
+        if name.startswith("evolution-"):
+            expect(panel.locator(".ev-cell")).to_have_count(count)
+            expect(panel.locator(".ev-model")).to_have_count(count // 3)
+            assert panel.locator(".ev-column > b").all_text_contents() == [
+                "Model",
+                "Lexical",
+                "Sentence",
+                "Paragraph",
+            ]
+            check_tip(
+                page,
+                panel.locator(".ev-model").first,
+                "Lexical",
+                "Sentence",
+                "Paragraph",
+                "AMW",
+            )
+            target = panel.locator(".ev-cell").first
+        else:
+            center(panel)
+            if page.viewport_size["width"] < 1200:
+                expect(panel.locator(".paper-panel")).to_have_count(
+                    {
+                        "families": 6,
+                        "similarity": 7,
+                        "benchmarks": 5,
+                        "domains": 4,
+                        "deslopping": 3,
+                    }[name]
+                )
+                expect(panel.locator(".paper-panel [data-tip]")).to_have_count(count)
+            else:
+                image.evaluate("im => im.decode()")
+                check_overlay(panel, count)
+            target = panel.locator(f'[data-tip][aria-label*="{labels[0]}"]').first
+            if name == "families":
+                target = target.locator(".label-hit")
         check_tip(page, target, *labels)
         check_viewer(page, panel.locator("..").locator("a.zoom"), count)
+
+
+def check_plot_layout(page):
+    # A short experiment should not leave an empty space above its caption.
+    gaps = page.locator(".evolution figure").evaluate_all("""els => els.map(el =>
+        el.querySelector('figcaption').getBoundingClientRect().top -
+        el.querySelector('.ev-plot').getBoundingClientRect().bottom)""")
+    assert len(gaps) == 3 and all(0 < gap <= 24 for gap in gaps), gaps
+    assert page.locator(".ev-model, .ev-column > b").evaluate_all("""els => els.every(el =>
+        el.clientHeight + 1 >= el.scrollHeight && el.clientWidth + 1 >= el.scrollWidth &&
+        parseFloat(getComputedStyle(el).fontSize) >= 12)"""), page.viewport_size
+    # Check each figure, not just its containing section, for leaked width limits.
+    assert page.locator("#findings figure, #deslopping figure").evaluate_all(
+        "els => els.every(e => Math.abs(e.offsetWidth-e.parentElement.offsetWidth) <= 1)"
+    )
+    desktop = page.viewport_size["width"] >= 1200
+    expect(page.locator(".paper-slices")).to_have_count(0 if desktop else 5)
+    expect(page.locator("main [data-tip]")).to_have_count(
+        sum(r[0] for r in PLOTS.values()) + 19
+    )
 
 
 def check_home_sizes(page):
@@ -292,10 +346,11 @@ def check_home_sizes(page):
         "items => items.map(i => i.getBoundingClientRect().y)"
     )
     assert len(rows) == 3 and max(rows) - min(rows) < 2, rows
-    for w in (320, 570, 760, 761, 860, 1024):
+    for w in (320, 375, 570, 760, 761, 860, 1024, 1199, 1200, 1440, 1920):
         page.set_viewport_size({"width": w, "height": 850})
         check_layout(page)
         check_framework(page)
+        check_plot_layout(page)
     page.set_viewport_size({"width": 1360, "height": 850})
 
 
@@ -313,6 +368,7 @@ def check_home(page):
     assert page.locator(".example.lexical mark").all_text_contents() == ["—"] * 4
     check_framework(page)
     check_home_plots(page)
+    check_plot_layout(page)
     assert page.locator('nav a[href="analysis.html"]').count() == 1
 
 

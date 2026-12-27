@@ -11,7 +11,7 @@
   font-variant-numeric: tabular-nums;
 }
 #families { max-width: 100% }
-#benchmarks { max-width: 958px }
+.analysis #benchmarks { max-width: 958px }
 #counts, #distances { margin-bottom: 32px }
 .toolbar { flex-wrap: wrap; gap: 16px }
 .toolbar h3, .chart h3 { font-size: 18px }
@@ -214,7 +214,7 @@ dialog.small { width: min(94vw, 580px); height: min(90dvh, 580px) }
 .swarm-key.legend .human-line::before { border-left: 2px dashed var(--gray); width: 1px; background: none; height: 15px }
 .by-domain .measure { --accent: var(--ink) }
 .axis-title { text-align: center; font-size: 13px; font-weight: 560; margin-bottom: 10px }
-.pairs .chart, #domains { max-width: 1050px }
+.pairs .chart, .analysis #domains { max-width: 1050px }
 @media (min-width: 961px) {
   .combined {
     --names: 220px;

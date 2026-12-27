@@ -17,7 +17,7 @@ const chartDetails = (() => {
   let pinned;
   function related(el, on) {
     const group = el.dataset.match;
-    if (group) el.closest(".chart, .tree-map")?.querySelectorAll(`[data-match="${group}"]`).forEach(
+    if (group) el.closest(".chart, .tree-map, .ev-panel")?.querySelectorAll(`[data-match="${group}"]`).forEach(
       other => other.classList.toggle("matched", on)
     );
     el.classList.toggle("inspecting", on);

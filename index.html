@@ -8,12 +8,15 @@
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/paper-tips.css">
+  <link rel="stylesheet" href="assets/css/reflow.css">
+  <link rel="stylesheet" href="assets/css/evolution.css">
   <script defer src="assets/plots.js"></script>
   <script defer src="assets/appendix.js"></script>
   <script defer src="assets/paper-data.js"></script>
   <script defer src="assets/inspect.js"></script>
   <script defer src="assets/paper-tips.js"></script>
   <script defer src="assets/viewer.js"></script>
+  <script defer src="assets/reflow.js"></script>
   <script defer src="assets/home.js"></script>
 </head>
 <body id="top" class="home">
@@ -98,7 +101,7 @@
       <img src="assets/paper/method.svg#still" width="882" height="165" alt="Starting with responses to 100,000 prompts, SlopDetector compares patterns at the lexical, sentence and paragraph levels.">
     </picture>
     <ol class="process">
-      <li><h3>Split responses</h3><p>Break each answer into words and punctuation, sentences, and paragraph units.</p></li>
+      <li><h3>Split responses</h3><p>Group responses by prompt. Split each answer into words and punctuation, sentences, and paragraph units.</p></li>
       <li><h3>Extract patterns</h3><p>Find patterns each model overuses relative to humans. Pool them across models within each domain and level.</p></li>
       <li><h3>Build frequency vectors</h3><p>Record whether each response contains each pattern. Average within each prompt, then weight prompts equally.</p></li>
       <li><h3>Compare with humans</h3><p>AMW measures gaps in pattern frequencies. MMD also captures which patterns occur together.</p></li>
@@ -126,7 +129,7 @@
         <img src="assets/comparisons/benchmarks.svg" loading="lazy" width="7488" height="1490" alt="Five rank correlations, from left to right, are 0.571, 0.535, 0.336, −0.417 and −0.394.">
       </div>
       <a class="zoom" href="assets/comparisons/benchmarks.svg" data-title="Benchmark comparisons" aria-label="Enlarge Benchmark comparisons"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
-      <figcaption>Slop ranks correlate positively with both writing benchmarks and naturalness, and negatively with both vision benchmarks.</figcaption>
+      <figcaption>In our sample, lower Slop tends to accompany stronger writing and naturalness scores but weaker vision scores.</figcaption>
     </figure>
     <figure id="domains">
       <div class="paper-art" data-plot="domains">
@@ -149,7 +152,7 @@
       </figure>
       <figure id="evolution-b">
         <div class="paper-art" data-plot="evolution-b">
-          <img src="assets/paper/evolution-b.svg" loading="lazy" width="2844" height="920" alt="Agent harnesses comparisons of lexical, sentence and paragraph AMW.">
+          <img src="assets/paper/evolution-b.svg" loading="lazy" width="2844" height="920" alt="Lexical, sentence and paragraph AMW for direct responses and three agent harnesses.">
         </div>
         <a class="zoom" href="assets/paper/evolution-b.svg" data-title="Agent harnesses" aria-label="Enlarge Agent harnesses"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
         <figcaption>All three agent harnesses reduced sentence and paragraph distances by 11.1% to 52.1%.</figcaption>

@@ -58,10 +58,6 @@
   font: 22px/1 var(--sans); cursor: zoom-in;
 }
 .home .zoom:hover { color: var(--rose); border-color: currentColor }
-.evolution { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px, 2.3vw, 40px) }
-.home .evolution figure { grid-row: span 2; grid-template-rows: subgrid; margin: 0; column-gap: 10px }
-.home .evolution .paper-art { align-self: start }
-.home .evolution figcaption { font-size: clamp(17px, 1.3vw, 20px) }
 .further { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 46px }
 .further a { font-weight: 530; text-decoration: none }
 .home details { margin-top: 40px; border-bottom: 0 }
@@ -70,11 +66,8 @@
 @media (max-width: 1040px) {
   .home .process { grid-template-columns: 1fr 1fr }
   .home nav { column-gap: 16px }
-  .home .evolution figure { gap: 12px 6px }
 }
 @media (max-width: 860px) {
-  .evolution { grid-template-columns: 1fr; gap: 38px }
-  .home .evolution figure { grid-row: auto; grid-template-rows: auto auto }
   .home nav { column-gap: 10px }
 }
 @media (max-width: 760px) {

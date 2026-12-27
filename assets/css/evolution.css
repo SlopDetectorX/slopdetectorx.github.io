@@ -1,0 +1,93 @@
+/* Share the plot area across the three experiments, not the height of the
+   exported pictures. Each column keeps the paper's own tick positions. */
+.evolution { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px, 2.3vw, 40px) }
+.home .evolution figure { position: relative; margin: 0; grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr; gap: 15px }
+.home .evolution .paper-art { align-self: stretch; container-type: inline-size; cursor: auto }
+.home .evolution figcaption { font-size: clamp(17px, 1.32vw, 20px); line-height: 1.45 }
+.home .evolution .zoom { position: absolute; top: 0; right: 0; width: 32px; height: 32px; background: #fff }
+.ev-panel {
+  --grid: #dbe1e8;
+  --gain: #ce1455;
+  --loss: #286ca6;
+  --row: 39px;
+  --plot: calc(var(--row) * 9);
+  --pad: 14px;
+  font: 460 clamp(13px, 3.45cqw, 15px)/1.25 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.018em;
+}
+.ev-title, .ev-key, .ev-key > span { display: flex; align-items: center }
+.ev-title { gap: 10px; min-height: 32px; padding-right: 36px }
+.ev-title span { padding-left: 10px; border-left: 1px solid #ccd5dc }
+.ev-title h3 { font: 620 clamp(19px, 5.3cqw, 23px)/1.18 var(--sans); letter-spacing: -.04em }
+.ev-title span, .ev-key, .ev-model small, .ev-guides { color: var(--gray) }
+.ev-key { gap: 14px; margin: 14px 0 16px }
+.ev-key span { gap: 6px }
+.ev-key b { font-weight: 520; margin-left: auto; white-space: nowrap }
+.ev-key span::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; background: #fff;
+  border-radius: 50%; border: 1.5px solid var(--ink);
+}
+.ev-key span + span::before { background: var(--ink); border-color: var(--ink) }
+.ev-plot { display: grid; grid-template-columns: 30% repeat(3, minmax(0,1fr)); padding-bottom: 25px; border-top: 1px solid var(--line) }
+.ev-column { min-width: 0 }
+.ev-column > b { display: block; text-align: center; padding: 12px 0; font-weight: 610; font-size: clamp(12px, 3.25cqw, 15px) }
+.ev-column:first-child > b { text-align: left }
+.ev-values {
+  display: grid; grid-template-rows: repeat(var(--n), minmax(0,1fr)); height: var(--plot);
+  position: relative; border-bottom: 1px solid #adbbc9;
+}
+.ev-model { cursor: help; display: flex; align-items: center; padding-right: 2px; line-height: 1.2; text-wrap: balance }
+.ev-model.matched, .ev-cell.matched { background-color: #edf3f8aa }
+.ev-model:focus-visible { outline-offset: -1px }
+.ev-model small { display: block; margin-top: 5px; font-size: .97em; font-weight: 440 }
+#evolution-b .ev-model { font-weight: 620 }
+#evolution-b :is(.ev-model,.ev-cell):not(:last-child) { border-bottom: 1px solid var(--line) }
+.ev-guides { position: absolute; inset: 0 var(--pad); pointer-events: none; font-size: clamp(12px, 3.1cqw, 14px) }
+.ev-guides span { position: absolute; top: 100%; padding-top: 8px; translate: -50% 0 }
+.ev-guides span::before { content: ""; position: absolute; height: var(--plot); width: 1px; background: var(--grid); left: 50%; bottom: calc(100% - 1px); z-index: -1 }
+.ev-cell {
+  --color: var(--gain); position: relative; display: flex; flex-direction: column; gap: 10px;
+  align-items: center; justify-content: center; cursor: help; margin-inline: 1px;
+}
+.ev-cell.drop { --color: var(--loss) }
+.ev-cell:is(.inspecting, :focus-visible) { background: #e7edf575; outline: 1px solid var(--color); outline-offset: -1px; border-radius: 4px }
+.ev-line { position: relative; height: 2px; width: calc(100% - 2 * var(--pad) + 2px) }
+.ev-line i { position: absolute; inset: 0; left: min(var(--from), var(--to)); right: calc(100% - max(var(--from), var(--to))); background: var(--color) }
+.ev-line::before, .ev-line::after {
+  content: ""; position: absolute; border-radius: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: 8px; height: 8px; left: var(--to); background: var(--color);
+}
+.ev-line::before { left: var(--from); border: 1.5px solid #394a5c; background: white; z-index: 1 }
+.ev-line::after { z-index: 2 }
+.ev-change { font-size: clamp(12px, 3.2cqw, 14px); font-weight: 580; color: var(--color) }
+@container (max-width: 465px) {
+  .ev-guides span:nth-child(2) { font-size: 0 }
+}
+@container (max-width: 379px) {
+  .ev-panel { --pad: 13px; --row: 43px }
+  .ev-plot { grid-template-columns: 31% repeat(3, minmax(0,1fr)) }
+  .ev-key { gap: 10px; font-size: 12px }
+  .ev-column > b { letter-spacing: -.04em }
+}
+@container (max-width: 335px) {
+  .ev-title { column-gap: 6px }
+  .ev-title span { padding-left: 6px }
+  .ev-title h3 { font-size: 17px }
+  .ev-key { flex-wrap: wrap; gap: 6px 10px }
+  .ev-plot { grid-template-columns: 28% 21% 24% 27% }
+  .ev-panel { --row: 55px }
+  .ev-change { font-size: 11px }
+}
+@media (max-width: 1199px) {
+  .evolution { grid-template-columns: minmax(0,1fr); gap: 40px }
+  .ev-panel { --plot: calc(var(--row) * var(--n)) }
+  #evolution-b .ev-panel { --row: 82px }
+  .home .evolution figcaption { font-size: 18px }
+}
+@media (max-width: 760px) {
+  .home .evolution figcaption { font-size: 17px }
+}
+@media print {
+  .ev-panel { print-color-adjust: exact }
+}

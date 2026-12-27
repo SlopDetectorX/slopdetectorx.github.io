@@ -94,21 +94,69 @@
     return pairs.concat(swarm).join("");
   }
 
-  function evolution(i) {
+  // Both the responsive layout and the original paper panel in the viewer
+  // use the same endpoints. Interpolate values on that column’s own axis.
+  function evolutionPoint(i, j, k) {
     const {models, before, after} = paperData.groups[i];
+    const ticks = plots.evolution.ticks[i][j];
+    const [x0,v0] = ticks[0], [x1,v1] = ticks.at(-1);
+    const value = p => v0 + (p-x0)*(v1-v0)/(x1-x0);
+    const [start,end] = plots.evolution.pairs[i][k][j];
+    const a = value(start), b = value(end);
+    const delta = (b/a-1)*100;
+    const change = (delta > 0 ? "+" : "") + delta.toFixed(Math.abs(delta) < 1 ? 2 : 1) + "%";
+    const label = models[k].replace(" <small>"," · ").replace("</small>","");
+    const tip = detail(label, [[before, approx(a)], [after, approx(b)], ["Change", "≈ " + change]],
+      levels[j] + " · AMW ×10⁻³", k);
+    return {start, end, change, tip, label, a, b};
+  }
+
+  function evolution(i) {
     const first = [38.01714,37.76,37.68][i], step = [12.034286,11.52,11.36][i];
-    return plots.evolution.ticks[i].map((ticks,j) => {
-      const [x0,v0] = ticks[0], [x1,v1] = ticks.at(-1);
-      const value = p => v0 + (p-x0)*(v1-v0)/(x1-x0);
-      return series(plots.evolution.pairs[i].map((row,k) => {
-        const [a,b] = row[j].map(value);
-        const delta = (b/a-1)*100;
-        const change = (delta > 0 ? "+" : "") + delta.toFixed(Math.abs(delta) < 1 ? 2 : 1) + "%";
-        return rect(108.88 + 60.48*j, first + step*k - 5.5, 52.24, 11, detail(models[k].replace(" <small>"," · ").replace("</small>",""),
-          [[before, approx(a)], [after, approx(b)], ["Change","≈ " + change]], levels[j] + " · AMW ×10⁻³", k
-        ));
-      }));
+    return plots.evolution.ticks[i].map((_, j) =>
+      series(plots.evolution.pairs[i].map((row, k) =>
+        rect(108.88 + 60.48*j, first + step*k - 5.5, 52.24, 11, evolutionPoint(i,j,k).tip)
+      ))
+    ).join("");
+  }
+
+  function renderEvolution(art, i) {
+    const {models, before, after} = paperData.groups[i];
+    const titles = ["Thinking", "Agent harnesses", "Post-training"];
+    const domain = i === 0 ? "Creative Writing" : "10 domains";
+    const percent = v => (100 * v).toFixed(4) + "%";
+    const rows = models.map((_,k) => plots.evolution.ticks[i].map((_,j) => evolutionPoint(i,j,k)));
+    const labels = models.map((name,k) => {
+      const readings = rows[k].map(({a,b},j) => [levels[j], approx(a) + " → " + b.toFixed(3)]);
+      const tip = detail(rows[k][0].label, readings, before + " → " + after + " · AMW ×10⁻³", k);
+      return `<div class="ev-model" ${tip} data-match="row-${k}"><span>${name}</span></div>`;
     }).join("");
+    const columns = plots.evolution.ticks[i].map((ticks,j) => {
+      const marks = models.map((_,k) => {
+        const {start, end, change, tip} = rows[k][j];
+        const a = percent(start), b = percent(end);
+        return `<div class="ev-cell${end < start ? " drop" : ""}" ${tip} data-match="row-${k}">
+          <div class="ev-line" style="--from:${a};--to:${b}"><i></i></div>
+          ${i === 1 ? `<span class="ev-change">≈ ${change}</span>` : ""}
+        </div>`;
+      }).join("");
+      const scale = ticks.map(([x,v]) =>
+        `<span style="left:${percent(x)}">${v}</span>`).join("");
+      return `<div class="ev-column" data-series>
+        <b>${levels[j]}</b>
+        <div class="ev-values"><div class="ev-guides">${scale}</div>${marks}</div>
+      </div>`;
+    }).join("");
+    const panel = document.createElement("div");
+    panel.className = "ev-panel";
+    panel.style.setProperty("--n", models.length);
+    panel.innerHTML = `<div class="ev-title"><h3>${titles[i]}</h3><span>${domain}</span></div>
+      <div class="ev-key"><span>${before}</span><span>${after}</span><b>AMW × 10⁻³</b></div>
+      <div class="ev-plot">
+        <div class="ev-column" data-series><b>Model</b><div class="ev-values">${labels}</div></div>${columns}
+      </div>`;
+    art.querySelector("img").hidden = true;
+    art.append(panel);
   }
 
   function deslopping() {
@@ -162,6 +210,10 @@
   window.paperTips = element => {
     const chart = charts[element.dataset.plot];
     if (!chart || element.querySelector(".paper-hits")) return;
+    if (element.closest(".evolution")) {
+      renderEvolution(element, ["evolution-a","evolution-b","evolution-c"].indexOf(element.dataset.plot));
+      return;
+    }
     const [width,height,render] = chart;
     element.insertAdjacentHTML("beforeend",
       `<svg class="paper-hits" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"
