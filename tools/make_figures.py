@@ -324,6 +324,19 @@ def evolution(svg):
     return {"pairs": panels, "ticks": ticks}
 
 
+def paper_panels(number, svg):
+    """Write standalone drawings for the project page from the paper export."""
+    import panels
+
+    folder = ASSETS / "paper"
+    folder.mkdir(exist_ok=True)
+    export = {2: panels.framework, 8: panels.evolution}
+    for name, panel in export[number](svg):
+        copy_defs(svg, panel)
+        ET.indent(panel)
+        ET.ElementTree(panel).write(folder / f"{name}.svg", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
@@ -356,7 +369,10 @@ def main():
             (folder / f"{title}.svg").write_bytes(archive.read(name))
         for n, load in loaders.items():
             (name,) = [f for f in archive.namelist() if f.startswith(f"Figure_{n:02}_")]
-            data = load(ET.fromstring(archive.read(name)))
+            svg = ET.fromstring(archive.read(name))
+            if n in (2, 8):
+                paper_panels(n, svg)
+            data = load(svg)
             if data is not None:
                 plots[load.__name__] = data
     if args.paper:

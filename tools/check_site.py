@@ -1,16 +1,36 @@
-"""Check that the paper comparisons remain complete at phone and desktop widths."""
+"""Exercise the paper homepage, interactive analysis and case studies in two browsers."""
 
 import argparse
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
+
+# Expected mark counts and a representative readout for each original panel.
+PLOTS = {
+    "families": (252, "AMW", "MMD", "Gemma 4 31B Thinking", "≈"),
+    "similarity": (216, "Overall similarity", "Rank", "0.55", "1 of 72"),
+    "benchmarks": (62, "Slop rank", "Benchmark rank", "Creative Writing"),
+    "domains": (237, "AMW", "Student Essay", "1.121"),
+    "evolution-a": (21, "AMW", "Qwen 3.5 2B", "Change", "+13.0%"),
+    "evolution-b": (9, "AMW", "Claude Code", "Change", "-6.9%"),
+    "evolution-c": (27, "AMW", "OLMo 3 7B Instruct", "Change", "+476.3%"),
+    "deslopping": (42, "Newly selected", "GPT-5.6 Sol", "2,576"),
+}
 
 
-def check_layout(page):
+def center(item):
+    item.evaluate("el => el.scrollIntoView({behavior:'instant',block:'center'})")
+
+
+def check_width(page):
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (
         page.viewport_size
     )
+
+
+def check_layout(page):
+    check_width(page)
     assert page.locator(".columns blockquote:visible").count() == 2
     # Corresponding parts of the two examples must share a baseline.
     starts = page.locator(".columns blockquote").evaluate_all(
@@ -31,29 +51,39 @@ def check_layout(page):
     assert len(set(colors)) == 3 and colors[2] == colors[3]
 
 
-def check_viewer(page, link):
+def check_viewer(page, link, marks=None):
     link.click()
     page.wait_for_function("""() => {
         const img = document.querySelector("dialog[open] img");
         return img && img.naturalWidth && img.style.visibility !== "hidden";
     }""")
     pane = page.locator(".pan")
-    assert pane.evaluate(
-        "el => el.scrollHeight <= el.clientHeight+1 && el.scrollWidth <= el.clientWidth+1"
-    )
+    # Homepage figures open at a readable size for panning. The analysis
+    # overviews open fitted to the dialog instead.
+    if not marks:
+        assert pane.evaluate(
+            "el => el.scrollHeight <= el.clientHeight+1 && el.scrollWidth <= el.clientWidth+1"
+        )
     width = pane.locator("img").bounding_box()["width"]
     page.get_by_role("button", name="Zoom in").click()
     assert pane.locator("img").bounding_box()["width"] > width
+    if marks:
+        check_overlay(pane, marks)
     page.get_by_role("button", name="Zoom out").click()
     page.keyboard.press("Escape")
     assert not page.locator("dialog").is_visible()
 
 
 def check_tip(page, locator, *expected):
-    locator.evaluate("el => el.scrollIntoView({behavior:'instant',block:'center'})")
+    page.mouse.move(0, 0)
+    center(locator)
     if page.viewport_size["width"] < 760:
         locator.tap()
     else:
+        # Flush scroll events, which dismiss unpinned popovers.
+        page.evaluate(
+            "() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))"
+        )
         locator.hover()
     tip = page.locator(".chart-tip")
     tip.wait_for(state="visible")
@@ -125,13 +155,8 @@ def check_tree(page):
 def check_motion(page):
     page.emulate_media(reduced_motion="no-preference")
 
-    def center(selector):
-        page.locator(selector).first.evaluate(
-            "el => el.scrollIntoView({behavior:'instant',block:'center'})"
-        )
-
     if page.viewport_size["width"] >= 861:
-        center(".player")
+        center(page.locator(".player"))
         page.locator(".restart").click()
         page.wait_for_function(
             "document.querySelector('.player progress').value > 0.05"
@@ -150,12 +175,12 @@ def check_motion(page):
             "svg=>svg.getAnimations({subtree:true}).length>=24"
         )
     else:
-        center(".process li")
+        center(page.locator(".process li").first)
         page.locator(".mini").first.tap()
         assert page.locator(".process li").first.evaluate(
             "el=>el.getAnimations({subtree:true}).length>0"
         )
-    center("#families")
+    center(page.locator("#families"))
     for _ in range(2):
         page.locator(".redraw").click()
         assert page.locator(".branches").evaluate(
@@ -166,8 +191,117 @@ def check_motion(page):
     assert page.locator(".replay:visible").count() == 0
 
 
-def check_components(page, base):
-    page.goto(base)
+def check_framework(page):
+    # The one-vs-many reading example and five steps are each complete on
+    # one canvas. Mobile swaps in the stacked artwork, without hiding steps.
+    assert page.locator("#method .process li:visible").count() == 4
+    for section, name in (("abstract", "context"), ("method", "method")):
+        selector = f"#{section} picture > img"
+        center(page.locator(selector))
+        page.wait_for_function(
+            """([selector, name]) => {
+                const img = document.querySelector(selector);
+                const mobile = matchMedia("(max-width: 760px)").matches;
+                return img.complete && img.naturalWidth > 0 &&
+                  img.currentSrc.endsWith("/" + name + (mobile ? "-mobile" : "") + ".svg#still");
+            }""",
+            arg=[selector, name],
+        )
+    assert page.locator(".replay:visible").count() == 0
+
+
+def check_home_motion(page):
+    page.emulate_media(reduced_motion="no-preference")
+    # Start a new page to exercise the once-per-section intersection observer.
+    page.goto(page.url)
+    center(page.locator("#examples .replay"))
+    page.locator("#examples .replay").click()
+    assert page.locator("#examples").evaluate(
+        "el => el.getAnimations({subtree:true}).some(a => a.animationName === 'highlight')"
+    )
+    for section in ("abstract", "method"):
+        selector = f"#{section} picture > img"
+        center(page.locator(selector))
+        page.wait_for_function(
+            "s => document.querySelector(s).currentSrc.includes('?play=')", arg=selector
+        )
+        if section == "abstract":
+            # Seeing the next heading should not start the next drawing.
+            assert page.locator("#method img").evaluate(
+                "img => img.currentSrc.endsWith('#still')"
+            )
+        src = page.locator(selector).evaluate("img => img.currentSrc")
+        page.locator(f"#{section} .replay").click()
+        page.wait_for_function(
+            """([s, src]) => {
+                const img = document.querySelector(s);
+                return img.complete && img.naturalWidth && img.currentSrc !== src &&
+                  img.currentSrc.includes('?play=');
+            }""",
+            arg=[selector, src],
+        )
+    page.emulate_media(reduced_motion="reduce")
+    expect(page.locator(".replay:visible")).to_have_count(0)
+
+
+def check_overlay(panel, count):
+    expect(panel.locator("[data-tip]")).to_have_count(count)
+    # If the overlay drifts, the tooltip names a different model than the pointer.
+    bounds = panel.locator("img, .paper-hits").evaluate_all(
+        "els => els.map(e => e.getBoundingClientRect().toJSON())"
+    )
+    image, overlay = bounds
+    assert all(abs(image[k] - overlay[k]) < 1 for k in ("x", "y", "width", "height")), (
+        bounds
+    )
+
+
+def check_home_plots(page):
+    panels = page.locator("main .paper-art[data-plot]")
+    assert panels.evaluate_all("panels => panels.map(p => p.dataset.plot)") == list(
+        PLOTS
+    )
+    for name, (count, *labels) in PLOTS.items():
+        panel = page.locator(f'main .paper-art[data-plot="{name}"]')
+        image = panel.locator(":scope > img")
+        center(image)
+        image.evaluate("im => im.decode()")
+        assert image.evaluate(
+            "img => new URL(img.currentSrc).pathname.endsWith('/' + img.parentElement.dataset.plot + '.svg')"
+        ), name
+        check_overlay(panel, count)
+        target = panel.locator(f'[data-tip][aria-label*="{labels[0]}"]').first
+        if name == "families":
+            target = target.locator(".label-hit")
+        check_tip(page, target, *labels)
+        check_viewer(page, panel.locator("..").locator("a.zoom"), count)
+
+
+def check_home_sizes(page):
+    # At large widths all major diagrams share the example row's
+    # horizontal space and every intervention can be read together.
+    left = page.locator("#examples").bounding_box()["x"]
+    for name in ("method", "findings", "evolution", "deslopping"):
+        heading = page.locator(f"#{name} h2")
+        assert abs(heading.bounding_box()["x"] - left) < 2, name
+        assert heading.evaluate("e => getComputedStyle(e).textAlign") in (
+            "left",
+            "start",
+        )
+    rows = page.locator("#evolution figcaption").evaluate_all(
+        "items => items.map(i => i.getBoundingClientRect().y)"
+    )
+    assert len(rows) == 3 and max(rows) - min(rows) < 2, rows
+    for w in (320, 570, 760, 761, 860, 1024):
+        page.set_viewport_size({"width": w, "height": 850})
+        check_layout(page)
+        check_framework(page)
+    page.set_viewport_size({"width": 1360, "height": 850})
+
+
+def check_home(page):
+    ids = page.locator("[id]").evaluate_all("els => els.map(e => e.id)")
+    assert len(set(ids)) == len(ids), ids
     check_layout(page)
     cards = page.locator(".example")
     assert cards.count() == 3
@@ -177,6 +311,29 @@ def check_components(page, base):
         assert card.locator("blockquote:visible").count() == count
         assert card.locator("strong").inner_text() == ratio
     assert page.locator(".example.lexical mark").all_text_contents() == ["—"] * 4
+    check_framework(page)
+    check_home_plots(page)
+    assert page.locator('nav a[href="analysis.html"]').count() == 1
+
+
+def check_analysis_sizes(page):
+    for tablet_width in (511, 570, 571, 768, 860, 861, 940, 1024):
+        page.set_viewport_size({"width": tablet_width, "height": 850})
+        check_width(page)
+        page.wait_for_function(
+            "document.querySelector('.player').hidden === (innerWidth <= 860)"
+        )
+        assert page.locator(".walkthrough img:visible").count() == 5
+        if 570 < tablet_width <= 860:
+            assert page.locator(".process li").evaluate_all(
+                """steps => steps.every(step =>
+                step.querySelector("p").getBoundingClientRect().left >=
+                step.querySelector("img").getBoundingClientRect().right)"""
+            )
+
+
+def check_analysis(page):
+    check_width(page)
     for i, count in enumerate([1, 3]):
         page.locator(".reader button").nth(i).click()
         assert page.locator(".passages blockquote:visible").count() == count
@@ -247,8 +404,9 @@ def check_components(page, base):
         page, page.locator("#distances svg rect").first, "GPT-5.6 Sol", "AMW", "MMD"
     )
     check_motion(page)
-    page.locator('nav a[href="blog.html"]').click()
-    page.wait_for_url("**/blog.html")
+
+
+def check_blog(page):
     check_layout(page)
     assert [
         a.locator("blockquote:visible").count() for a in page.locator(".story").all()
@@ -273,22 +431,19 @@ def main():
                 page.set_default_timeout(8000)
                 errors = []
                 page.on("pageerror", errors.append)
-                check_components(page, args.url)
+                page.goto(args.url)
+                check_home(page)
                 if width == 1360:
-                    page.goto(args.url)
-                    for tablet_width in (511, 570, 571, 768, 860, 861, 940, 1024):
-                        page.set_viewport_size({"width": tablet_width, "height": 850})
-                        check_layout(page)
-                        page.wait_for_function(
-                            "document.querySelector('.player').hidden === (innerWidth <= 860)"
-                        )
-                        assert page.locator(".walkthrough img:visible").count() == 5
-                        if 570 < tablet_width <= 860:
-                            assert page.locator(".process li").evaluate_all(
-                                """steps => steps.every(step =>
-                                step.querySelector("p").getBoundingClientRect().left >=
-                                step.querySelector("img").getBoundingClientRect().right)"""
-                            )
+                    check_home_sizes(page)
+                check_home_motion(page)
+                page.locator('nav a[href="blog.html"]').click()
+                page.wait_for_url("**/blog.html")
+                check_blog(page)
+                page.locator('nav a[href="analysis.html"]').click()
+                page.wait_for_url("**/analysis.html")
+                check_analysis(page)
+                if width == 1360:
+                    check_analysis_sizes(page)
                 assert not errors, errors
                 page.close()
                 print(f"{engine.name} at {width}px passed")
