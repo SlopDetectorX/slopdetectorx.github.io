@@ -1130,7 +1130,9 @@ function save(content, type, name, key = level) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
+let tipScrollY;
 function tooltip(text, x, y) {
+  tipScrollY = window.scrollY;
   const tip = $("tip");
   tip.textContent = text;
   tip.hidden = false;
@@ -1710,6 +1712,9 @@ function renderScope() {
   $("notice").textContent = first
     ? missing.map((k) => "No " + k + " patterns qualified.").join(" ")
     : "No qualifying patterns were found in this scope.";
+  if (missing.length && first && !scores.overall) {
+    $("notice").textContent += " Overall requires qualifying patterns at every requested level.";
+  }
   if (first && !scores[first].tree) $("notice").textContent += " Trees require at least three sources.";
   if (!count) {
     $("notice").textContent =
@@ -1749,8 +1754,10 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("pointerdown", (e) => {
   if (!e.target.closest(".leaf,.point,canvas,.mode")) hideTip();
 });
-// Nested SVG panes can also scroll on focus. Only dismiss on a user pan.
-window.addEventListener("scroll", hideTip);
+// Focus can scroll a label into view before the pending scroll event fires.
+window.addEventListener("scroll", () => {
+  if (window.scrollY !== tipScrollY) hideTip();
+});
 
 window.addEventListener("resize", hideTip);
 options(
