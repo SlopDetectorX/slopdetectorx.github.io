@@ -75,7 +75,7 @@ const openGraphic = (() => {
     };
     enlarged.src = src;
   }
-  for (const link of document.querySelectorAll(".overview, .process a, .canvas")) {
+  for (const link of document.querySelectorAll(".overview, .walkthrough .process a, .canvas")) {
     link.onclick = e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();

@@ -29,6 +29,19 @@ def check_width(page):
     )
 
 
+def check_edges(page, sections, full_width):
+    """The reading pages and the homepage share the same left edge and chart width."""
+    dimensions = page.locator("main").bounding_box()
+    width = min(1560, page.viewport_size["width"] * 0.9)
+    assert abs(dimensions["width"] - width) <= 1
+    left = dimensions["x"]
+    for item in page.locator("nav, footer, h1, " + sections).all():
+        assert abs(item.bounding_box()["x"] - left) <= 1, item
+    for item in page.locator(full_width).all():
+        box = item.bounding_box()
+        assert abs(box["x"] - left) < 1 and abs(box["width"] - width) < 1, item
+
+
 def check_layout(page):
     check_width(page)
     assert page.locator(".columns blockquote:visible").count() == 2
@@ -199,7 +212,10 @@ def check_motion(page):
 def check_framework(page):
     # The one-vs-many reading example and five steps are each complete on
     # one canvas. Mobile swaps in the stacked artwork, without hiding steps.
-    assert page.locator("#method .process li:visible").count() == 4
+    steps = page.locator("#method .process li:visible a")
+    assert steps.evaluate_all("items => items.map(item => item.hash)") == [
+        f"#step-{n}" for n in range(1, 6)
+    ]
     for section, name in (("abstract", "context"), ("method", "method")):
         selector = f"#{section} picture > img"
         center(page.locator(selector))
@@ -245,6 +261,10 @@ def check_home_motion(page):
             }""",
             arg=[selector, src],
         )
+    assert page.locator("#method .process").evaluate(
+        """steps => steps.getAnimations({subtree: true})
+        .filter(a => a.animationName === 'stage-line').length === 5"""
+    )
     page.emulate_media(reduced_motion="reduce")
     expect(page.locator(".replay:visible")).to_have_count(0)
 
@@ -390,6 +410,11 @@ def check_analysis_sizes(page):
 
 def check_analysis(page):
     check_width(page)
+    check_edges(
+        page,
+        ".title p, .contents, .block > h2, .block > p, .pairs p, .overview",
+        ".walkthrough, .chart",
+    )
     for i, count in enumerate([1, 3]):
         page.locator(".reader button").nth(i).click()
         assert page.locator(".passages blockquote:visible").count() == count
@@ -464,6 +489,7 @@ def check_analysis(page):
 
 def check_blog(page):
     check_layout(page)
+    check_edges(page, ".title p, .story h2, .story p, .story .structure", ".comparison")
     assert [
         a.locator("blockquote:visible").count() for a in page.locator(".story").all()
     ] == [6, 6, 3, 2]
@@ -492,6 +518,13 @@ def main():
                 if width == 1360:
                     check_home_sizes(page)
                 check_home_motion(page)
+                page.locator('#method a[href="analysis.html#step-3"]').click()
+                page.wait_for_url("**/analysis.html#step-3")
+                expect(page.locator("#step-3")).to_be_in_viewport()
+                if width > 860:
+                    expect(page.locator(".player h3")).to_have_text(
+                        "Pattern extraction"
+                    )
                 page.locator('nav a[href="blog.html"]').click()
                 page.wait_for_url("**/blog.html")
                 check_blog(page)

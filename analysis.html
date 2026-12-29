@@ -62,27 +62,27 @@
     <p>We compare how often models and humans repeat words, sentence constructions and paragraph structures. The same five steps apply at each level.</p>
     <div class="walkthrough">
       <ol class="process">
-        <li>
+        <li id="step-1">
           <h3>100K prompts</h3>
           <a href="assets/method/prompts.svg"><img src="assets/method/prompts.svg" alt="Each prompt has model responses and human reference responses."></a>
           <p>Group the responses from each model and the human reference by prompt. A prompt can have several answers.</p>
         </li>
-        <li>
+        <li id="step-2">
           <h3>Three levels</h3>
           <a href="assets/method/levels.svg"><img src="assets/method/levels.svg" alt="Lexical, sentence and paragraph units."></a>
           <p>Split each answer into words and punctuation, sentences and paragraph units such as headings, lists and prose.</p>
         </li>
-        <li>
+        <li id="step-3">
           <h3>Pattern extraction</h3>
           <a href="assets/method/extraction.svg"><img src="assets/method/extraction.svg" alt="Repeated patterns from different models form a shared set at each level."></a>
           <p>Within each domain, identify patterns each model uses disproportionately often relative to humans. Pool them across models at each level.</p>
         </li>
-        <li>
+        <li id="step-4">
           <h3>Pattern vectors</h3>
           <a href="assets/method/vectors.svg"><img src="assets/method/vectors.svg" alt="The rows show pattern frequencies for each model and the human reference."></a>
           <p>Record whether each response contains each pattern. Average within each prompt, then give each prompt equal weight.</p>
         </li>
-        <li>
+        <li id="step-5">
           <h3>Distance to human</h3>
           <a href="assets/method/distance.svg"><img src="assets/method/distance.svg" alt="Distance between the vectors of a model and the human reference at a given level."></a>
           <p>Compare model and human vectors. AMW measures the mean absolute difference in pattern frequencies. MMD also captures which patterns occur together.</p>

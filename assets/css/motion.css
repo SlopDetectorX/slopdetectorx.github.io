@@ -59,3 +59,14 @@
   .tracing .branches path { animation: tree-stroke 1s var(--ease) var(--delay) backwards }
   .leaf > * { transition: fill .16s, stroke .16s }
 }
+
+@media (hover: hover) {
+  :is(.example, .comparison blockquote):hover mark {
+    background-size: 100% 100%;
+    text-decoration: underline var(--accent) 1px;
+    text-underline-offset: .11em;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.example, .comparison blockquote) mark { transition: background-size .2s }
+}

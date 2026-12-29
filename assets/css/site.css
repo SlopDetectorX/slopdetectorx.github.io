@@ -22,17 +22,17 @@
 :root {
   --sans: Inter, system-ui, sans-serif;
   --serif: SourceSerif, Georgia, serif;
-  --paper: #faf9f6;
-  --ink: #202727;
-  --gray: #586365;
-  --line: #deded7;
-  --rose: #ad234d;
+  --paper: white;
+  --ink: #192433;
+  --gray: #4f5e6e;
+  --line: #dce1e5;
+  --rose: #b32353;
   --pink: #fce0e6;
   --gold: #995808;
   --teal: #11736a;
   --accent: var(--rose);
   --highlight: var(--pink);
-  --column: 764px;
+  --column: 96ch;
   --ease: cubic-bezier(.22, .7, .25, 1);
   scroll-padding-top: 28px;
   background: var(--paper);
@@ -41,7 +41,7 @@
 }
 * { box-sizing: border-box }
 body, blockquote, h1, h2, h3, p, ol, dl, dd, pre { margin: 0 }
-main, nav, footer { width: min(1180px, 92%); margin-inline: auto }
+main, nav, footer { width: min(90%, 1560px); margin-inline: auto }
 h1, h2, .brand { font-family: var(--serif); font-weight: 565; letter-spacing: -.04em; line-height: 1.1 }
 h2 { font-size: clamp(31px, 3.45vw, 44px); text-wrap: balance }
 h3 { font-size: 19px; line-height: 1.3; font-weight: 610; letter-spacing: -.035em }
@@ -56,25 +56,35 @@ button svg { display: block }
 ::selection { color: #641a35; background: #ffd5df }
 [hidden], .chart:empty { display: none !important }
 .mast { border-bottom: 1px solid var(--line) }
-nav, footer { display: flex; align-items: center; column-gap: clamp(20px, 3vw, 36px); min-height: 68px }
-nav a, footer a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--gray) }
+nav, footer { display: flex; align-items: center; column-gap: clamp(20px, 3vw, 36px); min-height: 66px }
+nav a, footer a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--ink) }
 nav a:hover, footer a:hover, [aria-current] { color: var(--rose) }
 .brand { display: flex; gap: 10px; align-items: center; font-size: 22px; color: var(--ink); margin-right: auto }
 .brand i, .brand i::after, .brand i::before { display: block; width: 22px; height: 4px; background: var(--rose); transform: skew(-12deg) }
 .brand i::before, .brand i::after { content: ""; width: 17px; height: 2px; background: var(--ink); transform: translate(1px,-5px) }
 .brand i::after { width: 13px; transform: translate(1px,5px) }
-.title { text-align: center; margin: clamp(46px, 5vw, 76px) auto clamp(52px, 5.6vw, 90px) }
-h1 { font-size: clamp(49px, 7.8vw, 98px); letter-spacing: -.068em; line-height: 1 }
-h1 em { color: var(--rose); font-weight: 535; padding-right: .026em }
-.title p { font-size: clamp(22px, 2.35vw, 32px); line-height: 1.25; letter-spacing: -.032em; margin: .5em 0 .6em; text-wrap: balance }
-footer { border-top: 1px solid var(--line); justify-content: end; margin-top: 56px }
+.title { margin: 0 0 clamp(32px, 3.2vw, 52px) }
+h1 {
+  margin: clamp(32px, 3.6vw, 64px) 0 18px;
+  font-size: clamp(40px, 3.83vw, 66px); line-height: 1.1;
+  letter-spacing: -.051em; text-wrap: balance;
+}
+h1 em { color: var(--rose); font-weight: 600; padding-right: .026em }
+.title p, .home .intro p { font: 415 clamp(18px, 1.4vw, 22px)/1.45 var(--serif); margin: 0; color: #3a4859 }
+.contents { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 20px }
+footer { border-top: 1px solid var(--line); justify-content: space-between; margin-top: 56px }
 .note, .intro p, .toolbar, .chart p {
   font: 420 14px/1.55 var(--sans);
   letter-spacing: -.012em;
 }
 .note, .chart .note { font-size: 13px; color: var(--gray); margin-top: 16px }
-.block { margin: clamp(64px, 7.6vw, 112px) auto 0; border-top: 1px solid var(--line); padding-top: clamp(40px, 5vw, 72px) }
-.block > :is(h2,p,details,pre), .pairs p, .scope { max-width: var(--column); margin-inline: auto }
+.block, .story, .home main > section + section {
+  margin-top: clamp(44px, 4.5vw, 76px);
+  padding-top: clamp(32px, 3.1vw, 52px);
+  border-top: 1px solid var(--line);
+}
+.title + :is(.block, .story) { margin-top: 0 }
+.block > p, .pairs p, .scope p, details p { max-width: var(--column) }
 .block h2 { margin-bottom: 25px }
 p + p { margin-top: .85em }
 .block p strong { display: block; font-size: 1.24em; line-height: 1.26; letter-spacing: -.025em; margin-bottom: 9px; font-weight: 625 }
@@ -155,7 +165,7 @@ mark {
   display: grid; grid-template-rows: subgrid; grid-row: 1 / 5; align-items: start;
   padding-right: 11px; font-size: 16px; line-height: 1.26;
 }
-.columns blockquote + blockquote { border-left: 1px solid var(--line); padding: 0 0 0 12px }
+.excerpts.columns blockquote + blockquote { border-left: 1px solid var(--line); padding: 0 0 0 12px }
 .columns mark { width: fit-content; overflow-wrap: anywhere; text-wrap: pretty; background-size: 100% 98% }
 .excerpts.columns { padding-top: 13px; grid-template-rows: auto auto auto auto; align-content: space-between }
 .tools button {
@@ -186,7 +196,7 @@ mark {
   .example { padding-inline: 13px }
   .structure { font-size: 13px; gap: 3px }
   .columns blockquote { padding-right: 6px; font-size: 15px }
-  .columns blockquote + blockquote { padding-left: 7px }
+  .excerpts.columns blockquote + blockquote { padding-left: 7px }
 }
 
 /* Reading context and method */
@@ -211,14 +221,14 @@ mark {
 .reaction span { font-size: 13px; font-weight: 585; color: var(--gray) }
 .judgement { font-style: italic; font-size: 18px; color: var(--rose); text-wrap: balance; margin: 4px 0 0; line-height: 1.35 }
 /* Five descriptions stay readable while the original drawing builds beside them. */
-.walkthrough { max-width: 1050px; margin: 38px auto 44px }
+.walkthrough { margin: 38px 0 44px }
 .process { padding: 0; list-style: none; counter-reset: step }
 .process li { position: relative; counter-increment: step; padding: 18px 0 18px 48px }
 .process li::before { content: counter(step,decimal-leading-zero); position: absolute; left: 8px; top: 19px; color: #79817f; font: 545 15px/1.5 var(--sans); font-variant-numeric: tabular-nums }
 .process h3, .process h3 button { font: 635 18px/1.35 var(--sans); letter-spacing: -.03em }
 .process h3 button::after { content: ""; position: absolute; inset: 0 }
 .process p { margin-top: 5px; font: 425 15px/1.53 var(--sans); letter-spacing: -.015em; color: #475454 }
-.process a { display: block; width: min(85%, 280px); margin: 14px auto; cursor: zoom-in }
+.process li > a { display: block; width: min(85%, 280px); margin: 14px auto; cursor: zoom-in }
 .process img { display: block; width: 100%; max-height: 184px }
 .player { position: sticky; top: max(18px, (100vh - 530px) / 2); background: white; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; align-self: start; min-width: 0 }
 .player header { display: flex; align-items: center; justify-content: space-between; padding: 23px 28px 0; gap: 10px }
@@ -243,6 +253,10 @@ mark {
 .player progress::-webkit-progress-value { background: var(--rose) }
 .player progress::-moz-progress-bar { background: var(--rose) }
 @media (min-width: 861px) {
+  /* Leave room for the sticky player above the last steps on deep links. */
+  .walkthrough li { scroll-margin-top: max(18px, (100vh - 550px) / 2) }
+  .walkthrough li:nth-child(3) { scroll-margin-top: clamp(225px, 100vh - 500px, 390px) }
+  .walkthrough li:nth-child(n+4) { scroll-margin-top: min(420px, 100vh - 180px) }
   .walkthrough.ready { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(34px,5vw,65px); align-items: start }
   .ready .process li { border-left: 2px solid var(--line); padding: 13px 0 14px 55px }
   .ready .process li::before { left: 16px; top: 14px }
@@ -255,12 +269,13 @@ mark {
   .walkthrough { margin: 26px auto 30px }
   .process li { display: grid; grid-template-columns: min(35%, 205px) 1fr; column-gap: 22px; border-block-start: 1px solid var(--line); padding: 20px 0; align-items: center }
   .process li::before { display: none }
+  .walkthrough li:target h3 { color: var(--rose) }
   .process h3 { align-self: end }
   .process h3::before { content: counter(step,decimal-leading-zero); margin-right: 9px; color: var(--rose); font-size: 14px }
   .process h3 button { cursor: auto; opacity: 1 }
   .process h3 button::after { display: none }
   .process p { align-self: start }
-  .process a { width: 100%; margin: 0; grid-area: 1 / 1 / 4 / 2; position: relative }
+  .process li > a { width: 100%; margin: 0; grid-area: 1 / 1 / 4 / 2; position: relative }
   .process a:has(svg) img { visibility: hidden }
   .process a svg { position: absolute; inset: 0; width: 100%; height: 100% }
   .mini { justify-self: start; padding: 9px 0 }
@@ -269,21 +284,25 @@ mark {
   .process li { grid-template-columns: 1fr auto; row-gap: 10px; padding: 16px 0 22px }
   .process h3 { align-self: center }
   .process p { grid-column: 1/-1 }
-  .process a { grid-area: 2 / 1 / 3 / 3 }
+  .process li > a { grid-area: 2 / 1 / 3 / 3 }
   .mini { grid-area: 1 / 2; justify-self: end }
+}
+@media (max-width: 1040px) {
+  nav { column-gap: 16px }
+}
+@media (max-width: 860px) {
+  nav { column-gap: 10px }
 }
 @media (max-width: 960px) {
   .context { gap: 24px }
   .reader blockquote { padding: 16px }
 }
 @media (max-width: 760px) {
-  main, nav, footer { width: min(90%, 590px) }
-  nav { flex-wrap: wrap; row-gap: 14px; padding-block: 17px 14px; justify-content: space-between; column-gap: 8px }
-  nav a { font-size: clamp(11px, 3.22vw, 14px) }
-  .brand { width: 100%; justify-content: center }
+  nav { flex-wrap: wrap; row-gap: 12px; padding-block: 17px 14px; justify-content: space-between; column-gap: 8px }
+  nav a:not(.brand) { font-size: 13px }
+  .brand { width: 100%; justify-content: start }
   .intro p { font-size: 15px }
-  .title { margin-block: 43px 49px }
-  h1 { font-size: clamp(43px, 13vw, 74px) }
+  h1 { font-size: clamp(34px, 6.7vw, 44px) }
   .examples, .context { grid-template-columns: 1fr }
   .passages { min-height: 330px }
   .block h2 { margin-bottom: 18px }
@@ -292,26 +311,38 @@ mark {
   pre { font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere }
 }
 
-/* Pairs of passages in the case studies */
-.cases { max-width: 938px }
-.cases .title h1 { font-size: clamp(48px,6.4vw,84px); text-wrap: balance }
-.cases .title p { max-width: 650px; font-size: clamp(18px,2.1vw,23px); margin: 22px auto; line-height: 1.48; color: var(--gray); letter-spacing: -.014em }
-.story { margin-block: 72px }
-.story h2, .story p, .cases > p { max-width: var(--column); margin-inline: auto }
-.story h2 { margin-bottom: 16px; font-size: clamp(30px,3.1vw,38px) }
-.comparison { margin-block: 25px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px }
-.comparison blockquote { padding: clamp(18px,2.1vw,32px); background: #fff; border: 1px solid var(--line); border-radius: 10px; font-size: 19px }
-.comparison blockquote:only-child, .lexical .comparison blockquote:last-child { grid-column: 1/-1 }
-.story .structure { max-width: 455px; margin: 24px auto 0; font-size: 16px }
+/* Six passages fit in two rows at reading width on large screens. Keep
+   the paragraph examples side by side to align their structural units. */
+.story h2 { margin-bottom: 14px; font-size: clamp(30px,3.1vw,42px) }
+.story p, .cases > p { max-width: var(--column) }
+.cases > p { margin-top: .85em }
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.35vw, 18px);
+  margin-block: 22px;
+}
+.comparison blockquote {
+  padding: clamp(18px, 1.6vw, 26px);
+  background: #f8f9fb; border: 1px solid #ced6de; border-radius: 9px;
+  font-size: clamp(18px, 1.35vw, 20px);
+}
+.story .structure {
+  width: fit-content; max-width: 100%; gap: clamp(4px, 1vw, 16px);
+  margin-top: 22px; font-size: 17px; border: 0; padding: 0;
+}
 .comparison.columns { gap: 14px 18px; grid-template-columns: repeat(2,minmax(0,1fr)) }
-.comparison.columns blockquote { padding: 20px; font-size: 18px; min-width: 0 }
+.comparison.columns blockquote { line-height: 1.4; min-width: 0 }
 .comparison.columns mark { display: block }
 .story > p:last-child strong { color: var(--rose) }
-.comparison blockquote:nth-child(even) { --delay: .25s }
+.comparison:not(.columns) blockquote:nth-child(3n + 2) { --delay: .18s }
+.comparison:not(.columns) blockquote:nth-child(3n) { --delay: .36s }
+@media (max-width: 1130px) {
+  .comparison { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .lexical .comparison blockquote:last-child { grid-column: 1/-1 }
+}
 @media (max-width: 760px) {
-  .comparison { grid-template-columns: 1fr; gap: 12px }
-  .comparison blockquote { font-size: 18px }
-  .story { margin-block: 48px }
+  .comparison { grid-template-columns: 1fr; margin-block: 18px }
   .story .structure { font-size: 14px }
   .comparison.columns { gap: 10px 8px }
   .comparison.columns blockquote { padding: 12px 8px; font-size: 16px }
@@ -321,24 +352,11 @@ mark {
   .mast, .replay, footer, .enlarge span, .reader .switch { display: none }
   .chart, .story, .example { break-inside: avoid }
 }
-@media screen and (min-width: 961px) and (max-height: 900px) {
-  nav { min-height: 60px }
-  main:not(.cases) .title { margin: 4.1vh auto 5vh }
-  h1 { font-size: clamp(54px, min(7vw, 9.8vh), 88px) }
-  .title p { font-size: clamp(22px, min(2.35vw, 3.3vh), 30px); margin: .45em 0 }
-  .intro { margin-bottom: 16px }
-  .intro h2 { font-size: 31px }
-}
-
-.analysis .title h1 { font-size: clamp(44px, 6vw, 80px) }
-.analysis .title p { font-size: clamp(19px, 2vw, 25px) }
-.contents { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 25px; margin-top: 28px }
-
 @media (max-width: 520px) {
   .mast nav {
     display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px 8px;
     text-align: left; font-size: 13px;
   }
-  .mast .brand { grid-column: 1/-1; justify-content: start; font-size: 20px }
+  .mast .brand { grid-column: 1/-1; justify-content: start; font-size: 22px }
   .mast nav a:not(.brand) { font-size: clamp(12px, 3.3vw, 14px) }
 }

@@ -1,7 +1,6 @@
-/* Charts share a text column, with extra space for labels and axes. */
+/* The full chart canvas shares the same edges as the page heading. */
 .chart {
-  max-width: 934px;
-  margin: 25px auto 68px;
+  margin: 25px 0 68px;
   border: 1px solid var(--line);
   background: white;
   border-radius: 13px;
@@ -10,8 +9,6 @@
   letter-spacing: -.012em;
   font-variant-numeric: tabular-nums;
 }
-#families { max-width: 100% }
-.analysis #benchmarks { max-width: 958px }
 #counts, #distances { margin-bottom: 32px }
 .toolbar { flex-wrap: wrap; gap: 16px }
 .toolbar h3, .chart h3 { font-size: 18px }
@@ -32,7 +29,7 @@
 .legend .open-dot::before { background: white !important; border: 2px solid var(--gray); box-sizing: border-box }
 
 /* Family trees, with a separate full-size viewer */
-.tree { display: grid; grid-template-columns: minmax(0, 1fr) 264px; align-items: center; gap: 3.5%; margin-top: 26px }
+.tree { display: grid; grid-template-columns: minmax(0, 1fr) clamp(264px, 22vw, 356px); align-items: center; gap: 3.5%; margin-top: 26px }
 .tree > * { min-width: 0 }
 .tree-map { position: relative; cursor: zoom-in }
 .tree-map img { width: 100%; display: block }
@@ -79,7 +76,7 @@ select { border: 1px solid #cfd1ce; border-radius: 6px; padding: 9px; margin-lef
 .scatter { display: grid; grid-template-columns: minmax(275px, 36%) 1fr; align-items: center; gap: 5%; margin-top: 25px }
 .scatter button { text-align: left; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 3px 10px; border-radius: 6px; padding: 11px 14px; width: 100%; font-weight: 570 }
 .scatter small { grid-column: 1; font-weight: 430 }
-.scatter button:hover { background: var(--paper) }
+.scatter button:hover { background: #f4f6f8 }
 .scatter button[aria-pressed=true] { background: #f2f1ec }
 .scatter b { font-weight: 615; text-align: right; color: var(--accent); grid-column: 2; grid-row: 1 / 3 }
 .points svg { width: 100%; display: block }
@@ -135,7 +132,7 @@ th:first-child { text-align: left }
   .scores > div { grid-template-columns: 116px 1fr 35px; font-size: 13px }
 }
 @media (max-width: 760px) {
-  .chart { padding: 19px; margin: 21px auto 46px }
+  .chart { padding: 19px; margin: 21px 0 46px }
   .chart h3 { font-size: 17px }
   .chart .note { font-size: 12px }
   .chart, .chart small, .legend, .scores > div { font-size: 12px }
@@ -171,7 +168,7 @@ th:first-child { text-align: left }
   .toolbar label { font-size: 13px }
 }
 @media (max-width: 380px) {
-  .chart { margin-inline: -7px; padding: 14px 11px 20px }
+  .chart { padding: 14px 11px 20px }
   .chart details { margin-bottom: -6px }
   .toolbar select { margin-left: 0; padding: 8px 4px }
 }
@@ -195,7 +192,7 @@ th:first-child { text-align: left }
 
 /* A full-vector comparison is available alongside each focused view. */
 .chart:has(+ .overview) { margin-bottom: 9px }
-.overview { display: block; width: fit-content; margin: 12px auto 54px; font: 510 14px/1.5 var(--sans) }
+.overview { display: block; width: fit-content; margin: 12px 0 54px; font: 510 14px/1.5 var(--sans) }
 .overview::after { content: " ↗" }
 #counts + .overview, #distances + .overview { margin-bottom: 32px }
 dialog.small { width: min(94vw, 580px); height: min(90dvh, 580px) }
@@ -214,7 +211,6 @@ dialog.small { width: min(94vw, 580px); height: min(90dvh, 580px) }
 .swarm-key.legend .human-line::before { border-left: 2px dashed var(--gray); width: 1px; background: none; height: 15px }
 .by-domain .measure { --accent: var(--ink) }
 .axis-title { text-align: center; font-size: 13px; font-weight: 560; margin-bottom: 10px }
-.pairs .chart, .analysis #domains { max-width: 1050px }
 @media (min-width: 961px) {
   .combined {
     --names: 220px;

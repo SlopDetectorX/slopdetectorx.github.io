@@ -135,6 +135,14 @@
       inView = entries[0].intersectionRatio >= .45;
       toggleMotion();
     }, {threshold: .45});
+    // Links on the overview open the matching stage and hold it for reading.
+    function linkedStep() {
+      return steps.findIndex(({item}) => location.hash === "#" + item.id);
+    }
+    window.addEventListener("hashchange", () => {
+      const i = linkedStep();
+      if (wide.matches && i >= 0) show(i, false);
+    });
     function arrange() {
       mobile.disconnect();
       observer.disconnect();
@@ -151,7 +159,8 @@
       });
       if (wide.matches) {
         run.hidden = replayAll.hidden = reducedMotion.matches;
-        show(0, true);
+        const i = linkedStep();
+        show(Math.max(i, 0), i < 0);
         observer.observe(player);
       } else canvas.replaceChildren();
     }
@@ -173,6 +182,6 @@
         observer.unobserve(el);
       }
     }, {rootMargin: "0px 0px -4% 0px"});
-    document.querySelectorAll(".example, .reader, .chart, .story").forEach(el => observer.observe(el));
+    document.querySelectorAll(".example, .reader, .chart, .story .structure, .comparison blockquote").forEach(el => observer.observe(el));
   }
 })();

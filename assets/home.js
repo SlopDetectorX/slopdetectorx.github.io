@@ -13,6 +13,15 @@
       cards.forEach(card => card.classList.add("seen"));
       return;
     }
+    if (section.id === "method") {
+      // Keep the five caption rules in time with the SVG frames in tools/panels.py.
+      section.classList.remove("playing-steps");
+      section.querySelectorAll(".process li").forEach((el, i) => {
+        el.style.setProperty("--start", 475 * i + "ms");
+      });
+      void section.offsetWidth;
+      section.classList.add("playing-steps");
+    }
     // A fresh image URL restarts the original SVG timeline on replay.
     const suffix = "?play=" + ++play;
     for (const node of picture.children) {

@@ -12,6 +12,16 @@ The [case studies](blog.html) include all 17 passages. The [interactive
 analysis](analysis.html) covers the selection criteria, guided walkthrough
 and filters for exploring individual models.
 
+The [interactive SlopBench report](report.html) compares 62 models and a human
+reference on six domains. The paper figures use the ten-domain study. To
+update the report, run this command in an installed checkout of
+[SlopDetector](https://github.com/SlopDetectorX/slopdetector) and copy the
+resulting file into this directory.
+
+```sh
+slopdetector report --input examples/slopbench.zip --out report.html
+```
+
 ## Updating the paper data
 
 Use Python 3.10 or later to regenerate the responsive diagrams, four trees,
@@ -77,8 +87,10 @@ Its selection follows the model when you switch linguistic levels.
   the two endpoint estimates before rounding.
 
 The homepage plays the two diagrams when they enter the viewport. Use Replay
-to restart either one. In the analysis, choose a step to replay it and hold
-the result. The tree draws the original paths above the label artwork.
+to restart either one. Each of the five method headings links to that step
+in the interactive analysis. On wide screens, hovering or focusing a heading
+also highlights its panel in the diagram. In the analysis, choose a step to
+replay it and hold the result. The tree draws the original paths above the label artwork.
 Opening a standalone SVG shows the complete diagram. Reduced motion keeps
 all graphics in their final state.
 

@@ -101,10 +101,11 @@
       <img src="assets/paper/method.svg#still" width="882" height="165" alt="Starting with responses to 100,000 prompts, SlopDetector compares patterns at the lexical, sentence and paragraph levels.">
     </picture>
     <ol class="process">
-      <li><h3>Split responses</h3><p>Group responses by prompt. Split each answer into words and punctuation, sentences, and paragraph units.</p></li>
-      <li><h3>Extract patterns</h3><p>Find patterns each model overuses relative to humans. Pool them across models within each domain and level.</p></li>
-      <li><h3>Build frequency vectors</h3><p>Record whether each response contains each pattern. Average within each prompt, then weight prompts equally.</p></li>
-      <li><h3>Compare with humans</h3><p>AMW measures gaps in pattern frequencies. MMD also captures which patterns occur together.</p></li>
+      <li><h3><a href="analysis.html#step-1">Group responses</a></h3><p>Match each model’s answers to human answers by prompt. A prompt can have several answers.</p></li>
+      <li><h3><a href="analysis.html#step-2">Split answers</a></h3><p>Split each answer into words and punctuation, sentences, and paragraph units.</p></li>
+      <li><h3><a href="analysis.html#step-3">Extract patterns</a></h3><p>Find patterns each model overuses relative to humans. Pool them across models within each domain and level.</p></li>
+      <li><h3><a href="analysis.html#step-4">Build vectors</a></h3><p>Record whether each response contains each pattern. Average within each prompt, then weight prompts equally.</p></li>
+      <li><h3><a href="analysis.html#step-5">Measure distances</a></h3><p>AMW measures gaps in pattern frequencies. MMD also captures which patterns occur together.</p></li>
     </ol>
   </section>
 
@@ -115,7 +116,7 @@
         <img src="assets/comparisons/families.svg" loading="lazy" width="9607" height="8850" alt="Four trees for 62 models and the human reference. The bars compare mean tree distances within and across model families.">
       </div>
       <a class="zoom" href="assets/comparisons/families.svg" data-title="Model family trees" aria-label="Enlarge Model family trees"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
-      <figcaption><strong>Slop patterns show clear model-family structure.</strong> Among 51 models in 14 families, mean tree distances are smaller within families at all three levels.</figcaption>
+      <figcaption><strong>Slop patterns show clear model-family structure.</strong> Among 51 models in 14 families, mean tree distances are smaller within families at all three levels. <a href="report.html">Explore the six-domain SlopBench report ↗</a></figcaption>
     </figure>
     <figure id="similarity">
       <div class="paper-art" data-plot="similarity">

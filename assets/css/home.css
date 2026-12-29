@@ -1,17 +1,5 @@
 /* Align the paper title, figures and captions on one wide reading surface. */
-:root { --paper: white; --ink: #192433; --line: #dce1e5; --gray: #4f5e6e; --rose: #b32353 }
-.home :is(main, nav, footer) { width: min(90%, 1560px) }
-.home nav { min-height: 66px }
-.home nav a:not(.brand) { color: var(--ink) }
-.home nav a:hover { color: var(--rose) }
-.home h1 {
-  margin: clamp(32px, 3.6vw, 64px) 0 18px;
-  font-size: clamp(40px, 3.83vw, 66px); line-height: 1.1;
-  letter-spacing: -.051em; text-wrap: balance;
-}
-.home h1 em { font-weight: 600 }
 .home .intro { align-items: center; margin-bottom: 24px }
-.home .intro p { font: 415 clamp(18px, 1.4vw, 22px)/1.45 var(--serif); margin: 0; color: #3a4859 }
 .home .example { border-color: #ced6de; border-radius: 9px; background: #f8f9fb }
 .home .example header span { font-size: clamp(12px, .96vw, 14px) }
 .home .example h3 { font-size: clamp(15px, 1.32vw, 20px) }
@@ -19,29 +7,55 @@
 .home .structure { font-size: clamp(13px, 1.14vw, 16px) }
 .home .calculation strong { font-size: clamp(39px, 3.64vw, 56px) }
 .home .calculation div { font-size: 13px }
-.home main > section + section {
-  margin-top: clamp(44px, 4.5vw, 76px);
-  padding-top: clamp(32px, 3.1vw, 52px);
-  border-top: 1px solid var(--line);
-}
 .home h2 { font-size: clamp(31px, 3.15vw, 49px); letter-spacing: -.045em }
 .home .heading { display: flex; align-items: center; justify-content: space-between; gap: 18px }
 .home .heading, .home section > h2 { margin-bottom: clamp(22px, 2.6vw, 42px) }
 .home .replay { padding: 6px 0; white-space: nowrap }
 .home picture, .home picture img, .paper-art img { display: block; width: 100%; height: auto }
+/* Match the five caption columns to the frames in the 882-unit paper SVG.
+   The diagram and each heading link to the same step in the walkthrough. */
+.home #method { container-type: inline-size; --step-gap: clamp(24px, 2.45vw, 40px) }
 .home .process {
-  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(20px, 2.2vw, 38px);
-  margin: clamp(24px, 2.45vw, 40px) 0 0;
+  display: grid; grid-template-columns: 152.64fr 115.2fr 139.68fr 171.36fr 179.28fr;
+  padding-inline: 1.34cqi 1.27cqi; gap: 2.86cqi; margin-top: var(--step-gap);
 }
 .home .process li { display: block; padding: 16px 0 0; border-top: 1px solid #abb6c1 }
-.home .process li::before, .home .process h3::before { display: none }
-.home .process h3 { font-size: clamp(16px, 1.34vw, 20px); font-weight: 620 }
-.home .process li h3::before {
-  content: counter(step); margin-right: 10px; color: var(--rose);
-  display: inline; font: 650 1.18em/1 var(--serif);
+.home .process li::before { display: none }
+.home .process h3 {
+  display: flex; gap: 8px; font-size: clamp(15px, 1.23vw, 19px); font-weight: 620;
 }
+.home .process h3::before {
+  content: counter(step); color: var(--rose); margin: 0;
+  font: 650 1.18em/1 var(--serif);
+}
+.home .process a { color: inherit; text-decoration-color: var(--line); text-underline-offset: .25em }
+.home .process li:is(:hover, :focus-within) { border-color: var(--rose) }
+.home .process li:is(:hover, :focus-within) a { color: var(--rose); text-decoration-color: currentColor }
 .home .process p {
-  color: #39485a; margin-top: 8px; font: 410 clamp(16px, 1.24vw, 19px)/1.44 var(--serif);
+  color: #39485a; margin-top: 8px; font: 410 clamp(16px, 1.18vw, 18px)/1.44 var(--serif);
+}
+@media (min-width: 1121px) {
+  .home .process a::after {
+    content: ""; position: absolute; left: 0; width: 100%; height: 13.47cqi;
+    bottom: calc(100% + var(--step-gap) + .79cqi); border-radius: 1.47cqi;
+  }
+  .home .process li:is(:hover, :focus-within) a::after { box-shadow: 0 0 0 2px var(--rose) }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .home .process a::after { transition: box-shadow .22s }
+  .home .example.seen .calculation strong { animation: enter .6s var(--ease) .18s backwards }
+  .home .process li::after {
+    content: ""; position: absolute; inset: -1px 0 auto; height: 2px;
+    background: var(--rose); transform-origin: left; pointer-events: none; opacity: 0;
+  }
+  .home .playing-steps .process li::after {
+    animation: stage-line .94s var(--ease) var(--start) both;
+  }
+  @keyframes stage-line {
+    0% { transform: scaleX(0); opacity: 1 }
+    55% { transform: scaleX(1); opacity: 1 }
+    100% { transform: scaleX(1); opacity: 0 }
+  }
 }
 .home figure {
   margin: 0; display: grid; gap: 18px 24px;
@@ -63,18 +77,12 @@
 .home details { margin-top: 40px; border-bottom: 0 }
 .home pre { background: #f4f6f8 }
 .home footer { margin-top: 0 }
-@media (max-width: 1040px) {
-  .home .process { grid-template-columns: 1fr 1fr }
-  .home nav { column-gap: 16px }
-}
-@media (max-width: 860px) {
-  .home nav { column-gap: 10px }
+@media (max-width: 1120px) {
+  .home .process { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; padding: 0 }
+  .home .process li { grid-column: span 2 }
+  .home .process li:nth-child(n+4) { grid-column: span 3 }
 }
 @media (max-width: 760px) {
-  .home h1 { font-size: clamp(34px, 6.7vw, 44px) }
-  .home .brand { justify-content: start; font-size: 22px }
-  .home nav { justify-content: space-between; gap: 12px 8px }
-  .home nav a { font-size: 13px }
   .home .intro { align-items: start; gap: 10px; margin-bottom: 14px }
   .home .heading { align-items: start; flex-direction: column; gap: 8px }
   .home .diagram picture { max-width: 460px; margin-inline: auto }
@@ -82,7 +90,9 @@
   .home figure { gap: 14px 8px }
   .home figcaption { font-size: 17px }
   .home figure + figure { margin-top: 42px }
-  .home .process { margin-top: 22px; gap: 16px }
+  .home .process { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 22px; gap: 16px }
+  .home .process li:nth-child(n) { grid-column: auto }
+  .home .process li:last-child { grid-column: 1/-1 }
   .home .process li { padding-top: 14px }
   .home .process p { margin-top: 5px }
   .home .zoom { width: 34px; height: 34px }
